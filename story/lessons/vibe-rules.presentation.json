@@ -43,6 +43,14 @@
         {
           "label": "AI連携とGitHubの機能ガイド",
           "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+        },
+        {
+          "label": "Starterのルール原本",
+          "url": "https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/ja/AGENTS.md"
+        },
+        {
+          "label": "練習作品ソース（ZIP、使い捨てコピー用）",
+          "url": "../exercises/source-folders.zip"
         }
       ]
     },

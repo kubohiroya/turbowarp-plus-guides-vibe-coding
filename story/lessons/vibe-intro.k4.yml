@@ -25,7 +25,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: motivation-02
-        text: "ブロックの5を探して、自分で6に直す方法を知っている？"
+        text: "星スプライトを1個増やし、クリアに必要な星の目標数も6に直す方法を知っている？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -81,7 +81,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-01
-        text: "教材とは別に、星集め練習作品のA（5個）とB（6個）を開けるようにしよう。使い捨てのコピーだけを使ってね。"
+        text: "教材とは別に、星集め練習作品のA（5個）とB（6個）を開けるようにしよう。復元を試すときはhistory-intro.zipを展開し、使い捨てのフォルダを開いてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -96,12 +96,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-04
-        text: "模擬AIの答えは「並べる回数を5から6に変更しました」。本当に変わったか、Bを動かしてみよう。"
+        text: "模擬AIの答えは「星スプライトを1個増やし、目標数を5から6に変更しました」。本当に変わったか、Bを動かしてみよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-05
-        text: "Bは星6個かな？ 間隔60、移動、得点もAと比べて、違うところを記録してね。"
+        text: "Bは星6個・目標数6かな？ 間隔60、移動、星1個につき得点1もAと比べて、違いを記録してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -115,8 +115,13 @@ scenes:
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        stableId: practice-08-author
+        text: "配布した履歴には、この練習フォルダだけで使う架空のGit記録者を設定してあるよ。未設定なら実技ページの準備手順を確認しよう。GitHubへのログインは不要だよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         stableId: practice-08
-        text: "未保存や未コミットの変更がないことと、復元の対象を確認する。「この版に戻す…」が使える対応環境だけで、自分で選んで「復元してコミット」を押してね。"
+        text: "未保存・未コミットの変更がないか確認しよう。「この版に戻す…」を選び、対象と差分を確認して、自分で「復元してコミット」を押してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

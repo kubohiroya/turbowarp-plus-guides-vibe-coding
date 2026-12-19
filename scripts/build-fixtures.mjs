@@ -52,6 +52,9 @@ const variants={
  'spacing-50':{title:'C 間隔50',purpose:'星数を変えず配置間隔60→50',spacing:50},
  sound:{title:'B 効果音・演出',purpose:'得点後に短い音・星を拡大、入力は継続',sound:'normal'},
  'sound-blocking':{title:'C 待機で入力停止（誤例）',purpose:'星取得後1秒間入力をロックし、得点が遅れる',sound:'blocking'},
+ 'sound-speed-8':{title:'B 右8歩を維持した効果音・演出',purpose:'speed-8を基に得点後に短い音・星を拡大、入力を維持',right:8,sound:'normal'},
+ 'sound-blocking-speed-8':{title:'C 右8歩を維持した過長待機（誤例）',purpose:'speed-8を基に星取得後約1秒間入力をロックし、得点が遅れる',right:8,sound:'blocking'},
+ 'timer-only':{title:'時間表示・カウントのみ（独立した中間状態）',purpose:'20秒から0までカウント。時間切れで状態を変えず、基準版の移動・得点・クリアを維持',timer:20,timerOnly:true},
  timer:{title:'時間制限20秒',purpose:'0で終了・入力と得点停止・再開始で初期化',timer:20},
  'timer-bad-end':{title:'終了後も動く（誤例）',purpose:'0で終了表示だが入力・得点を停止しない',timer:20,badEnd:true},
  'timer-bad-reset':{title:'得点初期化忘れ（誤例）',purpose:'緑の旗で得点が残る',timer:20,badReset:true},
@@ -62,18 +65,30 @@ const variants={
  'end-screen-overchange':{title:'終了表示＋無関係な速度変更（誤例）',purpose:'案外の右移動8も加わっている',timer:20,banner:true,right:8},
  'asset-change':{title:'素材変更版',purpose:'星の色だけをシアンにする',color:'#40dbdf'},
 };
-const baseSpec={stars:5,spacing:60,right:5,left:5,timer:0,sound:'none',badEnd:false,badReset:false,double:false,banner:false};
+const baseSpec={stars:5,spacing:60,right:5,left:5,timer:0,timerOnly:false,sound:'none',badEnd:false,badReset:false,double:false,banner:false};
 function project(spec){const files={};const costume=(name,bytes,w,h)=>{let id=md5(bytes);files[id+'.svg']=bytes;return {name,assetId:id,md5ext:id+'.svg',dataFormat:'svg',bitmapResolution:1,rotationCenterX:w/2,rotationCenterY:h/2};};
  const sound=()=>{const id=md5(tone.buf);files[id+'.wav']=tone.buf;return {name:'星の音',assetId:id,md5ext:id+'.wav',dataFormat:'wav',format:'',rate:tone.rate,sampleCount:tone.len};};
  const target=(name,blocks,costumes,extra={})=>({isStage:false,name,variables:{},lists:{},broadcasts:{},blocks,comments:{},currentCostume:0,costumes,sounds:[],volume:100,layerOrder:1,visible:true,x:0,y:0,size:100,direction:90,draggable:false,rotationStyle:'all around',...extra});
  const s=builder('s_');let init=[...spec.badReset?[]:[s.set('score',0)],s.set('goal',spec.stars),s.set('timer',spec.timer),s.set('effect',0),s.set('state','プレイ中')];
  const cleared=()=>s.op('operator_not',s.op('operator_lt',variable('score'),variable('goal')));
  const expired=()=>s.op('operator_not',s.op('operator_gt',variable('timer'),num(0)));
- if(spec.timer){const condition=s.op('operator_or',cleared(),expired());init.push(s.sub('control_repeat_until',condition,[s.command('control_wait',{DURATION:num(1)}),s.change('timer',-1)]));}
+ const timerStart=['タイマー開始','b_timer_start'];
+ if(spec.timerOnly){
+  // Time display is an independent task: the normal clear condition must still respond promptly.
+  // Start this script only once initialization has reset the timer and state.
+  init.push(s.command('event_broadcast',{BROADCAST_INPUT:[1,[11,...timerStart]]}));
+  init.push(s.command('control_wait_until',{CONDITION:cleared()}));
+ }
+ else if(spec.timer){const condition=s.op('operator_or',cleared(),expired());init.push(s.sub('control_repeat_until',condition,[s.command('control_wait',{DURATION:num(1)}),s.change('timer',-1)]));}
  else init.push(s.command('control_wait_until',{CONDITION:cleared()}));
  // A star may be collected during the last second; prefer a legitimate clear result if goal met.
  const end=s.add('control_if_else',{}, {CONDITION:cleared()});s.blocks[end].inputs.SUBSTACK=[2,s.stack([s.set('state','クリア')],end)];s.blocks[end].inputs.SUBSTACK2=[2,s.stack([s.set('state','終了')],end)];init.push(end);s.hat('event_whenflagclicked',init);
- const stage={isStage:true,name:'Stage',variables:{[V.score[1]]:[V.score[0],0],[V.goal[1]]:[V.goal[0],spec.stars],[V.timer[1]]:[V.timer[0],spec.timer],[V.state[1]]:[V.state[0],'待機'],[V.effect[1]]:[V.effect[0],0]},lists:{},broadcasts:{},blocks:s.blocks,comments:{},currentCostume:0,costumes:[costume('夜空',backdrop,480,360)],sounds:[],volume:100,layerOrder:0,tempo:60,videoTransparency:50,videoState:'off',textToSpeechLanguage:null};
+ if(spec.timerOnly){
+  const done=()=>s.op('operator_or',cleared(),expired());
+  const decrement=s.sub('control_if',s.op('operator_not',done()),[s.change('timer',-1)]);
+  s.hat('event_whenbroadcastreceived',[s.sub('control_repeat_until',done(),[s.command('control_wait',{DURATION:num(1)}),decrement])],{BROADCAST_OPTION:timerStart});
+ }
+ const stage={isStage:true,name:'Stage',variables:{[V.score[1]]:[V.score[0],0],[V.goal[1]]:[V.goal[0],spec.stars],[V.timer[1]]:[V.timer[0],spec.timer],[V.state[1]]:[V.state[0],'待機'],[V.effect[1]]:[V.effect[0],0]},lists:{},broadcasts:spec.timerOnly?{[timerStart[1]]:timerStart[0]}:{},blocks:s.blocks,comments:{},currentCostume:0,costumes:[costume('夜空',backdrop,480,360)],sounds:[],volume:100,layerOrder:0,tempo:60,videoTransparency:50,videoState:'off',textToSpeechLanguage:null};
  const p=builder('p_');p.hat('event_whenflagclicked',[p.command('motion_gotoxy',{X:num(-210),Y:num(0)}),p.command('looks_show')]);
  for(const [key,opcode,val] of [['right arrow','motion_changexby',spec.right],['left arrow','motion_changexby',-spec.left],['up arrow','motion_changeyby',5],['down arrow','motion_changeyby',-5]]){
   const move=p.command(opcode,{[opcode==='motion_changexby'?'DX':'DY']:num(val)});
@@ -101,7 +116,9 @@ function project(spec){const files={};const costume=(name,bytes,w,h)=>{let id=md
  if(spec.banner){const b=builder('end_');const inner=b.add('control_if_else',{}, {CONDITION:b.cond('state','クリア')});
   const switchTo=name=>b.command('looks_switchcostumeto',{COSTUME:[1,b.add('looks_costume',{COSTUME:[name,null]},{},true)]});
   b.blocks[inner].inputs.SUBSTACK=[2,b.stack([switchTo('クリア'),b.command('looks_show')],inner)];b.blocks[inner].inputs.SUBSTACK2=[2,b.stack([switchTo('終了'),b.command('looks_show')],inner)];
-  b.hat('event_whenflagclicked',[b.command('looks_hide'),b.command('control_wait_until',{CONDITION:b.op('operator_or',b.cond('state','クリア'),b.cond('state','終了'))}),inner]);
+  // A green-flag restart can begin while Stage still holds the previous run's terminal state.
+  // Wait for the new playing state before observing the next terminal result.
+  b.hat('event_whenflagclicked',[b.command('looks_hide'),b.command('control_wait_until',{CONDITION:b.cond('state','プレイ中')}),b.command('control_wait_until',{CONDITION:b.op('operator_or',b.cond('state','クリア'),b.cond('state','終了'))}),inner]);
   targets.push(target('終了表示',b.blocks,[costume('クリア',banner('#186e56','CLEAR'),224,100),costume('終了',banner('#ad3d50','TIME UP'),224,100)],{visible:false,x:0,y:75,layerOrder:spec.stars+2}));}
  const monitors=['score','goal',...(spec.timer?['timer']:[]),'state'].map((v,i)=>({id:V[v][1],mode:'default',opcode:'data_variable',params:{VARIABLE:V[v][0]},spriteName:null,value:stage.variables[V[v][1]][1],width:0,height:0,x:5,y:5+i*29,visible:true,sliderMin:0,sliderMax:100,isDiscrete:true}));
  const project={targets,monitors,extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'プラとモコ / バイブコーディング練習 fixture'}};
@@ -109,12 +126,47 @@ function project(spec){const files={};const costume=(name,bytes,w,h)=>{let id=md
 }
 function validate(project,files,spec){assert.equal(project.targets.filter(t=>t.isStage).length,1);assert.equal(project.targets.filter(t=>/^星\d+$/.test(t.name)).length,spec.stars);const all=new Set(project.targets.map(t=>t.name));assert.equal(all.size,project.targets.length);for(const t of project.targets){for(const asset of [...t.costumes,...t.sounds]){assert.ok(files[asset.md5ext]);assert.equal(md5(files[asset.md5ext]),asset.assetId);}for(const [id,b] of Object.entries(t.blocks)){assert.equal(b.topLevel,b.parent===null,`${t.name} ${id} parent`);if(b.next){assert.ok(t.blocks[b.next]);assert.equal(t.blocks[b.next].parent,id);}for(const links of Object.values(b.inputs)){for(const ref of links.slice(1)){if(typeof ref==='string'){assert.ok(t.blocks[ref],`${t.name} ${id} ${ref}`);assert.equal(t.blocks[ref].parent,id);}}}if(b.fields.VARIABLE){const [n,v]=b.fields.VARIABLE;assert.ok(t.variables[v]?.[0]===n||project.targets[0].variables[v]?.[0]===n,`${t.name} variable ${v}`);}}}}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// Learning-specific rules based on the Project Folder Starter contract; not a live GitHub repository.
+const practiceRules=Buffer.from(`# エージェント向けの作業ルール（使い捨て練習作品）
+
+このフォルダは TurboWarp Plus Editor と sb3-toolchain v1 の作品フォルダです。[Project Folder Starter の作業ルール](https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/ja/AGENTS.md) を、講座の安全なローカル練習に合わせています。実行できる操作を列挙しても、人の承認に代わるものではありません。
+
+## 作業対象
+- \`project.source.json\`：ブロック・変数・スプライトの設定。
+- \`assets/\`：コスチューム・背景・音。追加・削除は人が Editor で行い、JSON・素材・\`sb3-source.json\` の対応を壊さない。埋め込み拡張機能は変更しない。
+- \`AGENTS.md\`・\`CLAUDE.md\`：作業ルール。許可なしに変更しない。
+- \`dist/\`：確認用に生成するSB3。Gitに記録しない。
+
+## 守ること
+1. 人の依頼を読み、対象の使い捨てコピー、変更範囲と変更しない条件、完成条件を確認する。必要な変更だけを行う。
+2. 作品フォルダに書き込む前（Gitによる作業ツリー切替を含む）に、人が Editor で保存し、作品を停止したか確認する。編集中・未保存・許可なしなら書き換えない。別のフォルダ、個人情報、秘密情報、認証情報や本番作品を読んだり送ったりしない。
+3. 人が許可した変更後は実際の差分を示す。外部変更の通知が出た場合は人に確認し、部分反映・全体再読み込みの違いに従う。未保存内容を破棄したり、勝手に競合を解決したりしない。
+4. 検査コマンドを実行する前に実行の承認を受ける。初回のnpm取得などネットワーク通信が必要な場合は別途確認し、承認がなければ実行しない。権限、依存やルールを勝手に変えない。
+5. 実行した検査の版・結果、実際の差分と実行確認、未実施の確認を区別して報告する。成功を推測しない。
+6. Git操作は許可された専用コピーだけ。履歴付き練習ZIPはローカルの架空記録者を設定済みでリモートはない。Gitの記録前には status と diff を確かめ、意図しないファイルがないかを確認する。commit、push、PR、merge、公開や外部送信はそれぞれ人の明示承認が必要。force push・履歴の破壊・設定の変更も勝手に行わない。
+7. \`.*.rollback-*\` があるときは内容を人に確認せず削除しない。
+
+## 固定版の検査（許可済みの練習用フォルダ直下で実行）
+
+Node.js 24以上。許可を得てから以下のコマンドを使う。checkは構造検査であり、Editorでの動作確認は別。
+
+\`\`\`bash
+npx --yes @kubohiroya/sb3-toolchain@0.35.3 check .
+\`\`\`
+
+SB3を再生成する場合は、出力先の上書きを許可された練習用生成物に限定し、Gitによる記録・公開をしない。
+
+\`\`\`bash
+npx --yes @kubohiroya/sb3-toolchain@0.35.3 build . --output dist/practice.sb3 --yes
+\`\`\`
+`);
 // Standard source format v1 (no embedded extensions). Each folder is self-contained.
 function sourceFiles(id){
  const {files}=project({...baseSpec,...variants[id]});
  const entries=Object.keys(files).sort((a,b)=>a.localeCompare(b,'en'));
  return {'sb3-source.json':Buffer.from(JSON.stringify({formatVersion:1,project:'project.source.json',embeddedExtensions:'embedded-extensions.json',assetsDirectory:'assets',archiveEntries:entries},null,2)+'\n'),
  'embedded-extensions.json':Buffer.from('{"formatVersion":1,"extensions":[]}\n'),'project.source.json':files['project.json'],
+ 'AGENTS.md':practiceRules,'CLAUDE.md':Buffer.from('@AGENTS.md\n\n練習作品の作業ルールは AGENTS.md を読み、従ってください。\n'),'.gitignore':Buffer.from('/dist/\n'),
  ...Object.fromEntries(Object.entries(files).filter(([k])=>k!=='project.json').map(([k,v])=>['assets/'+k,v]))};
 }
 async function materializeSource(dir,id){
@@ -130,6 +182,9 @@ async function makeHistory(name,steps,branches=[]){
  git(dir,['init','--quiet','--initial-branch=main','--template=']);
  // Explicit settings prevent global Git config hooks, signatures, CRLF, or user identity from entering fixtures.
  git(dir,['config','core.autocrlf','false']);git(dir,['config','core.filemode','false']);git(dir,['config','commit.gpgsign','false']);
+ // Actual restoration will record another commit from Plus Editor or CLI after unpacking.
+ // Set the fictional identity locally so no real name, email, or account login is needed.
+ git(dir,['config','--local','user.name','Fixture Author']);git(dir,['config','--local','user.email','fixture@example.invalid']);
  const commits={};
  const commit=async(id,label)=>{await materializeSource(dir,id);git(dir,['add','--all']);git(dir,['commit','--quiet','-m',label]);commits[label]={fixture:id,commit:git(dir,['rev-parse','HEAD']),parents:git(dir,['show','-s','--format=%P','HEAD']).split(' ').filter(Boolean)};};
  for(const [id,label] of steps)await commit(id,label);
@@ -142,11 +197,11 @@ async function makeHistory(name,steps,branches=[]){
  git(dir,['update-index','--index-info'],{input:indexInfo});
  const source=await directoryEntries(dir);const bytes=zip(Object.fromEntries(Object.entries(source).map(([k,v])=>[name+'/'+k,v])));
  await writeFile(path.join(out,name+'.zip'),bytes);
- return {filename:name+'.zip',sha256:sha256(bytes),branches:git(dir,['branch','--format=%(refname:short)']).split('\n'),initialBranch:'main',initialCommit:git(dir,['rev-parse','HEAD']),commits};
+ return {filename:name+'.zip',sha256:sha256(bytes),branches:git(dir,['branch','--format=%(refname:short)']).split('\n'),initialBranch:'main',initialCommit:git(dir,['rev-parse','HEAD']),identity:{name:'Fixture Author',email:'fixture@example.invalid'},commits};
  }finally{await rm(dir,{recursive:true,force:true});}
 }
 await mkdir(out,{recursive:true});let list=[];for(const [id,config] of Object.entries(variants)){
- const spec={...baseSpec,...config},result=project(spec),bytes=zip(result.files),filename=`${id}.sb3`;await writeFile(path.join(out,filename),bytes);list.push({id,title:spec.title,description:spec.purpose,filename,sha256:sha256(bytes),bytes:bytes.length,expected:{stars:spec.stars,positions:Array.from({length:spec.stars},(_,i)=>(i-2)*spec.spacing),spacing:spec.spacing,right:spec.right,left:spec.left,up:5,down:5,timer:spec.timer,scorePerStar:spec.double?2:1,restartScore:spec.badReset?'保持（誤例）':0,postTimeoutInput:spec.badEnd?'動く（誤例）':'停止',postTimeoutScore:spec.badEnd?'加点（誤例）':'停止',effect:spec.sound,banner:spec.banner,enemy:!!spec.enemy}});
+ const spec={...baseSpec,...config},result=project(spec),bytes=zip(result.files),filename=`${id}.sb3`;await writeFile(path.join(out,filename),bytes);list.push({id,title:spec.title,description:spec.purpose,filename,sha256:sha256(bytes),bytes:bytes.length,expected:{stars:spec.stars,positions:Array.from({length:spec.stars},(_,i)=>(i-2)*spec.spacing),spacing:spec.spacing,right:spec.right,left:spec.left,up:5,down:5,timer:spec.timer,timerOnly:spec.timerOnly,scorePerStar:spec.double?2:1,restartScore:spec.badReset?'保持（誤例）':0,postTimeoutInput:spec.timerOnly?'動く（未終了）':spec.badEnd?'動く（誤例）':'停止',postTimeoutScore:spec.timerOnly?'加点（未終了）':spec.badEnd?'加点（誤例）':'停止',effect:spec.sound,banner:spec.banner,enemy:!!spec.enemy}});
 }
 const history=[
  await makeHistory('history-intro',[['base','A: 基準の5個'],['six-stars','B: 星を6個に変更']]),
@@ -154,8 +209,9 @@ const history=[
  await makeHistory('history-alternatives',[['timer','A: 星5個・20秒']],[['stars','difficulty-stars','B: 星6個・20秒'],['time','difficulty-time','C: 星5個・15秒']]),
 ];
 const allFolders=zip(Object.fromEntries(Object.keys(variants).flatMap(id=>Object.entries(sourceFiles(id)).map(([k,v])=>[id+'/'+k,v]))));await writeFile(path.join(out,'source-folders.zip'),allFolders);
-const mock={kind:'mock-record',warning:'実GitHub/CI/コーディングエージェントの結果ではない。採否判断用に固定した模擬記録。生成時の構造検査以外の実行テスト結果は保証しない。',initial:'timer.sb3',request:'終了画面だけ追加し、星の数・得点・移動・制限時間は変えない。',candidates:[{file:'end-screen.sb3',changes:['終了表示スプライトを追加'],simulatedCI:'pass（模擬）',tests:['クリア時のCLEAR表示','時間切れのTIME UP表示','右移動5を維持','再開時の表示を隠す']},{file:'end-screen-overchange.sb3',changes:['終了表示スプライトを追加','右矢印の移動5→8（依頼外）'],simulatedCI:'pass（模擬）',tests:['終了表示','右移動5を維持する条件は満たさない']}]};
+const mock={kind:'mock-record',warning:'実GitHub/CI/コーディングエージェントの結果ではない。採否判断用に固定した模擬記録。生成時の構造検査以外の実行テスト結果は保証しない。',initial:'timer.sb3',request:'終了画面だけ追加し、星の数・得点・移動・制限時間は変えない。緑の旗で再開始したら結果表示を隠し、次のクリア・時間切れを正しく表示する。',candidates:[{file:'end-screen.sb3',changes:['終了表示スプライトを追加'],simulatedCI:'pass（模擬）',tests:['クリア時のCLEAR表示','時間切れのTIME UP表示','右移動5を維持','再開時の表示を隠す','TIME UP→再開始→CLEAR','CLEAR→再開始→TIME UP']},{file:'end-screen-overchange.sb3',changes:['終了表示スプライトを追加','右矢印の移動5→8（依頼外）'],simulatedCI:'pass（模擬）',tests:['終了表示','右移動5を維持する条件は満たさない']}]};
 await writeFile(path.join(out,'mock-pr.json'),JSON.stringify(mock,null,2)+'\n');
-await writeFile(path.join(out,'manifest.json'),JSON.stringify({version:1,source:'scripts/build-fixtures.mjs',scope:'使い捨てのScratch 3作品。DSL教材とは別ウィンドウで開く。構造を生成時に検査したもの。実Editorの操作・プレイテスト、GitHubやAIの接続成功は未検証。',controls:'緑の旗で開始/再開始、矢印キーを短く1回押して移動、星に触れると加点。プレイヤーは(-210,0)。上/下キー5歩。時間制限ありの作品は途中で停止しないこと。',variants:list,history,sourceFolders:{filename:'source-folders.zip',sha256:sha256(allFolders)},examplePR:'mock-pr.json'},null,2)+'\n');
-await writeFile(path.join(out,'index.html'),`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>バイブコーディング練習作品</title><style>body{font-family:system-ui,sans-serif;max-width:58rem;margin:auto;padding:1rem;line-height:1.65}li{margin-bottom:1rem}.warn{border-left:.25rem solid #b45309;padding-left:1rem}code{overflow-wrap:anywhere}</style></head><body><h1>練習作品（独立して開く）</h1><p><a href="../">講座目次に戻る</a></p><p class="warn">講座の会話を残すため、以下の作品は別のエディタータブで開いてください。AIアカウントは不要。誤例も含みます。実サービスや操作の結果を記録したものではありません。練習を飛ばした場合は実施済みにしないでください。</p><p>緑の旗で開始、矢印キーを短く1回押して移動し、星に触れると加点します。時間制限ありの作品は20秒（案Cは15秒）。実作品や秘密情報をAIに渡さないでください。</p><ul>${list.map(x=>`<li><a href="${x.filename}" download>${esc(x.title)}（${x.filename}）</a><br>${esc(x.description)}<br>星${x.expected.stars}個、間隔${x.expected.spacing}、右${x.expected.right}歩・左${x.expected.left}歩、${x.expected.timer?x.expected.timer+'秒':'制限時間なし'}</li>`).join('')}</ul><h2>模擬PR/CI</h2><p><a href="mock-pr.json">終了画面の変更候補と模擬CIの記録</a>。実際のPRは作成しません。</p><h2>作品フォルダ・Git履歴の用意</h2><p><a href="source-folders.zip" download>全作品の展開ソース（作品フォルダ形式v1）</a>。展開後に各作品名のフォルダを選択します。元作品ではなく、使い捨てのコピーで作業します。</p><ul><li><a href="history-intro.zip" download>history-intro.zip</a>（A 基準の5個 → B 星6個）</li><li><a href="history-restore.zip" download>history-restore.zip</a>（A 基準 → B 時間制限 → C 二重加点）</li><li><a href="history-alternatives.zip" download>history-alternatives.zip</a>（Aを起点に stars と time ブランチ）</li></ul><p>履歴付きZIPは展開すると隠しフォルダ .git を含む独立した練習用リポジトリになります。架空の作者名とコミット、リモートなし。対応するPlus Editorで、展開フォルダを別タブで開いてGit履歴を確認します。対応環境以外は各SB3版の比較に留め、実操作は未実施と記録します。過去版の復元は必ず対象差分を確認して許可し、実作品を変更しないでください。全ZIPはネットワーク接続・自動送信を行いません。ブラウザー上の実Editor操作は未検証です。</p><p><a href="manifest.json">構成・期待値・SHA-256（JSON）</a></p></body></html>\n`);
+await writeFile(path.join(out,'evaluation.md'),await readFile(new URL('../exercises/evaluation.md',import.meta.url)));
+await writeFile(path.join(out,'manifest.json'),JSON.stringify({version:1,source:'scripts/build-fixtures.mjs',scope:'使い捨てのScratch 3作品。DSL教材とは別ウィンドウで開く。ここに記載する検査は生成時の構造検査のみ。実Editorの操作・プレイテスト、GitHubやAIとの連携結果は各実習・検証記録で区別する。',controls:'緑の旗で開始/再開始、矢印キーを短く1回押して移動、星に触れると加点。プレイヤーは(-210,0)。上/下キー5歩。時間処理ありの作品は途中で停止しないこと。timer-only は時間表示のみ（0秒では終了しない）。',variants:list,history,sourceFolders:{filename:'source-folders.zip',sha256:sha256(allFolders)},examplePR:'mock-pr.json',evaluation:'evaluation.md'},null,2)+'\n');
+await writeFile(path.join(out,'index.html'),`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>バイブコーディング練習作品</title><style>body{font-family:system-ui,sans-serif;max-width:58rem;margin:auto;padding:1rem;line-height:1.65}li{margin-bottom:1rem}.warn{border-left:.25rem solid #b45309;padding-left:1rem}code{overflow-wrap:anywhere}</style></head><body><h1>練習作品（独立して開く）</h1><p><a href="../">講座目次に戻る</a></p><p class="warn">講座の会話を残すため、以下の作品は別のエディタータブで開いてください。AIアカウントは不要。誤例も含みます。実サービスや操作の結果を記録したものではありません。練習を飛ばした場合は実施済みにしないでください。</p><p>緑の旗で開始、矢印キーを短く1回押して移動し、星に触れると加点します。時間処理ありの作品は20秒（案Cは15秒）。timer-only は時間表示だけを追加した中間状態で、0秒でもゲームは終了しません。実作品や秘密情報をAIに渡さないでください。</p><ul>${list.map(x=>`<li><a href="${x.filename}" download>${esc(x.title)}（${x.filename}）</a><br>${esc(x.description)}<br>星${x.expected.stars}個、間隔${x.expected.spacing}、右${x.expected.right}歩・左${x.expected.left}歩、${x.expected.timer?x.expected.timer+'秒':'制限時間なし'}</li>`).join('')}</ul><h2>模擬PR/CI</h2><p><a href="mock-pr.json">終了画面の変更候補と模擬CIの記録</a>。実際のPRは作成しません。</p><h2>作品フォルダ・Git履歴の用意</h2><p><a href="source-folders.zip" download>全作品の展開ソース（作品フォルダ形式v1）</a>。展開後に各作品名のフォルダを選択します。元作品ではなく、使い捨てのコピーで作業します。</p><ul><li><a href="history-intro.zip" download>history-intro.zip</a>（A 基準の5個 → B 星6個）</li><li><a href="history-restore.zip" download>history-restore.zip</a>（A 基準 → B 時間制限 → C 二重加点）</li><li><a href="history-alternatives.zip" download>history-alternatives.zip</a>（Aを起点に stars と time ブランチ）</li></ul><p>履歴付きZIPは展開すると隠しフォルダ .git を含む独立した練習用リポジトリになります。架空の作者名とコミット、リモートなし。ローカルのコミット記録者（Fixture Author / fixture@example.invalid）を設定済みです。対応するPlus Editorで、展開フォルダを別タブで開いてGit履歴を確認します。対応環境以外は各SB3版の比較に留め、実操作は未実施と記録します。過去版の復元は必ず対象差分を確認して許可し、実作品を変更しないでください。全ZIPはネットワーク接続・自動送信を行いません。実際の操作・実行結果は、生成時の構造検査や固定観察例と区別して記録してください。</p><p><a href="evaluation.md" download>学習評価・実習記録シート（Markdown）</a></p><p><a href="manifest.json">構成・期待値・SHA-256（JSON）</a></p></body></html>\n`);
 console.log(`${list.length} standalone SB3 fixtures generated and structurally checked.`);

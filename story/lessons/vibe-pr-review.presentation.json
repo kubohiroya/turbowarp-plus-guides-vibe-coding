@@ -43,6 +43,10 @@
         {
           "label": "AI連携とGitHubの機能ガイド",
           "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+        },
+        {
+          "label": "模擬PR・CI資料（JSON）",
+          "url": "../exercises/mock-pr.json"
         }
       ]
     },

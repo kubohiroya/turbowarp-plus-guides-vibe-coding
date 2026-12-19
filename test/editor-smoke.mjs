@@ -13,12 +13,16 @@ const manifest = JSON.parse(await readFile(new URL('dsl-build-manifest.json', wo
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const report = new URL('../editor-test-results/', import.meta.url);
 await mkdir(report, {recursive: true});
-const browser = await chromium.launch({headless: true});
+const browser = await chromium.launch({headless: true,
+  ...(process.env.VIBE_CHROMIUM_EXECUTABLE ? {executablePath: process.env.VIBE_CHROMIUM_EXECUTABLE} : {}),
+  ...(process.env.VIBE_BROWSER_PROXY ? {proxy: {server: process.env.VIBE_BROWSER_PROXY}} : {}),
+  args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader', '--use-angle=swiftshader']
+});
 const results = [];
 try {
   // First cover each individual lesson and the combined edition, independently.
   for (const item of manifest.artifacts) {
-    const context = await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'ja-JP'});
+    const context = await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'ja-JP', ignoreHTTPSErrors: process.env.VIBE_TEST_IGNORE_HTTPS_ERRORS === '1'});
     const page = await context.newPage();
     const diagnostics = [];
     page.on('pageerror', e => diagnostics.push('pageerror: ' + e.message));

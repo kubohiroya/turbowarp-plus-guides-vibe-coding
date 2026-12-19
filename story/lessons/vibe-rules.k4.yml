@@ -71,17 +71,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-01
-        text: "練習フォルダか演習のルール見本を開こう。見本は「星集めゲームを編集する。作業完了時に変更内容を報告する。」という短いルールだよ。作品を実際に編集するなら別タブの練習用コピーを停止して保存してからね。"
+        text: "練習作品一覧からsource-folders.zipを展開し、baseフォルダを使い捨てコピーにしよう。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが入っているよ。作品を編集するなら別タブで停止・保存してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-02
-        text: "共通ルールに「対象スクリプトだけを変更。対象外は相談。秘密は読み出さず送らない。許可のないコマンドや外部送信、commit、push、merge、公開はしない」を追記してみよう。"
+        text: "共通ルールを読んで、対象スクリプト以外の変更は相談、秘密は読み出さず送らない、無許可コマンド・外部送信・commit・push・merge・公開はしないことを確認しよう。今回の依頼とは区別してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-03
-        text: "もうひとつ。「Starterに記載された固定版のsb3-toolchainでcheckを行う。実際の差分と結果、できなかった確認を報告する」。バージョンやコマンドは見本か実フォルダの説明を確認してね。"
+        text: "AGENTS.mdのcheckとbuildはsb3-toolchainの0.35.3に固定してある。コピーのルートで実行し、構造検査を通して、distにSB3を作る。コマンドは実技の説明とルールファイルを照合してね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-03a
+        text: "npxは初回にパッケージを取得する場合もあるので、その通信や実行は先に承認を得る。許可がなければ未実施と記録しよう。生成SB3は送信・公開しない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -91,7 +96,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-05
-        text: "実AIの利用が許可された人だけ実作業をしてもよいよ。変更後には差分と実際の検査結果を人間が見よう。固定例だけの場合は本当の操作や検査の結果があったとは記録しないでね。"
+        text: "実AIの利用が許可され、練習コピーにアクセスできるコーディングエージェントを設定した人だけ実作業をしてよいよ。まず使う場所とルールをAIに説明してもらい、権限を人が確認しよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-06
+        text: "EditorのAIメニューから外部サービスを開くだけでは、作品フォルダの編集権限が設定されたことにはならないよ。接続や権限の許可がないなら、固定例で練習しよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-07
+        text: "許可済みの実作業では星の演出だけを依頼する。変更箇所、check/buildの結果、生成作品の動作を人間が確認しよう。模擬結果・実測・未実施は分けて記録してね。"
         waitFor: advance
     - goto: more
   more:

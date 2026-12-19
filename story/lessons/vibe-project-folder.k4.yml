@@ -91,7 +91,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-01
-        text: "教材と練習作品は別に開こう。練習用の使い捨てコピーAだけを使うよ。対応環境か固定資料の学習経路かを先に選んでね。"
+        text: "教材と練習作品は別に開こう。source-folders.zipからbaseを複製し、使い捨てフォルダAを用意するよ。対応環境か固定資料の経路かを先に選んでね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -101,37 +101,37 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-03
-        text: "依頼は「この練習フォルダの星を並べるコードだけ5から6。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回は模擬AIの固定変更Bでも試せるよ。"
+        text: "依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-04
-        text: "外で変えたら、書き込みが終わるまで待つよ。対応環境では「外部変更あり」や「ファイル」の「外部変更を確認」を確かめよう。"
+        text: "外からの変更を試すなら、停止・保存済みのAへspeed-8のproject.source.jsonだけをコピー。書き込み終了後、変更反映や「外部変更を確認」を観察しよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-05
-        text: "保存済みで停止中ならスクリプト変更が反映される場合がある。変更前後を比較して実行し、星6個になったかを確かめるね。"
+        text: "Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-06
-        text: "Cの例は未保存の編集があるまま外でも変わった。上書きしたら何が失われるかな？"
+        text: "Cは競合の練習専用コピーだよ。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーする。何が失われそうかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-07
-        text: "「比較して選ぶ…」などが利用できる場合も、今回は未保存編集を残す。両方の内容を見て、勝手に破棄しない。"
+        text: "外部変更の通知から「比較して選ぶ…」が利用できれば、両方を見よう。Editorの未保存の9歩を残したまま、ここで止めるよ。上書きや破棄はしない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-08
-        text: "Dの例は素材の追加など、作品全体を読み直す必要がある変更だよ。編集内容を保護し、練習作品だけを再読み込みして、素材と動作を確かめよう。"
+        text: "DではCと別の、停止・保存済みの新しいbaseコピーを使う。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-09
-        text: "練習作品の再読み込みで、別に開いたこの教材は閉じないね。固定資料の経路なら実機操作は未実施と記録するよ。"
+        text: "Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。"
         waitFor: advance
     - goto: more
   more:

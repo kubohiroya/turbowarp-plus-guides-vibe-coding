@@ -101,12 +101,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-02
-        text: "開始mainの作品と二つの提案を用意しよう。Issueは「終了時に画面を出す。他のルールと操作は維持する」。"
+        text: "開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3だよ。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-03
-        text: "AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。許可のないpushやmergeはしない。"
+        text: "AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。緑の旗で表示が消え、次の結果を正しく表示することも確認条件にしよう。許可のないpushやmergeはしない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -121,17 +121,27 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-06
-        text: "練習用のSB3を別タブに開いて、初期画面、プレイ中の移動と得点、終了時の表示、再開始を確認しよう。使えない動作は未実施と書こう。"
+        text: "提案のSB3を別タブで開こう。緑の旗で結果表示が隠れるか、移動と得点が正常かを確認。星を残して時間切れまで待つとTIME UPが出るね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-07
-        text: "期待した結果と観察を記録したら、Issueと合っている案を採用候補に。余計な変更には修正要求を書く。"
+        text: "TIME UPの直後に再び緑の旗を押そう。20秒・0点・プレイ中に戻り、古いTIME UPが消える？　続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめてね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-07a
+        text: "クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかな。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが回帰テストだね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-07b
+        text: "期待と実際の観察を記録したら採否を決めよう。実際に試せない動作は未実施。余計な変更や回帰する不具合があれば修正要求を書くよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-08
-        text: "例は「終了画面は確認できましたが、移動速度が変わっています。基準の速度に戻して、差分とテスト結果を更新してください」。"
+        text: "修正要求の例は「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残る場合も報告しよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

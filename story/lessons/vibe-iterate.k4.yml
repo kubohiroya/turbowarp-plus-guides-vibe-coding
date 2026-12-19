@@ -53,7 +53,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-03
-        text: "音は鳴るか、得点は1増えるか、直後の矢印でも動けるか、だね。"
+        text: "音は鳴るか、得点は1増えるか、直後の右矢印でも8歩進めるか、だね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -71,7 +71,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-01
-        text: "今回は実AIではなく固定された二つの変更案を使う。練習作品は教材とは別に開いてね。"
+        text: "右移動8歩の基準版speed-8と、右8歩を維持した二つの固定変更案を使うよ。練習作品は教材とは別に開いてね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -86,12 +86,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-04
-        text: "案を一つずつ動かすね。星を取ったらすぐ矢印を1回押して、音、得点、移動をメモしよう。"
+        text: "案を一つずつ動かすね。星を取ったらすぐ右矢印を1回押して、音、得点、移動距離をメモしよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-05
-        text: "正常版と長すぎる待機版を同じ条件で試す。長い待機案では得点も遅れて増え、直後の入力が止まる場合がある。得点が最終的に1増えても合格とは言えないよ。"
+        text: "正常版では右8歩を維持。長い待機案では得点が遅れ、直後の入力も止まる。待機後の右移動は8歩でも、得点が最終的に1増えても、合格とは言えないよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

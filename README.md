@@ -13,7 +13,7 @@ npm ci --ignore-scripts
 npx playwright install chromium
 npm run prepare:app
 npm run build
-npm test
+npm test # 構造・教材整合・実Scratch VMによる回帰検査
 ```
 
 公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定し、レビュー後にmainへ統合してからCourse CIをmain上で手動実行する（workflow_dispatch）。手動main実行のときだけPagesへデプロイする。PRや通常pushでは公開しない。
@@ -30,12 +30,18 @@ npm test
 
 ## 学習環境
 認証なし：固定対話・独立SB3・模擬差分・模擬PRで全単元を学習。実AIを利用していないことを明記。
-実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
+実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。展開ソースに同梱された AGENTS.md / CLAUDE.md と固定版 sb3-toolchain の検査手順を読み、認められた範囲だけを変更する。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
 
-過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
+過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。履歴ZIPには架空のローカル記録者を設定済み。もし未設定の作業コピーで「記録者名とメールアドレス」が求められたら、練習用の名前と example.invalid のメールアドレスをリポジトリ内だけに設定する（GitHubログイン不要）。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
 
 ## 評価
+[学習記録・試用評価票](exercises/evaluation.md) を使用する。公開版の練習作品一覧からもダウンロードできる。
 各単元の「予想、操作または観察、結果、説明、応用」を記録し、模擬/実施/未実施を分ける。AIの自己申告、講座を読み終えることだけで合格にしない。学習者の要望・プロンプト・変更差分・テスト・採否根拠を重視。
+
+## 検証の範囲
+- `npm test` は生成物の構造・整合性、専用コピーのGit操作、ヘッドレスScratch VMによる実行・回帰を確認する。VM内の接触・仮想時計等を用いる試験はブラウザーの物理操作・実音声検査ではない。
+- CIのEditor smokeは教材起動と次発話を確認する。全場面完走・全実習操作とは区別する。
+- 外部AI利用時のサービス認証・許可設定、実PRの送信、初学者による試用は別途確認する。
 
 ## ライセンス・参考
 [NOTICE.md](NOTICE.md)を参照。プラとモコ、App、DSLビルダーの共通実装は既存Git講座由来。外部AIガイドの原文転載なし。

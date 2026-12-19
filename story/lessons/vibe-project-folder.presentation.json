@@ -33,6 +33,10 @@
           "url": "../exercises/"
         },
         {
+          "label": "展開ソース一式（第4単元）",
+          "url": "../exercises/source-folders.zip"
+        },
+        {
           "label": "講座の実技・確認事項",
           "url": "index.html#chapter-04"
         },
