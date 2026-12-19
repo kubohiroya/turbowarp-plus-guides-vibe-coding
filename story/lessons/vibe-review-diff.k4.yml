@@ -1,0 +1,296 @@
+# 単元の会話・場面・進行の正本（講座用固定例は模擬AIであり実AIへ送信しません）。
+kamishibai: '4.0'
+variables:
+  title: AIが書いたコードを読もう
+  summary: AIの説明をうのみにせず、差分の対象・値・意図を読み、採用の可否を根拠で判断する。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-motivation-01
+      text: AIに「星を1個増やして」と頼んだら、「星を6個にしました」と返ってきたよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-motivation-02
+      text: やったね！ でも、その報告だけで作品がどう変わったか分かるかな？
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-motivation-03
+      text: あれ？ 星は6個だけど、並びが前より狭い。それに別のスプライトまで変わったみたい。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-motivation-04
+      text: 星の数を増やすだけなら、間隔やほかの動きは変える必要があるかな？ まず予想を書いてみよう。
+      waitFor: advance
+  - goto: feature
+  feature:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-feature-01
+      text: AIが何を変えたかは「差分」で調べよう。差分とは、変更前と変更後で違う部分のことだよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-feature-02
+      text: 文章で見ると5が6になったのは分かるけど、どのブロックに対応しているのかな？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-feature-03
+      text: Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できる。コードの場所が分かるね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-feature-04
+      text: 差分では、星の個数も間隔も変わっている。でも、AIの説明には間隔の話がなかった。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-feature-05
+      text: そう。差分は何が変わったかを示す。でも、変更の理由や正しさは、それだけでは証明できない。要求と実行結果を照らし合わせよう。
+      waitFor: advance
+  - goto: practice
+  practice:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-practice-01
+      text: 会話のタブは残したまま、別タブで使い捨ての練習作品を開こう。今回は記録済みの模擬AI応答なので、AIへの送信はないよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-practice-02
+      text: 指示はこうするね。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-practice-03
+      text: 基準版と星の数だけ変えた版を見比べよう。Git対応環境なら、作業コピーのGitパネルからブロック差分を開こう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-practice-04
+      text: 次は過剰変更版を読むね。個数5から6、間隔60から50、それ以外のスプライトの変更を一つずつ探そう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-practice-05
+      text: 各版を同じ条件で実行するよ。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-practice-06
+      text: コメントはこうかな。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-practice-07
+      text: 変更の事実と理由、修正の要求が伝わるいいコメントだね。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しよう。
+      waitFor: advance
+  - goto: more
+  more:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-more-01
+      text: 差分が小さくても、元の機能が壊れていれば採用できないね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-more-02
+      text: 逆に大きな差分が必要な場合もある。大きいから悪いと決めつけず、理由とテストを確認するよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: review-diff-more-03
+      text: では、星の個数だけを6にしても星同士が重なる場合は、何を調べてどんなコメントを書く？
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-more-04
+      text: 原因を確認して、星が重なったことと再現手順を伝える。間隔変更の必要性は、理由を聞いてから判断するね。
+      waitFor: advance
+  - Moko.setSkin: MokoCelebrate
+  - Moko.say:
+      styles:
+      - moko
+      stableId: review-diff-more-05
+      text: AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しよう！
+      waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
+textStyles:
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: MPL-2.0
+import {createHash} from 'node:crypto';
+import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
+import path from 'node:path';
+import {zipSync, strToU8} from 'fflate';
+export async function buildTalkAssets(root) {
+    const assets = path.join(root, 'docs/talk-lessons/assets');
+    await mkdir(assets, {recursive:true});
+    const save = async (filename, target, image, ext) => {
+        const assetId = createHash('md5').update(image).digest('hex');
+        target.costumes[0] = {...target.costumes[0], assetId, md5ext:assetId+'.'+ext, dataFormat:ext};
+        await writeFile(path.join(assets, filename), zipSync({'sprite.json':strToU8(JSON.stringify(target)), [assetId+'.'+ext]:image},{mtime:new Date(1980,0,1)}));
+    };
+    const base = (name) => ({isStage:false,name,variables:{},lists:{},broadcasts:{},blocks:{},comments:{},currentCostume:0,costumes:[],sounds:[],volume:100,visible:false,x:0,y:0,size:100,direction:90,draggable:false,rotationStyle:"don't rotate"});
+    for(const [actor,filename,name] of [['pura','pura-explain.png','プラ（講座）'],['moko','moko-think.png','モコ（講座）']]){
+        const image=await readFile(path.join(root,'story/assets',filename));
+        const width=image.readUInt32BE(16),height=image.readUInt32BE(20);
+        const target=base(name); target.size=18000/Math.max(width,height);
+        target.costumes=[{name,bitmapResolution:2,rotationCenterX:width/2,rotationCenterY:height/2}];
+        await copyFile(path.join(root,'story/assets',filename),path.join(assets,filename));
+        await save(actor+'.sprite3',target,image,'png');
+    }
+    await copyFile(path.join(root,'story/assets/moko-celebrate.png'),path.join(assets,'moko-celebrate.png'));
+    const t=base('講座：星の個数のコード例（実習は別作品）');
+    t.costumes=[{name:'星',bitmapResolution:1,rotationCenterX:50,rotationCenterY:50}];
+    const star=strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3z" fill="#ffd45b" stroke="#9a6429" stroke-width="3"/></svg>');
+    t.variables.count=['星の個数（例）',5];
+    t.blocks={key:{opcode:'event_whenkeypressed',next:'set',parent:null,inputs:{},fields:{KEY_OPTION:['g',null]},shadow:false,topLevel:true,x:45,y:45},
+      set:{opcode:'data_setvariableto',next:null,parent:'key',inputs:{VALUE:[1,[4,'5']]},fields:{VARIABLE:['星の個数（例）','count']},shadow:false,topLevel:false}};
+    await save('practice.sprite3',t,star,'svg');
+}

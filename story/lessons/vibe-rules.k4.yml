@@ -1,0 +1,146 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
+
+kamishibai: "4.0"
+variables:
+  title: "AIとの約束を決めよう"
+  summary: "作業範囲・最小限の権限・検査・人間の承認・秘密保護を共通ルールとして明記できます。"
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-01
+        text: "AIに星を取る演出だけをお願いしたのに、素材や公開設定まで変える固定の誤例があったよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-02
+        text: "一度だけ「変えないで」と言うより、この作品で毎回守る作業ルールを決めておきたいね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-03
+        text: "もし勝手に他のフォルダを読んだり作品を外へ送ろうとしたら、どうする？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-01
+        text: "AGENTS.mdのようなファイルは、いくつかのAIエージェントが作業の指示として参照するよ。利用ツールによってはCLAUDE.mdなど別の仕組みを使うこともある。対応は使うツールの説明を確認してね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-02
+        text: "「毎回守る約束」はルール、今回だけの変更は依頼。例えば保存・停止した練習コピーだけで作業して、指定したスクリプト以外は人間に聞く、というルールだね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-03
+        text: "使わせるのは必要なファイルへの最小限の権限。パスワード、APIキー、個人情報、本番作品を渡さない。外部送信や公開の許可は編集とは別に考える。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-04
+        text: "ルールに書いてあるだけでは技術的に操作を防げるとは限らないよ。実際の権限設定も確認しよう。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-01
+        text: "練習フォルダか演習のルール見本を開こう。見本は「星集めゲームを編集する。作業完了時に変更内容を報告する。」という短いルールだよ。作品を実際に編集するなら別タブの練習用コピーを停止して保存してからね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-02
+        text: "共通ルールに「対象スクリプトだけを変更。対象外は相談。秘密は読み出さず送らない。許可のないコマンドや外部送信、commit、push、merge、公開はしない」を追記してみよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-03
+        text: "もうひとつ。「Starterに記載された固定版のsb3-toolchainでcheckを行う。実際の差分と結果、できなかった確認を報告する」。バージョンやコマンドは見本か実フォルダの説明を確認してね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-04
+        text: "固定例Aは星の演出だけ、例Bは素材・公開設定も変更し転送まで行う。書いた約束を参照して、どこが適合し、どこが違反か考えよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05
+        text: "実AIの利用が許可された人だけ実作業をしてもよいよ。変更後には差分と実際の検査結果を人間が見よう。固定例だけの場合は本当の操作や検査の結果があったとは記録しないでね。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: more-01
+        text: "AIが「ルールを守りました」と言ったら、もう確認は不要かな？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-02
+        text: "いいえ。ルールはお願いの一部。権限設定、実際に変わったファイル、動作、検査ログを自分で確認し、意図しない変更は取り込まないようにする。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-03
+        text: "実行できない確認が残っていたら未実施と書いて、必要なら停止。未知のコマンドも実行せず、相談しよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-04
+        text: "こうして約束と権限を明確にし、検証することが、AIと安心して協働する第一歩だね。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

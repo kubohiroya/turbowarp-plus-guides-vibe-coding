@@ -1,0 +1,196 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+variables:
+  title: AIに仕事を任せてレビューしよう
+  summary: IssueとPRの対応を確認し、CI・差分・動作の証拠を基に人間が採否を判断できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-01
+        text: "AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-02
+        text: "よかったね。でも、お願いしていない部分まで変えていないかな？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-03
+        text: "終了の画面が出たら合格じゃないの？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-04
+        text: "プレイ中の移動や星の得点は変えない約束だったよね。どこを見れば安心して採用できるか予想してみよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-05
+        text: "そうか。結果だけじゃなく、変更したブロックと試した動作も見ないとね。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-01
+        text: "やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-02
+        text: "Issueは仕事の内容、ブランチは変更する作業の流れ、PRは変更を取り込んでほしいという提案だね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-03
+        text: "エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合がある。権限によって出来ることは違うよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-04
+        text: "CIは自動検査・ビルドを行う仕組み。緑の合格表示は、その検査に通ったという意味なんだ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-05
+        text: "CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれない。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-06
+        text: "レビューは、Issueに書いた条件、変更、検査の結果、実際の動作を照らし合わせることだね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-07
+        text: "マージは変更を取り込む操作。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出そう。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-01
+        text: "今回は模擬PRと固定したCI結果を使う。GitHubへ送信したり、本物のCIを実行したりしていない練習だよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-02
+        text: "開始mainの作品と二つの提案を用意しよう。Issueは「終了時に画面を出す。他のルールと操作は維持する」。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-03
+        text: "AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。許可のないpushやmergeはしない。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-04
+        text: "まず、固定されたPRの差分を読み、終了画面以外のコードまで変えた案がないか探そう。その理由も考えてね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05
+        text: "CIの記録を読み、何を検査したかと、何が未確認かを分けて書く。報告だけでなく、実際の検査結果が証拠だよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-06
+        text: "練習用のSB3を別タブに開いて、初期画面、プレイ中の移動と得点、終了時の表示、再開始を確認しよう。使えない動作は未実施と書こう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-07
+        text: "期待した結果と観察を記録したら、Issueと合っている案を採用候補に。余計な変更には修正要求を書く。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-08
+        text: "例は「終了画面は確認できましたが、移動速度が変わっています。基準の速度に戻して、差分とテスト結果を更新してください」。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-09
+        text: "もし更新されたPRなら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認しよう。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: more-01
+        text: "問題。自動検査に合格したけれど、Issueにない変更があった。すぐマージする？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-02
+        text: "しないよ。何が変わったかを確認し、修正を求める。検査の限界も考えよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-03
+        text: "実際の送信は、専用の許可済リポジトリで、アカウントや権限を持つ人だけ。作業権限と公開権限は別だよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-04
+        text: "レビューの練習は紙やメモだけでもできる。送信やマージをしなくても、根拠を示して判断できたら学べたことになるね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-05
+        text: "最後は人間が採否とマージを決めよう。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

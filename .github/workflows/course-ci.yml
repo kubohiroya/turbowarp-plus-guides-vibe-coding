@@ -1,0 +1,61 @@
+name: Course CI
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify-course:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk python3-pil
+      - run: npx playwright install --with-deps chromium
+      - run: npm run prepare:app
+      - run: npm run build
+      - run: npm test
+      - run: npm run check:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-docs
+          path: docs/
+          if-no-files-found: error
+      - name: Verify playback in deployed Plus Editor
+        run: node test/editor-smoke.mjs
+      - name: Upload editor playback diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-playback-results
+          path: editor-test-results/
+          if-no-files-found: ignore
+      - name: Prepare Pages artifact (manual main dispatch only)
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/
+  deploy-pages:
+    needs: verify-course
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed course (manual)
+        id: deployment
+        uses: actions/deploy-pages@v4

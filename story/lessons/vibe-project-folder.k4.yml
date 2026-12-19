@@ -1,0 +1,191 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# 操作の指示は実操作または模擬資料で別途確認します。
+
+kamishibai: "4.0"
+variables:
+  title: "バイブコーディング：AIと作品を共有しよう"
+  summary: "SB3・作品フォルダ・Editorの未保存編集・AIアクセスの違いを理解し、保存と停止、外部変更確認、競合保護、必要な再読み込みの順序を説明する。"
+  motivation_title: "動機"
+  feature_title: "機能"
+  practice_title: "使い方"
+  more_title: "補足"
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-01
+        text: "AIと作品を作るなら、僕もAIも同時に直したほうが早いのかな？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-02
+        text: "もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-03
+        text: "まだ保存していなかった僕の編集が失われたら困るな。どうやって渡せばいいんだろう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-04
+        text: "作品をどこに置いているかから考えよう。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-01
+        text: "SB3は作品をひとまとめにしたファイル。作品フォルダは、内容をいくつかのファイルに分けた形式なんだ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-02
+        text: "project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-03
+        text: "Editorでブロックを動かしても、保存する前は未保存の編集なんだね。外のフォルダに保存した内容とは違うことがある。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-04
+        text: "ブラウザ内のOPFSは、ブラウザが管理する保存領域。ローカルフォルダやcloneしたGitリポジトリとは同じ場所じゃないよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-05
+        text: "AIを開くだけで、その領域を読めると思っていたよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-06
+        text: "使いたいAIや環境の利用条件、実際に許可されたアクセス先を確認してね。作品フォルダの場所や権限を勝手に広げない。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-07
+        text: "パスワードや秘密は渡さない。それに公開やGitHubの更新まで許可する必要はないよね。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-01
+        text: "教材と練習作品は別に開こう。練習用の使い捨てコピーAだけを使うよ。対応環境か固定資料の学習経路かを先に選んでね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-02
+        text: "練習作品を停止して、編集を保存する。未保存やコミットしていない変更を確認し、AIとの同時書き込みを避けよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-03
+        text: "依頼は「この練習フォルダの星を並べるコードだけ5から6。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回は模擬AIの固定変更Bでも試せるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-04
+        text: "外で変えたら、書き込みが終わるまで待つよ。対応環境では「外部変更あり」や「ファイル」の「外部変更を確認」を確かめよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-05
+        text: "保存済みで停止中ならスクリプト変更が反映される場合がある。変更前後を比較して実行し、星6個になったかを確かめるね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-06
+        text: "Cの例は未保存の編集があるまま外でも変わった。上書きしたら何が失われるかな？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-07
+        text: "「比較して選ぶ…」などが利用できる場合も、今回は未保存編集を残す。両方の内容を見て、勝手に破棄しない。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-08
+        text: "Dの例は素材の追加など、作品全体を読み直す必要がある変更だよ。編集内容を保護し、練習作品だけを再読み込みして、素材と動作を確かめよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-09
+        text: "練習作品の再読み込みで、別に開いたこの教材は閉じないね。固定資料の経路なら実機操作は未実施と記録するよ。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: more-01
+        text: "同じ作品を同時に直さず、どちらがいつ変更するか決めると安心だね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-02
+        text: "問題。Editorで未保存の編集がある状態で、AIがフォルダを書き換えたらすぐ上書きしていい？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-03
+        text: "だめだね。未保存編集を保護して差分を比べる。保存・停止・対象の確認ができるまで外での変更を行わない。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-04
+        text: "OPFSが外部AIから直接読めるとも決めつけないでね。対応した連携か、許可された練習コピーか、固定資料を使おう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-05
+        text: "今回のB、C、Dでは何が起きたか、どの操作が実際にできて、どれを資料で確かめたかを分けて記録しよう。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

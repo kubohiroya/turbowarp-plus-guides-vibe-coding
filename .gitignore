@@ -1,0 +1,8 @@
+node_modules/
+app-base/
+docs/work/
+docs/talk-lessons/
+docs/exercises/
+docs/index.html
+story/vibe-coding.k4.yml
+*.log

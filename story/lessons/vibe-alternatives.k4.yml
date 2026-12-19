@@ -1,0 +1,196 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
+
+kamishibai: "4.0"
+variables:
+  title: いくつかの作り方を試そう
+  summary: 同じ基準版から変更案を分けて試し、観察結果を基に採用・保留を判断できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-01
+        text: "星集めをもっと手ごたえのあるゲームにしたいな。星の個数を増やす案はどう？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-02
+        text: "私は制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-03
+        text: "AIに両方まとめて頼んだら早いかも。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-04
+        text: "それだと、面白くなった理由が星の数なのか時間なのか分かりにくくなるよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-05
+        text: "じゃあ予想しよう。星を増やす案と時間を変える案、それぞれ何が難しくなると思う？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-01
+        text: "基準版Aから、星の個数を5個から6個に変えるBと、制限時間を20秒から15秒に変えるCを分けて試そう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-02
+        text: "枝分かれした作業の流れをブランチというんだね。Aは残したまま、BとCを独立に変えられる。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-03
+        text: "比較のため、開始状態や操作方法、実行回数は同じにする。変更していいものと、変えないものを指示に書こう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-04
+        text: "公平さ、操作のしやすさ、難しさや楽しさも、自分が何を重視するか先に決めよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-05
+        text: "AIのおすすめは候補の一つ。実際に遊んで、自分の観察結果から決めるんだ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-06
+        text: "ブランチを切り替えると作品の中身が変わることがある。先に実行を止め、作業を保存して、残したい変更を記録しよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-07
+        text: "未保存や未コミットの変更が残るなら、無理に切り替えない。複製した練習作品で試せるよ。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-01
+        text: "別タブのA、B、Cの教材を用意しよう。実際の履歴を使える環境なら、複製したリポジトリでBとCが同じAを起点とすることを確かめる。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-02
+        text: "認証なしの練習では固定された変更案や対話で比べよう。実際にAIへ送信したり、ブランチを切り替えたりしたわけではないよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-03
+        text: "指示を二つに分けるよ。「Aを基準に星の個数だけ変更し、時間や移動を維持」「Aを基準に制限時間だけ変更し、星の数や移動を維持」。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-04
+        text: "BとCの差分をそれぞれAと比べ、指定以外の変更がないか見よう。まず何が違うか予想し、答えは見比べてから。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05
+        text: "毎回初期状態に戻して同じ入力を試す。星の個数、時間、得点、動きやすさを観察して、どの条件を試したか記録しよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-06
+        text: "タイマー等を実行できない場合は、用意された固定差分の値と説明を比較し、その動作は未実施と書こう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-07
+        text: "私ならB。というだけでは根拠にならないね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」など、自分の観察を書こう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-08
+        text: "再検証が必要なら保留もできる。採用しない案を消さなくてもいいんだ。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: more-01
+        text: "うーん、BとCのどちらかしか選べないの？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-02
+        text: "混ぜることもできるけれど、それは新しい案。両方を混ぜた状態で、もう一度検証が必要だよ。勝手に統合しないでね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-03
+        text: "問題。「Bの星を増やす変更とCの時間を短くする変更を、最初から一緒に頼むと比較は楽になる」。正しいかな？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-04
+        text: "最初に分けて試す方が、どの変更がどんな影響を与えたか説明しやすいよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-05
+        text: "今回は比較した条件、実行結果、採用か保留とその理由を残そう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-06
+        text: "採用しなかった案も履歴があれば見返せる。会話を進めるだけで検証が済んだことにはならないよ。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
