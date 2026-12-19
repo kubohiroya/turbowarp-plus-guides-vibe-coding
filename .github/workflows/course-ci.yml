@@ -39,15 +39,18 @@ jobs:
           name: editor-playback-results
           path: editor-test-results/
           if-no-files-found: ignore
-      - name: Prepare Pages artifact (manual main dispatch only)
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - name: Prepare Pages artifact (explicitly approved publication)
+        if: "success() && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release(course): publish ')))"
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs/
   deploy-pages:
     needs: verify-course
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: "success() && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release(course): publish ')))"
     runs-on: ubuntu-24.04
+    concurrency:
+      group: course-pages
+      cancel-in-progress: false
     permissions:
       contents: read
       pages: write
@@ -56,6 +59,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy reviewed course (manual)
+      - name: Deploy reviewed course (approved release)
         id: deployment
         uses: actions/deploy-pages@v4
