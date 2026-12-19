@@ -35,6 +35,13 @@ test('all 16 SB3s contain pinned runtime, editable source, startup and matching 
    const z=unzipSync(data);const p=JSON.parse(strFromU8(z['project.json']));
    assert.ok(z['tw-plus/workspace.json']);
    assert.ok(p.targets.some(t=>t.name==='Pura'));assert.ok(p.targets.some(t=>t.name==='Moko'));assert.ok(p.targets.some(t=>t.name==='Heading'));
+   const options=p.targets[0].comments['plus-stage-options'].text;
+   const {plusPresentation}=JSON.parse(options.slice(options.indexOf('{'),options.lastIndexOf('}')+1));
+   assert.equal(plusPresentation.layout,'chat',item.filename);
+   assert.equal(plusPresentation.history,true);
+   assert.deepEqual(plusPresentation.speakers.map(s=>s.target),['Pura','Moko']);
+   const {sourceDocuments}=p.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+   assert.equal(sourceDocuments.entryPath,path.basename(item.source));
    assert.equal(p.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup,'story');
    assert.ok(Object.values(p.targets[0].blocks).some(b=>b.opcode.endsWith('__embeddedYamlRoot')));
    assert.equal(item.sections,item.filename==='vibe-coding-4.0.sb3'?60:4);

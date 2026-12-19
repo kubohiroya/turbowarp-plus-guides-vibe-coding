@@ -2,6 +2,14 @@
 # 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "「いい感じに」を言葉にしよう"
   summary: "要求の対象・動作・変えない条件・完成条件を具体化し、変更案の採否を説明できます。"

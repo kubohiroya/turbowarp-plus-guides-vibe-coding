@@ -6,7 +6,7 @@ AIと話してつくる。自分で確かめ、育てていく。
 
 ## 利用とビルド
 
-Node.js 24以上、Chromium、日本語フォント（Noto Sans CJK）を準備。
+Node.js 24以上、Chromium、Python 3とPillow、fontconfig、日本語フォント（Noto Sans CJK）を準備。別のフォントを使う場合は `VIBE_DIAGRAM_FONT` と `VIBE_DIAGRAM_BOLD_FONT` に標準・太字のファイルを指定します。
 
 ```sh
 npm ci --ignore-scripts
@@ -14,9 +14,10 @@ npx playwright install chromium
 npm run prepare:app
 npm run build
 npm test # 構造・教材整合・実Scratch VMによる回帰検査
+npm run check:web # トップと会話目次の表示・キーボード操作・動きの軽減
 ```
 
-公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定する。公開の明示承認後、レビュー済みPRをmainへ統合する際に**最終マージコミットのメッセージを `release(course): publish ` で開始**すると、mainのpushに対するCourse CIの全検査成功後に自動デプロイする。PRのタイトルやブランチ内のコミットだけでは公開しない。mainの通常pushでも公開しない。従来どおり、承認後にmain上でCourse CIを手動実行（workflow_dispatch）して公開することもできる。公開ジョブの権限はデプロイ時だけ付与する。
+公式Kamishibai App 4.0.108のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定する。公開の明示承認後、レビュー済みPRをmainへ統合する際に**最終マージコミットのメッセージを `release(course): publish ` で開始**すると、mainのpushに対するCourse CIの全検査成功後に自動デプロイする。PRのタイトルやブランチ内のコミットだけでは公開しない。mainの通常pushでも公開しない。従来どおり、承認後にmain上でCourse CIを手動実行（workflow_dispatch）して公開することもできる。公開ジョブの権限はデプロイ時だけ付与する。
 
 ## 正本・進行
 
@@ -26,7 +27,7 @@ npm test # 構造・教材整合・実Scratch VMによる回帰検査
 - `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
 - `exercises/environment-capabilities.json`：環境別能力表の正本。公開版の環境別能力表と検証範囲を生成する。
 - `scripts/build-fixtures.mjs`：独立実習作品の生成。
-- `npm run build:diagrams`：4分類×15単元のGIF/静止画。Webでは静止画を既定とし、再生・停止・各場面選択を明示操作。
+- `npm run build:diagrams` で4分類×15単元のGIFと静止画を作成します。講座トップと会話目次、Plus Editorの「解説」で同じ図解を使います。詳しくは[図解の更新手順](story/diagrams.md)を参照してください。
 - 実操作イベントが未提供のため、会話の進行と練習完了を分離。講座と実習は別タブにし、作品の再読込・復元で案内を消さない。
 
 ## 学習環境
