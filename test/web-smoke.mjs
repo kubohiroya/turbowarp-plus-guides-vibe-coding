@@ -19,5 +19,12 @@ try {
  assert.equal(await page.getByRole('link',{name:'学習記録・試用評価票（Markdown）'}).count(),1);
  await page.goto(new URL('../docs/exercises/index.html',import.meta.url).href);
  assert.ok(await page.locator('a[href="evaluation.md"]').count());
+ await page.getByRole('link',{name:'環境別能力表'}).click();
+ assert.equal(await page.locator('[data-capability]').count(),12);
+ assert.equal(await page.getByRole('table').count(),2);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'environment page flows on mobile');
+ assert.ok(await page.locator('.capability-table').first().evaluate(el=>el.scrollWidth>el.clientWidth),'wide capability tables scroll inside their own region');
+ await page.locator('.capability-table').first().focus();
+ assert.equal(await page.locator('.capability-table').first().evaluate(el=>document.activeElement===el),true);
  console.log('Web smoke passed: 15 lessons, 60 diagrams, responsive viewport, still/play/stop/keyboard');
 } finally {await browser.close();}

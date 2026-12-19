@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "title": "環境別能力表：作品・AI・GitHubを安全につなぐ",
+  "updated": "2026-12-19",
+  "principle": "教材は認証なしでも全15単元を学べます。製品の対応仕様と、今回実際に確かめた操作は別です。外部AIの起動は作品へのアクセス許可ではなく、GitHubへの接続は送信の承認ではありません。",
+  "environments": [
+    {
+      "id": "pages",
+      "name": "教材Pages・固定資料",
+      "condition": "閲覧できるブラウザー。AI・GitHubアカウント不要。",
+      "storage": "独立SB3をダウンロード・対応Editorで実行。固定対話・差分・模擬PR・図解。",
+      "external": "展開した練習コピーを別ツールに渡す場合のみ。資料の閲覧だけでは実AIも実Gitも動かない。",
+      "evidence": "確認済：全15単元の固定資料、生成物とVM試験。実AI利用・送信の証拠ではない。"
+    },
+    {
+      "id": "native-web",
+      "name": "Web・端末の作品フォルダ",
+      "condition": "File System Access対応のChrome/Edge等。端末のフォルダ選択・読み書き許可が必要。Safari/Firefoxは公式ガイド上この経路を選べない。",
+      "storage": "SB3-toolchain v1形式の作品フォルダを開く・保存。通常の.gitディレクトリがあれば、対応EditorのローカルGitを利用。",
+      "external": "保存・停止後、明示許可した使い捨てフォルダを外部CLI／AIと共有。外部変更を確認し、部分反映／全体再読込／未保存競合の保護を行う。",
+      "evidence": "確認済：Linux上のChromiumで実ディレクトリハンドルを利用し外部変更・再読込・復元・競合保護を検証。Windows/macOS/Edgeの物理端末は未確認。"
+    },
+    {
+      "id": "opfs",
+      "name": "Web・ブラウザー内の作品フォルダ（OPFS）",
+      "condition": "ブラウザーが管理する保存領域。同一ブラウザープロファイル・同一origin（scheme、host、port）内。Chrome/Edgeでも選択可、端末フォルダ不可のSafari/Firefoxではこちらを使用。",
+      "storage": "保存後、「ファイル」→「別の場所から開く」→「ブラウザーに保存したフォルダを開く…」。一覧で作品名を押して詳細を展開し、「開く」または「ZIPで書き出す」を選ぶ。SB3は作品を開き、「Save a Copy of the Project…」（作品のコピーを保存）で「SB3 file」を選んで保存する。",
+      "external": "通常の外部CLI／AIはOPFSを直接読むことができない。ZIPを明示出力し、別の練習フォルダへ展開して許可する。OPFSはサイトデータの消去等で失われ得るのでバックアップする。",
+      "evidence": "確認済：Linux上のChromiumで保存・同一origin再オープン・実ZIP出力（展開後CLI check成功）・別contextとの分離。SB3は保存先選択APIのない場合のダウンロード経路で出力し、CLI import/check成功。ネイティブ保存先選択ダイアログとSafari/Firefoxの物理端末は未確認。"
+    },
+    {
+      "id": "local-helper",
+      "name": "Web・ローカル補助プロセス連携",
+      "condition": "対応する補助プロセスとそのURLで開いたEditor。通常配信サイトのOPFSとは保存領域が異なる。",
+      "storage": "公式ガイドでは、対応環境のファイルタブに「VSCodeで編集」が提供される。ローカル連携がなければ無効。",
+      "external": "「VSCodeで編集」は許可した作業コピーを開く経路。取り込むか破棄するかを人が選び、必要なら元の作品へ保存。AIサービス起動とは別。",
+      "evidence": "仕様照合のみ：補助プロセスの実際の接続・許可・編集は未確認。"
+    },
+    {
+      "id": "desktop",
+      "name": "TurboWarp Plus Desktop",
+      "condition": "対応するDesktop本体・同梱Editorを使用。配布版のビルド情報・操作の利用可否を確認。",
+      "storage": "対応版で端末の作品フォルダを開く・保存し、ローカルGitを利用。",
+      "external": "端末上の許可済み練習フォルダを外部CLI／AIと共有。GitHub接続方式は対応ビルドのGitHub App、fine-grained PAT、Git credential helper等に依存。",
+      "evidence": "仕様照合のみ：Desktop本体・Windows/macOSの物理端末・認証方式は未確認。"
+    },
+    {
+      "id": "cli",
+      "name": "端末のCLI・コーディングAI",
+      "condition": "展開した練習フォルダ、必要なNode.js/Git/固定版sb3-toolchain。AIの実サービス利用は別途アカウント・規約・費用・アクセス許可を確認。",
+      "storage": "SB3の展開・検査・再生成、通常のcloneやローカルGitに対応。外部ツールでの作業はEditorのGitHub接続を必須としない。",
+      "external": "AGENTS.md / CLAUDE.mdの許可範囲でproject.source.json等を変更。check/buildの結果・差分・実行結果を確認。CLIのGit認証やGitHubへの送信は別承認。",
+      "evidence": "確認済：Linux/Node.jsの固定版検査・再生成、ローカルGitと実AIエージェントで限定編集。個別AIサービスの認証・許可UI・料金は未確認。"
+    }
+  ],
+  "github": [
+    {
+      "id": "local-git",
+      "operation": "ローカルGit・差分・履歴・復元",
+      "disconnected": "対応Editorの通常の.git付き作品フォルダ、またはローカルGitで実施可能。ローカル記録者・明示承認を確認。",
+      "connected": "GitHub接続は不要。リモートを変更する操作とは別。",
+      "evidence": "確認済：専用fixtureで履歴復元、取消、未保存・未コミット拒否、対象外の保持。"
+    },
+    {
+      "id": "public-pr",
+      "operation": "公開リポジトリのPR一覧・差分閲覧",
+      "disconnected": "対象公開リポジトリを選んでEditorの「マージ」→「PR一覧」→「変更ファイル」。GitHubのFiles changed/Checksや公開APIでも閲覧可能。公開APIの制限・通信状態に依存。",
+      "connected": "閲覧のための書込許可は不要。CI状態は取得できる場合だけ確認。比較枠の「確認済み」は端末のブラウザー内の進捗印であり、GitHubへのレビュー送信ではない。",
+      "evidence": "確認済：既存公開練習PRを未接続の公開Editorで一覧取得し、project.source.jsonのブロック差分表示まで確認。公開APIでも実差分・CI結果を取得。GitHubへのレビュー送信は未実施。"
+    },
+    {
+      "id": "private-pr",
+      "operation": "非公開PR・比較したPR版の起動",
+      "disconnected": "非公開PRは閲覧不可。公開PRのSB3を利用できる場合は、GitHubのChecks等で取得できる成果物を別タブで開く。",
+      "connected": "対象リポジトリの読取権限を得た接続が必要。比較したPR版の起動は接続・対応作品フォルダ・安全な作業状態を確かめる。",
+      "evidence": "仕様照合のみ：認証付き非公開PR、比較版の起動は未確認。"
+    },
+    {
+      "id": "sync",
+      "operation": "リモート取得・fetch・pull",
+      "disconnected": "Editorの対象リポジトリ未接続では同期不可。許可された通常のclone等を外部Gitで準備する経路は別。",
+      "connected": "接続先を設定したWeb版または対応Desktopの必要な読取権限。pullの前に保存・停止と作業状態を確認し、必要なら作品を再読込。",
+      "evidence": "仕様照合のみ：認証付きの取得・fetch・pullは未確認。"
+    },
+    {
+      "id": "pr-write",
+      "operation": "push・PR作成・レビュー送信",
+      "disconnected": "Editorで送信不可。固定資料・読取・ローカルレビューで代替。CLI/GitHubの送信にはそのツール側の別の認証・承認が必要。",
+      "connected": "書込可能な接続（push許可・対象リポジトリ権限等）を確認。レビュー送信には送信許可と接続先のレビューAPI・権限も必要。送信前に差分・対象・内容を人が確認。",
+      "evidence": "未実施：外部の認証・送信、実PR作成・レビュー・CIの新規実行。"
+    },
+    {
+      "id": "merge-publish",
+      "operation": "マージ・タグ・公開・リリース",
+      "disconnected": "Editorでリモート操作不可。ローカルで採否判断を記録する。",
+      "connected": "対象ブランチ・権限・必要な検査とレビューを確認。EditorのPRマージはスカッシュ。マージ、公開、リリースはそれぞれ人の個別承認が必要。",
+      "evidence": "未実施：リモートへのマージ・公開・リリース。"
+    }
+  ],
+  "constraints": [
+    "使い捨ての練習コピーを使用し、保存・停止・未コミット変更の確認後に外部編集する。競合は勝手に解決しない。利用年齢、学校の規則、サービス規約、費用、秘密情報に配慮する。",
+    "通常の作品フォルダ／cloneを使う。Editorの公式ガイドでは git worktree で追加した作業ツリー、submodule、symlink は非対応。ブラウザーから実行権限の変更を確認することもできない。CLIだけで可能な操作をEditorの対応と混同しない。",
+    "認証の要否は配信がPagesかどうかだけでは決まらない。対象リポジトリへの接続、Web版の接続先設定、Desktopの同梱版、GitHub側と操作ごとの権限を確認。ローカルのコミット記録者はGitHubログインではない。",
+    "Project Folder Starterの初期化（init）とGitHubへのリポジトリ作成・push（publish）は別コマンド。publishは既定で非公開リポジトリを作るが、ghの認証や権限、明示承認が必要。練習に送信・公開は不要。"
+  ],
+  "scope": "実測範囲はLinux上のヘッドレスChromiumとローカルNode.js/Git、Scratch VMを用いた使い捨てコピー。VMの接触・時計・音声は制御入力であり物理操作・実音の検査ではない。他OS・ブラウザー・Desktop、個別AI認証、アクセス許可／拒否、GitHubの書込・レビュー送信、学習者の試用は未実施。実際に操作できなければ固定資料を使い、模擬・実施・未実施を分けて記録する。",
+  "references": [
+    {
+      "label": "Plus Editor公式ガイド：作品フォルダ・ローカルGit・PR比較・接続",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/git/"
+    },
+    {
+      "label": "Plus Editor公式ガイド：GitHubによる作品開発・AI連携",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/"
+    },
+    {
+      "label": "Project Folder Starter：展開・初期化・公開の区別",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-project-folder-starter"
+    },
+    {
+      "label": "sb3-toolchain：検査・再生成",
+      "url": "https://github.com/kubohiroya/sb3-toolchain"
+    },
+    {
+      "label": "講座#21の認証不要検証記録",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/21"
+    },
+    {
+      "label": "公開練習PR #1（閲覧のみ）",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-github-test/pull/1"
+    }
+  ]
+}

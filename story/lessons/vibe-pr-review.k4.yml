@@ -169,7 +169,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: more-03
-        text: "実際の送信は、専用の許可済リポジトリで、アカウントや権限を持つ人だけ。作業権限と公開権限は別だよ。"
+        text: "公開PRは接続なしでも読める場合があるよ。確認済みの印は送信とは別。実際の送信は環境別能力表で権限を確かめてね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
