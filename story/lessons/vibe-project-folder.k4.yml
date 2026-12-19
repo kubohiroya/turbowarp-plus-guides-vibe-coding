@@ -2,6 +2,14 @@
 # 操作の指示は実操作または模擬資料で別途確認します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "バイブコーディング：AIと作品を共有しよう"
   summary: "SB3・作品フォルダ・Editorの未保存編集・AIアクセスの違いを理解し、保存と停止、外部変更確認、競合保護、必要な再読み込みの順序を説明する。"

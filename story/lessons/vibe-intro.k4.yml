@@ -2,6 +2,14 @@
 # 操作の指示は実操作または模擬資料で別途確認します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "バイブコーディング：バイブコーディングって何？"
   summary: "AIとの対話で作品を試作する方法と手作業との違いを説明し、変更を自分で確かめて判断する。"

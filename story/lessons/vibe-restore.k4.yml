@@ -1,5 +1,13 @@
 # 単元の会話・場面・進行の正本（講座用固定例は模擬AIであり実AIへ送信しません）。
 kamishibai: '4.0'
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: 失敗しても元に戻せる
   summary: 閲覧・分岐・復元・コミットの違いを説明し、履歴を守って安全に過去版へ戻す。

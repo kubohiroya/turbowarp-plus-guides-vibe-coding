@@ -2,6 +2,14 @@
 # 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "作りたいものを設計しよう"
   summary: "状態と境界条件を仕様に表現し、期待する動作をテストにして評価できます。"

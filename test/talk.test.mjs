@@ -51,12 +51,33 @@ test('60 independent GIFs with 3 changing frames, stills, captions and checksum 
  const build=await json(path.join(out,'build-manifest.json'));
  for(const [base,entries] of [[root,build.sources],[out,build.files]])for(const [file,expected] of Object.entries(entries))assert.equal(await sha(path.join(base,file)),expected,file);
 });
-test('web course HTML links, keyboard controls, no restore flag or forced animation',async()=>{
+test('both indexes use the help diagrams in lesson order and link to the correct chapters',async()=>{
+ const catalog=(await json(path.join(out,'diagrams.json'))).diagrams;
+ const entries=await Promise.all(lessons.map(async({entry})=>{
+   const guide=await json(path.join(out,entry.file));
+   assert.equal(guide.id,entry.id);
+   const figures=catalog.filter(d=>d.unit===entry.id);
+   assert.deepEqual(guide.diagrams.map(d=>[d.category,d.title,d.src,d.captions]),
+     figures.map(d=>[d.category,d.title,d.gif,d.frames]));
+   return guide.diagrams;
+ }));
+ for(const [file,prefix] of [['index.html',''],['../index.html','talk-lessons/']]){
+   const page=await readFile(path.join(out,file),'utf8');
+   const data=JSON.parse(page.match(/<script type="application\/json">([^<]+)<\/script>/)[1]);
+   assert.deepEqual(data,entries.map(row=>row.map(d=>({...d,src:prefix+d.src}))));
+   const targets=Array.from(page.matchAll(/class="di-unit" href="([^"]+)"/g),m=>m[1]);
+   const target=prefix ? 'talk-lessons/index.html' : '';
+   assert.deepEqual(targets,lessons.map((_,i)=>target+'#chapter-'+String(i+1).padStart(2,'0')));
+   assert.doesNotMatch(page,/data-play|data-stop|data-frame=|\.gif" download/);
+ }
+});
+
+test('web course HTML links, reduced motion alternatives and independent practice',async()=>{
  const page=await readFile(path.join(out,'index.html'),'utf8');
  assert.equal((page.match(/<article id="chapter-/g)||[]).length,15);
  assert.equal((page.match(/<figure class="diagram"/g)||[]).length,60);
  assert.doesNotMatch(page,/twPlusGitRestoreVersion=1/);
- assert.match(page,/ArrowLeft/);assert.match(page,/prefers-reduced-motion/);assert.match(page,/data-stop/);
+ assert.equal((page.match(/<source media="\(prefers-reduced-motion: reduce\)"/g)||[]).length,60);
  assert.match(page,/別のタブ/);
  for(const l of lessons){assert.match(page,new RegExp(l.entry.id+'-4\\.0\\.sb3'));assert.ok((await stat(path.join(root,'docs/work',l.entry.id+'-4.0.sb3'))).size>0);}
  assert.ok((await stat(path.join(root,'docs/exercises/index.html'))).size>0);

@@ -1,5 +1,13 @@
 # 単元の会話・場面・進行の正本（講座用固定例は模擬AIであり実AIへ送信しません）。
 kamishibai: '4.0'
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: AIと一緒にバグを直そう
   summary: 症状・期待・再現手順・原因仮説・修正・再テストを分け、観察に基づいて最小修正へ進む。

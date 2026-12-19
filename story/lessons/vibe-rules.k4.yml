@@ -2,6 +2,14 @@
 # 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "AIとの約束を決めよう"
   summary: "作業範囲・最小限の権限・検査・人間の承認・秘密保護を共通ルールとして明記できます。"

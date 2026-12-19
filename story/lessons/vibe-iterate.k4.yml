@@ -2,6 +2,14 @@
 # 操作の指示は実操作または模擬資料で別途確認します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "バイブコーディング：動かして、もっとよくしよう"
   summary: "試行、観察、根拠のあるフィードバックを繰り返す。音の発生・得点1回・移動継続を比較し、症状と期待動作を明示して再指示する。"

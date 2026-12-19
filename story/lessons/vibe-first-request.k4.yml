@@ -2,6 +2,14 @@
 # 操作の指示は実操作または模擬資料で別途確認します。
 
 kamishibai: "4.0"
+stage: {width: 480, height: 360, mode: short, fit: contain}
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: "バイブコーディング：AIにお願いしてみよう"
   summary: "目的、変更する対象と数値、変えない条件、確認方法を含む指示を書き、固定差分の採否を自分で決める。"

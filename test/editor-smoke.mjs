@@ -51,7 +51,7 @@ try {
     });
     const url = new URL('editor.html', host);
     url.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: artifactUrl}).toString();
-    const bubble = '[data-bubble-surface][visibility="visible"] [data-bubble-layer="text"]';
+    const bubble = '.plus-tutorial-chat:not([hidden]) [role="log"]';
     const waitForSpeech = async expected => {
       await page.waitForFunction(({selector, text}) => {
         const normalize = s => s.replace(/\s+/gu, '');
