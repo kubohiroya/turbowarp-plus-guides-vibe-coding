@@ -48,7 +48,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-02
-        text: "まず制限時間を表示して0で止める。次に時間切れで終了状態に切り替える。終了状態を試してから難易度と終了画面を追加する。"
+        text: "まず残り時間を表示してプレイ中に減らし、0でカウントを止める。次に時間切れで終了状態に切り替える。最後に難易度と終了画面を別々に追加する。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -81,22 +81,32 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-02
-        text: "じゃあ最初のIssue。「残り20秒を表示し、減らして0で止める」。終了後の入力停止と難易度、画面は次の課題なので変えない。移動・得点・素材も維持だね。"
+        text: "じゃあ最初のIssue。「残り20秒を表示し、プレイ中は減らして0で止める」。時間切れでの終了状態や追加の入力停止は次の課題。既存のクリア判定・移動・得点・素材を維持だね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-03
-        text: "この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まること、減ること、0より小さくならないことの確認結果を示して」。"
+        text: "この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まり0未満にならないこと、既存のクリア判定・操作が変化しないことの確認結果を示して」。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-04
-        text: "base.sb3と時間だけが先にできた中間状態timer-bad-end.sb3を開いて比べ、固定の大変更例も参照しよう。今回必要なのは時間の変数・表示とカウント処理。難易度や画面などの差分が混ざっていないかを確かめてね。"
+        text: "base.sb3と中間版timer-only.sb3を比べよう。追加するのはステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-05
-        text: "timer-bad-end.sb3を実行できるなら、緑の旗を押して開始、カウント、0秒で停止を確かめよう。この段階で入力が停止しないとしたら、それは次のIssueの範囲だと記録する。"
+        text: "timer-only.sb3で緑の旗を押し、星を残して20から0秒まで減ることを確認。もう少し待っても0のまま。0秒でもまだプレイ中で、移動と得点は続くよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-05a
+        text: "次に星を全部集めよう。base.sb3と同じようにクリアになり、矢印キーを押しても動かない。時間以外に変更がないことも確認できたね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05b
+        text: "一方、誤例timer-bad-end.sb3は状態による移動・加点の制御まで外しているよ。クリア後も動いてしまうから、時間だけの小変更とは言えない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

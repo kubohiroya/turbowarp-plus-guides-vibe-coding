@@ -152,7 +152,13 @@ scenes:
       styles:
       - pura
       stableId: restore-practice-01
-      text: 講座のタブはそのまま、別タブで履歴付きの使い捨て作品を開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
+      text: 講座のタブはそのまま、別タブでhistory-restore.zipを展開した練習フォルダを開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-practice-01-author
+      text: 配布した履歴には練習フォルダだけの架空のGit記録者が設定してあるよ。未設定なら実技ページの準備手順を確認しよう。ログインは不要だよ。
       waitFor: advance
   - Moko.say:
       styles:
@@ -176,13 +182,13 @@ scenes:
       styles:
       - pura
       stableId: restore-practice-05
-      text: 本当に練習用コピーか、正常版Bが対象かを再確認してから同意しよう。未保存やエラーが見つかったらそこで中止するよ。
+      text: 正常版Bが対象か再確認し、「復元してコミット」を押そう。未保存やエラーが見つかったらそこで中止するよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: restore-practice-06
-      text: 再読込した作品を動かして、Bの動作に戻ったか、Rの内容がB、親がC、BとCも履歴に残っているか記録しよう。
+      text: 「作品を再読込」で再読み込みし、星1個で得点1に戻ったか確認。Rの内容はB、親はC、BとCも履歴に残っているか記録しよう。
       waitFor: advance
   - Pura.say:
       styles:

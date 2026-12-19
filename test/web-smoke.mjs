@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.VIBE_CHROMIUM_EXECUTABLE ? {executablePath:process.env.VIBE_CHROMIUM_EXECUTABLE}:{}),args:['--disable-dev-shm-usage']});
 try {
  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await page.goto(new URL('../docs/talk-lessons/index.html',import.meta.url).href);
@@ -16,5 +16,8 @@ try {
  await figure.getByRole('button',{name:'停止'}).click();assert.match(await img.getAttribute('src'),/-2\.png$/);
  await figure.getByRole('button',{name:'場面2'}).focus();await page.keyboard.press('ArrowRight');
  assert.match(await img.getAttribute('src'),/-3\.png$/);
+ assert.equal(await page.getByRole('link',{name:'学習記録・試用評価票（Markdown）'}).count(),1);
+ await page.goto(new URL('../docs/exercises/index.html',import.meta.url).href);
+ assert.ok(await page.locator('a[href="evaluation.md"]').count());
  console.log('Web smoke passed: 15 lessons, 60 diagrams, responsive viewport, still/play/stop/keyboard');
 } finally {await browser.close();}

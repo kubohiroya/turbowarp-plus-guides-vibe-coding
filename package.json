@@ -14,9 +14,10 @@
     "build:dsl": "node scripts/build-dsl-lessons.ts",
     "check:dsl": "node --test test/dsl.test.mjs",
     "build": "npm run build:fixtures && npm run build:diagrams && npm run build:talk && npm run build:dsl",
-    "test": "npm run check:talk && npm run check:dsl && npm run check:fixtures",
+    "test": "npm run check:talk && npm run check:dsl && npm run check:fixtures && npm run check:regression",
     "check:web": "node test/web-smoke.mjs",
-    "check:fixtures": "node --test test/fixtures.test.mjs"
+    "check:fixtures": "node --test test/fixtures.test.mjs",
+    "check:regression": "node --test test/regression.test.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.106",
