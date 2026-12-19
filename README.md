@@ -16,7 +16,7 @@ npm run build
 npm test
 ```
 
-公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pagesの公開は別途設定・承認する。
+公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定し、レビュー後にmainへ統合してからCourse CIをmain上で手動実行する（workflow_dispatch）。手動main実行のときだけPagesへデプロイする。PRや通常pushでは公開しない。
 
 ## 正本・進行
 
