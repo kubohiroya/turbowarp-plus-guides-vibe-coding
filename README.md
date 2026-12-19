@@ -24,11 +24,14 @@ npm test # 構造・教材整合・実Scratch VMによる回帰検査
 - `story/lessons/*.k4.yml`：会話の正本。動機・機能・使い方・補足。発話にはstableId、styles、waitFor: advance。
 - `*.presentation.json`：会話ガイドの配置・注釈・操作待ちだけ（台詞は持たない）。
 - `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
+- `exercises/environment-capabilities.json`：環境別能力表の正本。公開版の環境別能力表と検証範囲を生成する。
 - `scripts/build-fixtures.mjs`：独立実習作品の生成。
 - `npm run build:diagrams`：4分類×15単元のGIF/静止画。Webでは静止画を既定とし、再生・停止・各場面選択を明示操作。
 - 実操作イベントが未提供のため、会話の進行と練習完了を分離。講座と実習は別タブにし、作品の再読込・復元で案内を消さない。
 
 ## 学習環境
+[環境別能力表（公開版）](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/environment.html)（[正本JSON](exercises/environment-capabilities.json)）で、端末フォルダ／OPFS／Desktop／CLI／GitHub接続に応じた機能・権限と実測範囲を確認する。講座目次・各単元・練習作品一覧からも参照できる。
+
 認証なし：固定対話・独立SB3・模擬差分・模擬PRで全単元を学習。実AIを利用していないことを明記。
 実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。展開ソースに同梱された AGENTS.md / CLAUDE.md と固定版 sb3-toolchain の検査手順を読み、認められた範囲だけを変更する。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
 
@@ -42,6 +45,16 @@ npm test # 構造・教材整合・実Scratch VMによる回帰検査
 - `npm test` は生成物の構造・整合性、専用コピーのGit操作、ヘッドレスScratch VMによる実行・回帰を確認する。VM内の接触・仮想時計等を用いる試験はブラウザーの物理操作・実音声検査ではない。
 - CIのEditor smokeは教材起動と次発話を確認する。全場面完走・全実習操作とは区別する。
 - 外部AI利用時のサービス認証・許可設定、実PRの送信、初学者による試用は別途確認する。
+
+認証不要のライブ検証は通常CIとは分け、公開Editor・公開練習資料への接続を許可された環境で任意実行する（公開API制限や通信不調により失敗／保留となる場合がある）。作品は使い捨てコピーのみ。ログイン・GitHubへの送信・公開は行わない。
+
+```sh
+npm run build:fixtures
+node test/check-opfs-live.mjs
+node test/check-public-pr-live.mjs
+```
+
+OPFSの検証で `VIBE_TEST_SB3_DOWNLOAD_FALLBACK=1` を指定すると、保存先選択APIがないブラウザー向けの実SB3ダウンロード経路も検査する（物理端末の保存ダイアログ検査ではない）。固定版をインストール済みの場合は `VIBE_SB3_TOOLCHAIN` に sb3-toolchain 0.35.3 の実行ファイルを指定し、ZIP・SB3出力のCLI検査も行える。
 
 ## ライセンス・参考
 [NOTICE.md](NOTICE.md)を参照。プラとモコ、App、DSLビルダーの共通実装は既存Git講座由来。外部AIガイドの原文転載なし。

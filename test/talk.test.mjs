@@ -61,3 +61,32 @@ test('web course HTML links, keyboard controls, no restore flag or forced animat
  for(const l of lessons){assert.match(page,new RegExp(l.entry.id+'-4\\.0\\.sb3'));assert.ok((await stat(path.join(root,'docs/work',l.entry.id+'-4.0.sb3'))).size>0);}
  assert.ok((await stat(path.join(root,'docs/exercises/index.html'))).size>0);
 });
+
+test('single environment capability source, generated tables, scope, and course links',async()=>{
+ const source=await json(path.join(root,'exercises/environment-capabilities.json'));
+ assert.equal(source.version,1);
+ assert.deepEqual(source.environments.map(r=>r.id),['pages','native-web','opfs','local-helper','desktop','cli']);
+ assert.deepEqual(source.github.map(r=>r.id),['local-git','public-pr','private-pr','sync','pr-write','merge-publish']);
+ const page=await readFile(path.join(out,'environment.html'),'utf8');
+ const rows=[...source.environments,...source.github];
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ for(const row of rows){
+   assert.ok(page.includes('data-capability="'+row.id+'"'));
+   for(const [key,value] of Object.entries(row))if(key!=='id')assert.ok(page.includes(esc(value)),row.id+' '+key);
+ }
+ for(const ref of source.references)assert.ok(page.includes('href="'+esc(ref.url)+'"'));
+ assert.match(page,/同一origin/);assert.match(page,/worktree/);assert.match(page,/未実施/);
+ assert.match(page,/公開リポジトリのPR一覧・差分閲覧/);
+ assert.match(page,/レビュー送信には送信許可/);
+ assert.match(page,/scope="col"/);assert.match(page,/scope="row"/);
+ const files=[['docs/index.html','talk-lessons/environment.html'],['docs/talk-lessons/index.html','environment.html'],['docs/exercises/index.html','../talk-lessons/environment.html']];
+ for(const [file,href] of files)assert.ok((await readFile(path.join(root,file),'utf8')).includes('href="'+href+'"'),file);
+ for(const id of ['vibe-project-folder','vibe-pr-review']){
+   const l=lessons.find(l=>l.entry.id===id);
+   const guide=await json(path.join(out,l.entry.file));
+   assert.ok(guide.sections.some(s=>s.steps.some(step=>step.links?.some(link=>link.url.startsWith('environment.html#')))));
+ }
+ const build=await json(path.join(out,'build-manifest.json'));
+ assert.equal(build.sources['exercises/environment-capabilities.json'],await sha(path.join(root,'exercises/environment-capabilities.json')));
+ assert.equal(build.files['environment.html'],await sha(path.join(out,'environment.html')));
+});
