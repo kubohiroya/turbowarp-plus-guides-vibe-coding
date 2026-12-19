@@ -1,1 +1,41 @@
-# turbowarp-plus-guides-vibe-coding
+# プラとモコのバイブコーディング講座
+
+AIと話してつくる。自分で確かめ、育てていく。
+
+星集めゲームを共通題材とした15単元の教材。短い試作から要求仕様・Git・テスト・レビューへ発展する。 [Epic #1](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/1)・[基盤 #2](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/2)・[Git講座 #29](https://github.com/kubohiroya/turbowarp-plus-guides-git/issues/29)。
+
+## 利用とビルド
+
+Node.js 24以上、Chromium、日本語フォント（Noto Sans CJK）を準備。
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run prepare:app
+npm run build
+npm test
+```
+
+公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pagesの公開は別途設定・承認する。
+
+## 正本・進行
+
+- `story/course.json`：15単元、安定したIDと順序。
+- `story/lessons/*.k4.yml`：会話の正本。動機・機能・使い方・補足。発話にはstableId、styles、waitFor: advance。
+- `*.presentation.json`：会話ガイドの配置・注釈・操作待ちだけ（台詞は持たない）。
+- `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
+- `scripts/build-fixtures.mjs`：独立実習作品の生成。
+- `npm run build:diagrams`：4分類×15単元のGIF/静止画。Webでは静止画を既定とし、再生・停止・各場面選択を明示操作。
+- 実操作イベントが未提供のため、会話の進行と練習完了を分離。講座と実習は別タブにし、作品の再読込・復元で案内を消さない。
+
+## 学習環境
+認証なし：固定対話・独立SB3・模擬差分・模擬PRで全単元を学習。実AIを利用していないことを明記。
+実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
+
+過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
+
+## 評価
+各単元の「予想、操作または観察、結果、説明、応用」を記録し、模擬/実施/未実施を分ける。AIの自己申告、講座を読み終えることだけで合格にしない。学習者の要望・プロンプト・変更差分・テスト・採否根拠を重視。
+
+## ライセンス・参考
+[NOTICE.md](NOTICE.md)を参照。プラとモコ、App、DSLビルダーの共通実装は既存Git講座由来。外部AIガイドの原文転載なし。

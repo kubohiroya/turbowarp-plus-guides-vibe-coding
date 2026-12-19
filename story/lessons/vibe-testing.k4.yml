@@ -1,0 +1,301 @@
+# 単元の会話・場面・進行の正本（講座用固定例は模擬AIであり実AIへ送信しません）。
+kamishibai: '4.0'
+variables:
+  title: 動いているから大丈夫？
+  summary: 正常系・境界値・再実行・回帰を検証し、構造検査と機能テストを区別する。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-motivation-01
+      text: AIが「時間制限を付けました。テストも成功です」と言ってくれたよ。1回目は楽しく遊べた！
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-motivation-02
+      text: でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-motivation-03
+      text: たしかに変だ。新しく始めるなら初めは何点？ 残り時間は何秒？
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-motivation-04
+      text: 得点0、時間20秒だと思う。実際にそうなるか、同じ条件で調べよう。
+      waitFor: advance
+  - goto: feature
+  feature:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-feature-01
+      text: テストは、期待した結果と実際に起きた結果を比べることなんだね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-feature-02
+      text: 普段の操作が期待どおりか確かめるのが正常系。0秒になる瞬間など、状態が切り替わる境目も確かめるよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-feature-03
+      text: 再スタートしたら前の値を引き継がないか、既存の移動も壊れていないかを確かめたい。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-feature-04
+      text: 以前できていた機能が変更後も使えるか調べるのを、回帰テストというよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-feature-05
+      text: sb3-toolchain checkはどうなの？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-feature-06
+      text: 作品データの構造や整合性を検査する道具だよ。成功してもゲームのルールが正しいとは限らない。実行時の確認も必要なんだ。
+      waitFor: advance
+  - goto: practice
+  practice:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-practice-01
+      text: 今回はアカウント不要の練習版を別タブで開こう。AIの報告は模擬応答だよ。検査結果は実際に観察したことだけ記録してね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-practice-02
+      text: まず、版の名前、操作、期待値、実測値、合否を書く表を作ろう。正常版を開始したら、得点0、時間20秒になるはず。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-practice-03
+      text: プレイ中に星を1個取って何点増えるか確認。次に0秒になって終了したら、得点が増えないかも確認してね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-practice-04
+      text: 同じ版で再スタートするね。得点と時間は初期値に戻るかな？ もともとの移動も試すよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-practice-05
+      text: 今度は初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施しよう。予想した値と違うところに不合格を付けてね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-practice-06
+      text: 「2回目に前回の得点が残った。期待0点」と、期待と実測、再現手順を添えて修正を頼めるね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-practice-07
+      text: 構造検査を実施したなら版と結果を表に追記しよう。実施していない検査には、成功と書かないよ。
+      waitFor: advance
+  - goto: more
+  more:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-more-01
+      text: CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあるよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-more-02
+      text: 「AIは成功と言った」は結果の記録ではないんだね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-more-03
+      text: じゃあ難易度を変更したとき、新しいテストとしてどんな条件を追加する？
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: testing-more-04
+      text: 難易度を変えても、星1個で1点、終了後は増えない、再スタートで初期化、を同じように調べる！
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: testing-more-05
+      text: 期待値、実際の証拠、残っている未確認を区別したら、どこまで安心して採用できるか説明できるね。
+      waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
+textStyles:
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,161 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
+
+kamishibai: "4.0"
+variables:
+  title: "「いい感じに」を言葉にしよう"
+  summary: "要求の対象・動作・変えない条件・完成条件を具体化し、変更案の採否を説明できます。"
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-01
+        text: "星集めゲームをもっと楽しくしたいな。プラはどんな変更をお願いする？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-02
+        text: "AIに「もっと面白くして」と頼んでみたことにしよう。何が変わると予想する？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-03
+        text: "ここでは用意された固定の会話例を使うよ。AIが敵を増やす案Aと、星を取ると音が鳴る案Bを返したと考えてみよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-04
+        text: "ぼくは星を取ったときの演出を楽しくしたかったのに、敵を増やすと遊び方まで変わる。どちらがぼくの目的に合うかな？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-01
+        text: "やりたいことが伝わっていないと、AIも何を変更してよいか判断できないよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-02
+        text: "お願いには4つの手がかりを入れよう。対象は星取得スクリプト、動作は短い効果音と瞬間的な拡大だね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-03
+        text: "変えない条件は移動、1個1点、星は5個、クリア条件。完成条件は何かな？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-04
+        text: "1個を取ったとき、音が1回鳴って星が一瞬大きくなり、得点が1だけ増えること。残りの条件も確かめられるね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-05
+        text: "人間の意図が要求。動作を詳しくしたものが仕様。その通りか確かめられる基準を受入条件というんだね。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-01
+        text: "講座とは別のタブで練習作品一覧のbase.sb3を開いて緑の旗を押そう。まず基準版で星の数、移動、1個取ったときの得点、クリア条件を記録してね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-02
+        text: "演習の固定提案Aは敵スプライトと衝突条件の追加、Bは星を取る処理の演出追加だよ。どちらの差分を先に詳しく見る？"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-03
+        text: "自分の指示を書いてみよう。「星を取る時の演出だけを変更。短い音を1回、一瞬大きくして消す。移動・得点・星数・クリア条件は変えない。変更箇所と確かめ方を示す」。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-04
+        text: "練習作品一覧のenemy.sb3とsound.sb3を開き、base.sb3とのブロックの違いを見よう。あるいは許可されたAIに練習用コピーだけを渡して頼んでもいいよ。固定例と実AIの結果は別に記録しよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-05
+        text: "Aの敵や衝突はお願いした変更に含まれていない。Bにも得点ルールなどの余分な変更がないか、差分と動作を確認しよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-06
+        text: "sound.sb3を緑の旗で開始し、星を1個取って音・拡大・1点増加を観察し、星の数や移動とクリア条件も確かめよう。実行できない項目は未実施と記録して、成功扱いにしないでね。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: more-01
+        text: "指示はできるだけ長く書けばよいのかな？　自分の答えを考えよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-02
+        text: "長さではなく、目的が明確で完成を確認できることが大切。迷うところはAIから質問してもらって、人間が決めるといいね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-03
+        text: "「もっと見やすく」なら、例えば背景や文字の色のどちらか、変更する部分と変えない部分、読みやすさの確認方法を決められるね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-04
+        text: "最初のお願いと書き直したお願いを並べ、採用した案と採用しなかった案の理由を、予想と実際の観察に基づいて説明してみよう。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

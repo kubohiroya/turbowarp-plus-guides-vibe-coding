@@ -1,0 +1,151 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# 予想した結果、実際の観察結果、操作を行えなかった場合を区別します。
+
+kamishibai: "4.0"
+variables:
+  title: "大きな仕事を小さく分けよう"
+  summary: "大きな要求を依存関係のある小さなIssueと確認条件へ分け、変更ごとに検証できます。"
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-01
+        text: "AIに「制限時間と難易度と終了画面をまとめてつくって」とお願いしてみたよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-02
+        text: "固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-03
+        text: "何が原因か追うのが難しい。先に小さな変更を確かめてから次に進むには、どう分ければいい？"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-01
+        text: "作業を管理する小さな課題をIssueと呼ぶよ。今やる理由と対象、完成の確認条件を書くんだ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-02
+        text: "まず制限時間を表示して0で止める。次に時間切れで終了状態に切り替える。終了状態を試してから難易度と終了画面を追加する。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-03
+        text: "次の課題が先の課題を必要とするときは依存関係があるよ。難易度は時間、終了画面は終了状態を使うものね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-04
+        text: "変更を試して問題なければ採用し、記録して次に進む。履歴を残す方法はGit講座で詳しく学べるよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-05
+        text: "ついでに素材を変えるような無関係な掃除は、今回のIssueには入れないようにするね。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-01
+        text: "手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-02
+        text: "じゃあ最初のIssue。「残り20秒を表示し、減らして0で止める」。終了後の入力停止と難易度、画面は次の課題なので変えない。移動・得点・素材も維持だね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-03
+        text: "この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まること、減ること、0より小さくならないことの確認結果を示して」。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-04
+        text: "base.sb3と時間だけが先にできた中間状態timer-bad-end.sb3を開いて比べ、固定の大変更例も参照しよう。今回必要なのは時間の変数・表示とカウント処理。難易度や画面などの差分が混ざっていないかを確かめてね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05
+        text: "timer-bad-end.sb3を実行できるなら、緑の旗を押して開始、カウント、0秒で停止を確かめよう。この段階で入力が停止しないとしたら、それは次のIssueの範囲だと記録する。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-06
+        text: "実行できないなら固定の観察例で検査条件を考えて、実測欄は未実施にしよう。許可済みAIでも、最初は1つの課題だけを頼んでね。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: more-01
+        text: "Issueはたくさん書けばよいのかな？　先に実行できる独立な変更と、順番が必要な変更を考えてみよう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-02
+        text: "数は重要じゃない。例えば終了画面の表示は終了状態が必要。説明文の誤字を直すだけなら本体と独立して扱えるね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-03
+        text: "この順で試して、各課題の結果を記録しよう。小さな変更でも、動作を確かめずに完了にしないのが大切だね。"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

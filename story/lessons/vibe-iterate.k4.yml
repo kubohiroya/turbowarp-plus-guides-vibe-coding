@@ -1,0 +1,161 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# 操作の指示は実操作または模擬資料で別途確認します。
+
+kamishibai: "4.0"
+variables:
+  title: "バイブコーディング：動かして、もっとよくしよう"
+  summary: "試行、観察、根拠のあるフィードバックを繰り返す。音の発生・得点1回・移動継続を比較し、症状と期待動作を明示して再指示する。"
+  motivation_title: "動機"
+  feature_title: "機能"
+  practice_title: "使い方"
+  more_title: "補足"
+scenes:
+  motivation:
+    # 1 動機
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-01
+        text: "星を取ったときに音が鳴る演出を考えたよ！ この案を試したら、取ったあとすぐに動けなかった。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: motivation-02
+        text: "星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: motivation-03
+        text: "本当にそう動くか、結果を予想して、それから実行してみよう。"
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-01
+        text: "AIは「効果音を追加しました」と答えたけれど、移動も止まるとは言っていないね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-02
+        text: "AIが説明したことと、実際の作品の動きは同じとは限らないよ。確認する項目を別々に書こう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: feature-03
+        text: "音は鳴るか、得点は1増えるか、直後の矢印でも動けるか、だね。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: feature-04
+        text: "問題を観察したら、その事実をAIに伝えて、もう一度試す。繰り返して作品をよくしていくんだ。"
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-01
+        text: "今回は実AIではなく固定された二つの変更案を使う。練習作品は教材とは別に開いてね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-02
+        text: "お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-03
+        text: "星1個を取る前と取った直後の得点、位置を確認するよ。どんな結果になると合格かを書いてみて。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-04
+        text: "案を一つずつ動かすね。星を取ったらすぐ矢印を1回押して、音、得点、移動をメモしよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-05
+        text: "正常版と長すぎる待機版を同じ条件で試す。長い待機案では得点も遅れて増え、直後の入力が止まる場合がある。得点が最終的に1増えても合格とは言えないよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: practice-06
+        text: "「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」と再指示しよう。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: practice-07
+        text: "実際の症状、期待、変えない条件が入っているね。正常版を次の案としてもう一度試し、結果を記録しよう。"
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: board
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
+    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        stableId: more-01
+        text: "1回うまくいけば完成にしていいかな？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-02
+        text: "星が連続して取れたときや、違う位置でも試そう。たまたま1回うまくいくだけでは足りないよ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-03
+        text: "もし音が聞こえない環境だったら、音の確認は未実施。コードの差分や固定資料を見たことと、実際に聞いたことを混ぜないよ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
+        stableId: more-04
+        text: "今回の問題を短く伝え直すなら、どんな事実とお願いが必要だった？ 自分の言葉で説明してね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        stableId: more-05
+        text: "予想する、動かす、観察する、伝え直す。次に試すときも、変えていい範囲を決めよう！"
+        waitFor: advance
+bubbleStyles:
+  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
+  pura: { fillColor: '#cfe2ff' }
+  moko: { fillColor: '#d3f1c8' }
+textStyles:
+  # 上部の見出し。単元名と場面名は variables から表示します。
+  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  board: { kind: backdrop, name: board }
+  Heading: { kind: costume, target: Heading, name: Heading }
+actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
+cover: { backdrop: board }
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

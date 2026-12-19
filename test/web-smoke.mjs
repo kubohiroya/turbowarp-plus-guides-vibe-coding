@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const browser=await chromium.launch({headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await page.goto(new URL('../docs/talk-lessons/index.html',import.meta.url).href);
+ assert.equal(await page.locator('article').count(),15);
+ assert.equal(await page.locator('figure[data-diagram]').count(),60);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const figure=page.locator('figure[data-diagram]').first();
+ const img=figure.locator('img');
+ assert.match(await img.getAttribute('src'),/-1\.png$/);
+ await figure.getByRole('button',{name:'場面2'}).click();assert.match(await img.getAttribute('src'),/-2\.png$/);
+ await figure.getByRole('button',{name:'再生'}).click();assert.match(await img.getAttribute('src'),/\.gif$/);
+ await figure.getByRole('button',{name:'停止'}).click();assert.match(await img.getAttribute('src'),/-2\.png$/);
+ await figure.getByRole('button',{name:'場面2'}).focus();await page.keyboard.press('ArrowRight');
+ assert.match(await img.getAttribute('src'),/-3\.png$/);
+ console.log('Web smoke passed: 15 lessons, 60 diagrams, responsive viewport, still/play/stop/keyboard');
+} finally {await browser.close();}

@@ -1,0 +1,302 @@
+# 単元の会話・場面・進行の正本（講座用固定例は模擬AIであり実AIへ送信しません）。
+kamishibai: '4.0'
+variables:
+  title: 失敗しても元に戻せる
+  summary: 閲覧・分岐・復元・コミットの違いを説明し、履歴を守って安全に過去版へ戻す。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-motivation-01
+      text: AIにたくさんの機能をまとめて頼んだら、不具合だらけになった。前の正常な作品に戻したいよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-motivation-02
+      text: 履歴には基準A、正常B、不具合Cの三つの版が残っているね。どれを開こうか？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-motivation-03
+      text: Bを選んだとき、今のCは消えるのかな。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-motivation-04
+      text: まず予想してみよう。Bを見るだけの場合と、Bの内容に戻す場合は、履歴がどう違うだろう？
+      waitFor: advance
+  - goto: feature
+  feature:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-feature-01
+      text: 「この版を開く」で過去版を閲覧しても、今の作品や履歴を書き換えないよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-feature-02
+      text: 別のブランチを作るなら、別の道筋で試すことができる。今回の目的は今のブランチを正常な作品にすることだね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-feature-03
+      text: 復元では今の記録Cの次に、Bの作品内容を持つ新しいコミットRを作る。Cの親や過去の履歴を書き換えないんだ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-feature-04
+      text: 図にすると、A、B、C、Rだね。Rの中身はBと同じでも、別の記録だから親はCなんだ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-feature-05
+      text: 復元は公開とは違う。リモートへ送ったり、別ブランチを変更したりしないよ。
+      waitFor: advance
+  - goto: practice
+  practice:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-practice-01
+      text: 講座のタブはそのまま、別タブで履歴付きの使い捨て作品を開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-practice-02
+      text: まずGit履歴でBを選び「この版を開く」で正常な動作を見る。今のCや履歴が変わらないかも確認するね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-practice-03
+      text: 次はCを現在としたまま、Bの「この版に戻す…」を選ぶよ。対応版なら通常起動で使える。機能がなければ図解で確認して、実操作は未実施にするね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-practice-04
+      text: 対象と差分を見て、いったんキャンセルしてみよう。内容と履歴は変わらないはずだね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-practice-05
+      text: 本当に練習用コピーか、正常版Bが対象かを再確認してから同意しよう。未保存やエラーが見つかったらそこで中止するよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-practice-06
+      text: 再読込した作品を動かして、Bの動作に戻ったか、Rの内容がB、親がC、BとCも履歴に残っているか記録しよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-practice-07
+      text: リモートが変わっていないことも確認してね。会話を進めただけでは、復元済みにならないよ。
+      waitFor: advance
+  - goto: more
+  more:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-more-01
+      text: AIに「resetして」とだけ頼むと、意図しない破壊的操作で履歴や作業を失うかもしれない。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-more-02
+      text: 今回の復元は作品の内容を戻しただけだから、秘密情報が過去の履歴から消えるわけでもないんだね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-more-03
+      text: 次は1つの変更ごとにテストし、正常な記録を残してから新しい修正を試すよ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-more-04
+      text: もし復元途中で未保存の作業を見つけたら、どうする？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: restore-more-05
+      text: 操作を止めて、その作業を守る方法を確認する。無理に上書きしないよ。
+      waitFor: advance
+  - Moko.setSkin: MokoCelebrate
+  - Moko.say:
+      styles:
+      - moko
+      stableId: restore-more-06
+      text: 失敗しても、安全に戻してまた試せる。履歴を持つことが試行錯誤を支えてくれるね！
+      waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
+textStyles:
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

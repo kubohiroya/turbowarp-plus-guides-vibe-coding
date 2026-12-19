@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "id": "vibe-coding",
+  "title": "プラとモコのバイブコーディング講座",
+  "summary": "AIと話してつくる。自分で確かめ、育てていく。",
+  "legacyName": "vibe-coding",
+  "extraSources": [],
+  "lessons": [
+    {
+      "id": "vibe-intro",
+      "unit": "intro",
+      "file": "intro.json",
+      "source": "lessons/vibe-intro.k4.yml",
+      "presentation": "lessons/vibe-intro.presentation.json"
+    },
+    {
+      "id": "vibe-first-request",
+      "unit": "first-request",
+      "file": "first-request.json",
+      "source": "lessons/vibe-first-request.k4.yml",
+      "presentation": "lessons/vibe-first-request.presentation.json"
+    },
+    {
+      "id": "vibe-iterate",
+      "unit": "iterate",
+      "file": "iterate.json",
+      "source": "lessons/vibe-iterate.k4.yml",
+      "presentation": "lessons/vibe-iterate.presentation.json"
+    },
+    {
+      "id": "vibe-project-folder",
+      "unit": "project-folder",
+      "file": "project-folder.json",
+      "source": "lessons/vibe-project-folder.k4.yml",
+      "presentation": "lessons/vibe-project-folder.presentation.json"
+    },
+    {
+      "id": "vibe-prompt",
+      "unit": "prompt",
+      "file": "prompt.json",
+      "source": "lessons/vibe-prompt.k4.yml",
+      "presentation": "lessons/vibe-prompt.presentation.json"
+    },
+    {
+      "id": "vibe-spec",
+      "unit": "spec",
+      "file": "spec.json",
+      "source": "lessons/vibe-spec.k4.yml",
+      "presentation": "lessons/vibe-spec.presentation.json"
+    },
+    {
+      "id": "vibe-decompose",
+      "unit": "decompose",
+      "file": "decompose.json",
+      "source": "lessons/vibe-decompose.k4.yml",
+      "presentation": "lessons/vibe-decompose.presentation.json"
+    },
+    {
+      "id": "vibe-rules",
+      "unit": "rules",
+      "file": "rules.json",
+      "source": "lessons/vibe-rules.k4.yml",
+      "presentation": "lessons/vibe-rules.presentation.json"
+    },
+    {
+      "id": "vibe-review-diff",
+      "unit": "review-diff",
+      "file": "review-diff.json",
+      "source": "lessons/vibe-review-diff.k4.yml",
+      "presentation": "lessons/vibe-review-diff.presentation.json"
+    },
+    {
+      "id": "vibe-testing",
+      "unit": "testing",
+      "file": "testing.json",
+      "source": "lessons/vibe-testing.k4.yml",
+      "presentation": "lessons/vibe-testing.presentation.json"
+    },
+    {
+      "id": "vibe-restore",
+      "unit": "restore",
+      "file": "restore.json",
+      "source": "lessons/vibe-restore.k4.yml",
+      "presentation": "lessons/vibe-restore.presentation.json"
+    },
+    {
+      "id": "vibe-debug",
+      "unit": "debug",
+      "file": "debug.json",
+      "source": "lessons/vibe-debug.k4.yml",
+      "presentation": "lessons/vibe-debug.presentation.json"
+    },
+    {
+      "id": "vibe-alternatives",
+      "unit": "alternatives",
+      "file": "alternatives.json",
+      "source": "lessons/vibe-alternatives.k4.yml",
+      "presentation": "lessons/vibe-alternatives.presentation.json"
+    },
+    {
+      "id": "vibe-pr-review",
+      "unit": "pr-review",
+      "file": "pr-review.json",
+      "source": "lessons/vibe-pr-review.k4.yml",
+      "presentation": "lessons/vibe-pr-review.presentation.json"
+    },
+    {
+      "id": "vibe-showcase",
+      "unit": "showcase",
+      "file": "showcase.json",
+      "source": "lessons/vibe-showcase.k4.yml",
+      "presentation": "lessons/vibe-showcase.presentation.json"
+    }
+  ]
+}

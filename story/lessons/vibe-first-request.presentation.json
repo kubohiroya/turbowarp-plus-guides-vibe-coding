@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "vibe-first-request",
+  "sprite": "assets/practice.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "practice-01": {
+      "links": [
+        {
+          "label": "別タブで開く練習作品一覧",
+          "url": "../exercises/"
+        },
+        {
+          "label": "講座の実技・確認事項",
+          "url": "index.html#chapter-02"
+        },
+        {
+          "label": "作品フォルダとGitの機能ガイド",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/git/"
+        },
+        {
+          "label": "AI連携とGitHubの機能ガイド",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+        }
+      ]
+    },
+    "more-05": {
+      "links": [
+        {
+          "label": "講座の実技・確認事項",
+          "url": "index.html#chapter-02"
+        }
+      ],
+      "stamp": {
+        "src": "assets/moko-celebrate.png",
+        "alt": "確認するポイントを整理したモコ"
+      }
+    }
+  },
+  "operationWaits": {}
+}
