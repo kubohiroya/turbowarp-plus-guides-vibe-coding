@@ -16,7 +16,7 @@ npm run build
 npm test # 構造・教材整合・実Scratch VMによる回帰検査
 ```
 
-公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定し、レビュー後にmainへ統合してからCourse CIをmain上で手動実行する（workflow_dispatch）。手動main実行のときだけPagesへデプロイする。PRや通常pushでは公開しない。
+公式Kamishibai App 4.0.106のnpm版・SB3ハッシュを固定。生成物は `docs/index.html`、`docs/talk-lessons/`、`docs/work/`（個別・通しSB3と編集可能な台本）、`docs/exercises/` に配置。CIのcourse-docs artifactから取得できる。生成物はコミットせず、Pages公開は別途設定・承認する。GitHubのSettings → PagesでSourceをGitHub Actionsに設定する。公開の明示承認後、レビュー済みPRをmainへ統合する際に**最終マージコミットのメッセージを `release(course): publish ` で開始**すると、mainのpushに対するCourse CIの全検査成功後に自動デプロイする。PRのタイトルやブランチ内のコミットだけでは公開しない。mainの通常pushでも公開しない。従来どおり、承認後にmain上でCourse CIを手動実行（workflow_dispatch）して公開することもできる。公開ジョブの権限はデプロイ時だけ付与する。
 
 ## 正本・進行
 
