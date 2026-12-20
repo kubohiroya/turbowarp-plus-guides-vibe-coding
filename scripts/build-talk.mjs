@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {addGuideNavigation} from './guide-navigation.mjs';
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir, readdir, copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -84,8 +85,9 @@ await writeFile(path.join(root,'docs/index.html'),page(course.title,`${header}
     <section class="panel"><h2>使い方</h2>${instructions}</section>
     ${envLink("talk-lessons/environment.html")}`));
 await writeFile(path.join(root,'docs/work/vibe-coding-index.html'),page(course.title,`<h1>${esc(course.title)}</h1><a href="../talk-lessons/">単元一覧</a> · <a href="vibe-coding-4.0.sb3" download>通し版SB3</a>`));
+await addGuideNavigation(root, course.id);
 const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
-const sourcePaths=['scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','story/course.json','scripts/build-talk.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.png','moko-think.png','moko-celebrate.png'].map(f=>'story/assets/'+f)];
+const sourcePaths=['scripts/guide-navigation.mjs','scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','story/course.json','scripts/build-talk.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.png','moko-think.png','moko-celebrate.png'].map(f=>'story/assets/'+f)];
 const files=[...player,'index.json','index.html','environment.html','diagrams.json','../index.html',...items.map(i=>i.file),...(await readdir(path.join(output,'assets'))).map(s=>'assets/'+s)];
 await json(path.join(output,'build-manifest.json'),{version:1,issue:'kubohiroya/turbowarp-plus-guides-vibe-coding#1',course:course.id,lessons:items.length,sources:Object.fromEntries(await Promise.all(sourcePaths.map(async p=>[p,await hash(path.join(root,p))]))),files:Object.fromEntries(await Promise.all(files.map(async f=>[f,await hash(path.join(output,f))])))});
 console.log('Generated '+items.length+' talk guides and 60 diagrams.');
