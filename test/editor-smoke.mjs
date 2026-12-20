@@ -31,14 +31,11 @@ try {
     });
     const file = await readFile(new URL(item.filename, work));
     assert.equal(digest(file), item.sha256);
-    // Only enable the one pinned, generated, embedded runtime; never approve arbitrary projects.
     const project = JSON.parse(strFromU8(unzipSync(file)['project.json']));
     assert.deepEqual(project.extensions, ['kubohiroyakamishibai4']);
-    const urls = project.extensionURLs;
-    assert.deepEqual(Object.keys(urls), ['kubohiroyakamishibai4']);
-    const prefix = 'data:text/javascript;base64,';
-    assert.ok(urls.kubohiroyakamishibai4.startsWith(prefix));
-    assert.equal(digest(Buffer.from(urls.kubohiroyakamishibai4.slice(prefix.length), 'base64')), manifest.app.runtimeSha256);
+    assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+    assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4', execution: 'unsandboxed',
+      sha256: manifest.app.runtimeSha256, source: {type: 'remote-cacheable', url: manifest.app.runtimeUrl}}]);
     const script = parse(await readFile(new URL(item.source, new URL('../', import.meta.url)), 'utf8'));
     const scene = Object.values(script.scenes)[0];
     const speeches = scene.flatMap(action => Object.entries(action)
@@ -62,15 +59,8 @@ try {
     try {
       const response = await page.goto(url.href, {waitUntil: 'domcontentloaded', timeout: 45000});
       assert.ok(response?.ok(), 'Published Editor unavailable');
-      // Autoplay can be held until the user accepts the embedded extension.
-      // Use only the review action if it is actually present.
-      const enable = page.getByRole('button', {name: /すべて有効にして実行|Enable all and run|Allow all and run/i});
-      const firstSpeech = page.waitForFunction(selector => document.querySelector(selector), bubble, {timeout: 45000});
-      const winner = await Promise.race([
-        enable.waitFor({state:'visible', timeout:45000}).then(() => 'enable'),
-        firstSpeech.then(() => 'speech')
-      ]);
-      if (winner === 'enable') await enable.click();
+      // A listed build must open without any simulated permission click.
+
       await waitForSpeech(speeches[0]);
       assert.ok(served > 0, 'Fixture was not served');
       // The scene genuinely reached the first line, then respond to the documented arrow key.
