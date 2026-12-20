@@ -29,11 +29,15 @@ test('all 16 SB3s contain pinned runtime, editable source, startup and matching 
  const m=await json(path.join(out,'dsl-build-manifest.json'));
  const release=await json(path.join(root,'app-release.json'));
  assert.equal(m.artifacts.length,16);assert.equal(m.app.version,release.version);assert.equal(m.app.baseSha256,release.artifact.sha256);
+ const headings=new Set();
  for(const item of m.artifacts){
    const data=await readFile(path.join(out,item.filename));assert.equal(item.bytes,data.length);assert.equal(item.sha256,hash(data));
    assert.equal(item.sourceSha256,hash(await readFile(path.join(root,item.source))));
    const z=unzipSync(data);const p=JSON.parse(strFromU8(z['project.json']));
    assert.ok(z['tw-plus/workspace.json']);
+   const heading=p.targets.find(t=>t.name==='Heading').costumes[0].assetId;
+   assert.ok(!headings.has(heading),item.filename+' must have a distinct saved layout');
+   headings.add(heading);
    assert.ok(p.targets.some(t=>t.name==='Pura'));assert.ok(p.targets.some(t=>t.name==='Moko'));assert.ok(p.targets.some(t=>t.name==='Heading'));
    const options=p.targets[0].comments['plus-stage-options'].text;
    const {plusPresentation}=JSON.parse(options.slice(options.indexOf('{'),options.lastIndexOf('}')+1));
