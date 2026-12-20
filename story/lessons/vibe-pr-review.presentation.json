@@ -51,6 +51,14 @@
         {
           "label": "模擬PR・CI資料（JSON）",
           "url": "../exercises/mock-pr.json"
+        },
+        {
+          "label": "共通の実AI導入ガイド",
+          "url": "real-ai.html"
+        },
+        {
+          "label": "この単元の実AI手順",
+          "url": "index.html#real-ai-14"
         }
       ]
     },

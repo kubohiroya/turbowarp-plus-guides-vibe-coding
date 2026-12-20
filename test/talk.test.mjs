@@ -111,3 +111,39 @@ test('single environment capability source, generated tables, scope, and course 
  assert.equal(build.sources['exercises/environment-capabilities.json'],await sha(path.join(root,'exercises/environment-capabilities.json')));
  assert.equal(build.files['environment.html'],await sha(path.join(out,'environment.html')));
 });
+
+test('real AI guide and all 15 optional exercise routes share the existing course sources',async()=>{
+ const source=await json(path.join(root,'exercises/real-ai-guide.json'));
+ const guidePage=await readFile(path.join(out,'real-ai.html'),'utf8');
+ const unitPage=await readFile(path.join(out,'index.html'),'utf8');
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ assert.deepEqual(source.tools.map(t=>t.command),['codex','claude']);
+ for(const tool of source.tools)assert.ok(guidePage.includes('href="'+esc(tool.url)+'"'));
+ for(const section of source.sections){
+   assert.ok(guidePage.includes('id="'+section.id+'"'));
+   for(const step of section.steps)assert.ok(guidePage.includes(esc(step)));
+ }
+ assert.equal((unitPage.match(/data-real-ai="/g)||[]).length,15);
+ for(const [i,l] of lessons.entries()){
+   const u=await json(path.join(root,'exercises/units',l.entry.id+'.json'));
+   const id='real-ai-'+String(i+1).padStart(2,'0');
+   const r=u.realAi;
+   for(const k of ['start','fallback'])assert.ok(r[k]?.trim(),u.id+' '+k);
+   for(const k of ['steps','checks'])assert.ok(Array.isArray(r[k])&&r[k].length>=2&&r[k].every(t=>t.trim()));
+   const fragment=unitPage.split('id="'+id+'"')[1]?.split('</section>')[0];
+   assert.ok(fragment?.includes('data-real-ai="'+u.id+'"'));
+   for(const t of [r.start,...r.steps,...r.checks,r.fallback])assert.ok(fragment.includes(esc(t)),u.id);
+   assert.ok(guidePage.includes('href="index.html#'+id+'"'));
+   const generated=await json(path.join(out,l.entry.file));
+   const links=generated.sections.flatMap(s=>s.steps.flatMap(step=>step.links??[]));
+   assert.ok(links.some(link=>link.url==='real-ai.html'),u.id);
+   assert.ok(links.some(link=>link.url==='index.html#'+id),u.id);
+   assert.ok(unitPage.includes(esc(u.prompt)),u.id+' fixed prompt');
+ }
+ for(const [file,href] of [['docs/index.html','talk-lessons/real-ai.html'],['docs/talk-lessons/index.html','real-ai.html'],['docs/exercises/index.html','../talk-lessons/real-ai.html']]){
+   assert.ok((await readFile(path.join(root,file),'utf8')).includes('href="'+href+'"'),file);
+ }
+ const build=await json(path.join(out,'build-manifest.json'));
+ assert.equal(build.sources['exercises/real-ai-guide.json'],await sha(path.join(root,'exercises/real-ai-guide.json')));
+ assert.equal(build.files['real-ai.html'],await sha(path.join(out,'real-ai.html')));
+});

@@ -25,12 +25,15 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 - `story/lessons/*.k4.yml`：会話の正本。動機・機能・使い方・補足。発話にはstableId、styles、waitFor: advance。
 - `*.presentation.json`：会話ガイドの配置・注釈・操作待ちだけ（台詞は持たない）。
 - `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
+- `exercises/real-ai-guide.json`：Codex / Claude Codeの共通導入・連携ガイドの正本。単元の `realAi` 項目で開始コピー・実技・確認・代替を記録。
 - `exercises/environment-capabilities.json`：環境別能力表の正本。公開版の環境別能力表と検証範囲を生成する。
 - `scripts/build-fixtures.mjs`：独立実習作品の生成。
 - `npm run build:diagrams` で4分類×15単元のGIFと静止画を作成します。講座トップと会話目次、Plus Editorの「解説」で同じ図解を使います。詳しくは[図解の更新手順](story/diagrams.md)を参照してください。
 - 実操作イベントが未提供のため、会話の進行と練習完了を分離。講座と実習は別タブにし、作品の再読込・復元で案内を消さない。
 
 ## 学習環境
+[実AI導入ガイド（公開版）](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/real-ai.html) では、準備済み練習コピーまたはProject Folder Starterの既存形式を使って、EditorとCodex/Claude Codeを同じフォルダにつなぐ。各単元で実AI用の具体手順とアカウント不要の固定資料を選べる。AIには許可済みの変更と検査を委ね、学習者はEditorで差分・実行結果を確認する。
+
 [環境別能力表（公開版）](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/environment.html)（[正本JSON](exercises/environment-capabilities.json)）で、端末フォルダ／OPFS／Desktop／CLI／GitHub接続に応じた機能・権限と実測範囲を確認する。講座目次・各単元・練習作品一覧からも参照できる。
 
 認証なし：固定対話・独立SB3・模擬差分・模擬PRで全単元を学習。実AIを利用していないことを明記。

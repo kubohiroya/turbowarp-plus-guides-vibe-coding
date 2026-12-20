@@ -51,6 +51,14 @@
         {
           "label": "練習作品ソース（ZIP、使い捨てコピー用）",
           "url": "../exercises/source-folders.zip"
+        },
+        {
+          "label": "共通の実AI導入ガイド",
+          "url": "real-ai.html"
+        },
+        {
+          "label": "この単元の実AI手順",
+          "url": "index.html#real-ai-08"
         }
       ]
     },

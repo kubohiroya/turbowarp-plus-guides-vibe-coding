@@ -109,7 +109,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-06
-        text: "もし実AIに依頼できる環境なら、いま書いた仕様を練習用コピーだけに渡して、生成された変更を同じ条件で試そう。"
+        text: "実AIを使う人は共通の実AI導入ガイドと各単元の実AI手順へ。baseの練習コピーだけに仕様を渡し、変更後はさっきの表の条件で動きを確かめよう。"
         waitFor: advance
     - goto: more
   more:

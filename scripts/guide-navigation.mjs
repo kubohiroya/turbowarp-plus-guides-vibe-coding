@@ -15,7 +15,7 @@ function navigation(file, intro) {
         links.push(`<a${local} href="${url}">${label}</a>`);
     };
     if (file.startsWith('blocks/') && file !== 'blocks/index.html') add('index.html', 'ブロック台本編の目次');
-    if (file.startsWith('work/') || file === 'talk-lessons/environment.html') {
+    if (file.startsWith('work/') || ['talk-lessons/environment.html','talk-lessons/real-ai.html'].includes(file)) {
         add(prefix + 'talk-lessons/index.html', '単元の目次');
     }
     if (!intro) {

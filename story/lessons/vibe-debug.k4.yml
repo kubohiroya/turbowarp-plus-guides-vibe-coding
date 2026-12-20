@@ -178,7 +178,7 @@ scenes:
       styles:
       - pura
       stableId: debug-practice-04
-      text: 「星数・間隔・移動・時間制限を変えず、修正後に同じ手順を試す」も追加しよう。今回はAIの模擬応答と固定差分で案を比較するよ。
+      text: 星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試そう。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で実AIに頼んでね。
       waitFor: advance
   - Moko.say:
       styles:

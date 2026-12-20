@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-03
-        text: "AGENTS.mdのcheckとbuildはsb3-toolchainの0.35.3に固定してある。コピーのルートで実行し、構造検査を通して、distにSB3を作る。コマンドは実技の説明とルールファイルを照合してね。"
+        text: "AGENTS.mdのcheckとbuildはsb3-toolchainの0.35.3に固定してあるよ。検査やdistへのSB3生成はAIに任せ、実行するコマンドと結果を人が確かめよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -104,7 +104,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-05
-        text: "実AIの利用が許可され、練習コピーにアクセスできるコーディングエージェントを設定した人だけ実作業をしてよいよ。まず使う場所とルールをAIに説明してもらい、権限を人が確認しよう。"
+        text: "許可済みの実AIを使う人は共通の実AI導入ガイドと各単元の実AI手順へ。まず練習コピーの作業場所とルールをAIに説明してもらい、権限を人が確認しよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
