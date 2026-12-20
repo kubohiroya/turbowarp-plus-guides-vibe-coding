@@ -39,6 +39,17 @@ test('15 independent lessons, four scenes, matching fixed exercises and generate
     assert.equal(lessonManifest(changed,l.presentation).sections[0].steps[0].text,'自分で変更した発話');
   }
 });
+test('review comparisons and alternatives retain their dedicated layouts',async()=>{
+  for (const [unit,layout,categories] of [
+    ['vibe-review-diff','delta',['機能','用語','FAQ']],
+    ['vibe-alternatives','fork',['機能','用語']]
+  ]) {
+    const {figures}=await json(path.join(root,'exercises/units',unit+'.json'));
+    for (const category of categories) {
+      assert.equal(figures.find(f=>f.category===category)?.layout,layout,unit+' '+category);
+    }
+  }
+});
 test('60 independent GIFs with 3 changing frames, stills, captions and checksum records',async()=>{
  const d=(await json(path.join(out,'diagrams.json'))).diagrams;
  assert.equal(d.length,60);const ids=new Set(),hashes=new Set();

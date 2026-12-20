@@ -51,7 +51,8 @@
         "history=A・基準版",
         "star=B・星だけ",
         "clock=C・時間だけ"
-      ]
+      ],
+      "layout": "fork"
     },
     {
       "category": "用語",
@@ -65,7 +66,8 @@
         "history=共通のA",
         "branch=BとCに分岐",
         "compare=条件をそろえる"
-      ]
+      ],
+      "layout": "fork"
     },
     {
       "category": "Plus Editor",

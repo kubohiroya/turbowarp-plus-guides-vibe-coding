@@ -49,7 +49,8 @@
         "star=個数だけ",
         "compare=実際の変更",
         "fail=間隔も変更"
-      ]
+      ],
+      "layout": "delta"
     },
     {
       "category": "用語",
@@ -63,7 +64,8 @@
         "blocks=変更前",
         "blocks=変更後",
         "compare=要求と照合"
-      ]
+      ],
+      "layout": "delta"
     },
     {
       "category": "Plus Editor",
@@ -91,7 +93,8 @@
         "spark=AIの報告",
         "blocks=実際の値",
         "chat=修正を依頼"
-      ]
+      ],
+      "layout": "delta"
     }
   ]
 }
