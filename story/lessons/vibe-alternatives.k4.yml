@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: いくつかの作り方を試そう
   summary: 同じ基準版から変更案を分けて試し、観察結果を基に採用・保留を判断できます。
@@ -66,7 +69,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-02
-        text: "枝分かれした作業の流れをブランチというんだね。Aは残したまま、BとCを独立に変えられる。"
+        text:
+          - "枝分かれした作業の流れを"
+          - span: {text: "ブランチ", style: keyword}
+          - "というんだね。Aは残したまま、BとCを"
+          - span: {text: "独立に変えられる", style: keyword}
+          - "。"
+        figure:
+          asset: figure_vibe_alternatives
+          alt: "いくつかの作り方を試そうの説明図"
+          caption: "いくつかの作り方を試そう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -187,6 +199,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_alternatives:
+    kind: image
+    file: figures/alternatives.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

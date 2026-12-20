@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "バイブコーディング：AIと作品を共有しよう"
   summary: "SB3・作品フォルダ・Editorの未保存編集・AIアクセスの違いを理解し、保存と停止、外部変更確認、競合保護、必要な再読み込みの順序を説明する。"
@@ -56,7 +59,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-01
-        text: "SB3は作品をひとまとめにしたファイル。作品フォルダは、内容をいくつかのファイルに分けた形式なんだ。"
+        text:
+          - span: {text: "SB3", style: keyword}
+          - "は作品をひとまとめにしたファイル。"
+          - span: {text: "作品フォルダ", style: keyword}
+          - "は、内容をいくつかのファイルに分けた形式なんだ。"
+        figure:
+          asset: figure_vibe_project_folder
+          alt: "AIと作品を共有しようの説明図"
+          caption: "AIと作品を共有しよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -182,6 +193,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_project_folder:
+    kind: image
+    file: figures/project-folder.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -8,6 +8,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: AIと一緒にバグを直そう
   summary: 症状・期待・再現手順・原因仮説・修正・再テストを分け、観察に基づいて最小修正へ進む。
@@ -101,7 +104,19 @@ scenes:
       styles:
       - pura
       stableId: debug-feature-01
-      text: 症状は起きた現象。期待は本来の動き。再現手順は同じ現象を起こす操作だよ。原因の仮説は、その現象がなぜ起きるかの予想。
+      text:
+        - span: {text: "症状", style: keyword}
+        - "は起きた現象。"
+        - span: {text: "期待", style: keyword}
+        - "は本来の動き。"
+        - span: {text: "再現手順", style: keyword}
+        - "は同じ現象を起こす操作だよ。"
+        - span: {text: "原因の仮説", style: keyword}
+        - "は、その現象がなぜ起きるかの予想。"
+      figure:
+        asset: figure_vibe_debug
+        alt: "AIと一緒にバグを直そうの説明図"
+        caption: "AIと一緒にバグを直そう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -269,6 +284,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_vibe_debug:
+    kind: image
+    file: figures/debug.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

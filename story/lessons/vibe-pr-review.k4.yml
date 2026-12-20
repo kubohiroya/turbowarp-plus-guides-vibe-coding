@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: AIに仕事を任せてレビューしよう
   summary: IssueとPRの対応を確認し、CI・差分・動作の証拠を基に人間が採否を判断できます。
@@ -66,7 +69,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-02
-        text: "Issueは仕事の内容、ブランチは変更する作業の流れ、PRは変更を取り込んでほしいという提案だね。"
+        text:
+          - span: {text: "Issue", style: keyword}
+          - "は仕事の内容、"
+          - span: {text: "ブランチ", style: keyword}
+          - "は変更する作業の流れ、"
+          - span: {text: "PR", style: keyword}
+          - "は変更を取り込んでほしいという提案だね。"
+        figure:
+          asset: figure_vibe_pr_review
+          alt: "AIに仕事を任せてレビューしようの説明図"
+          caption: "AIに仕事を任せてレビューしよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -197,6 +210,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_pr_review:
+    kind: image
+    file: figures/pr-review.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

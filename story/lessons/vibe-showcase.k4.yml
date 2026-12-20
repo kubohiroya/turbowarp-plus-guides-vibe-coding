@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: AIとつくった作品を発表しよう
   summary: 作品・仕様・変更・テスト・判断を説明し、公開前の確認を自分で行えます。
@@ -66,7 +69,18 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-02
-        text: "それから、元の作品の状態、お願いした指示、どこをどう変えたかを示そう。"
+        text:
+          - "それから、"
+          - span: {text: "元の作品の状態", style: keyword}
+          - "、"
+          - span: {text: "お願いした指示", style: keyword}
+          - "、"
+          - span: {text: "どこをどう変えたか", style: keyword}
+          - "を示そう。"
+        figure:
+          asset: figure_vibe_showcase
+          alt: "AIとつくった作品を発表しようの説明図"
+          caption: "AIとつくった作品を発表しよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -182,6 +196,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_showcase:
+    kind: image
+    file: figures/showcase.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

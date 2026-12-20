@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "バイブコーディング：動かして、もっとよくしよう"
   summary: "試行、観察、根拠のあるフィードバックを繰り返す。音の発生・得点1回・移動継続を比較し、症状と期待動作を明示して再指示する。"
@@ -56,7 +59,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-02
-        text: "AIが説明したことと、実際の作品の動きは同じとは限らないよ。確認する項目を別々に書こう。"
+        text:
+          - span: {text: "AIが説明したこと", style: keyword}
+          - "と、"
+          - span: {text: "実際の作品の動き", style: keyword}
+          - "は同じとは限らないよ。確認する項目を別々に書こう。"
+        figure:
+          asset: figure_vibe_iterate
+          alt: "動かして、もっとよくしようの説明図"
+          caption: "動かして、もっとよくしよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -152,6 +163,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_iterate:
+    kind: image
+    file: figures/iterate.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
