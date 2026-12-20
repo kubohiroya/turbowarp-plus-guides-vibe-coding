@@ -1,6 +1,6 @@
 # バイブコーディング講座の図解を直す
 
-各単元の図解は `exercises/units/<単元ID>.json` で編集します。「機能」「用語」「Plus Editor」「FAQ」の順で、それぞれの見出しと3場面の字幕を確認します。
+各単元の図解は `exercises/units/<単元ID>.json` で編集します。「機能」「用語」「Plus Editor」「FAQ」の順で、それぞれの見出しと3場面の字幕を確認します。各図の `visuals` に、字幕と同じ順で3組の「絵の名前=短いラベル」を指定します。絵は字幕の単語から自動選択しません。第9単元の星の比較は `layout` に `delta`、第13単元の共通の基準からの分岐は `fork` を指定します。値を変更するときは `scripts/build-diagrams.mjs` の専用図も合わせて確認してください。
 
 1. `npm run build:diagrams` で字幕付きGIFと静止画を生成します。
 2. `npm run build:talk` で図解を講座トップ、会話目次、単元ごとの教材JSONへ反映します。配布用の `docs/` は直接編集しません。
