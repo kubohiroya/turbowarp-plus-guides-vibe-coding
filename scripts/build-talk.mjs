@@ -54,7 +54,8 @@ for(const [i,{entry,manifest}] of lessons.entries()){
     assert.equal(ds.length,4);
     const guide={...manifest,diagrams:ds.map(d=>({category:d.category,title:d.title,description:d.frames.join(' → '),src:d.gif,captions:d.frames}))};
     // Both indexes and the help popup consume the same four diagrams in course order.
-    units.push({id:entry.id,title:u.title});
+    const project='work/'+entry.id+'-4.0.sb3';
+    units.push({id:entry.id,title:u.title,project:'../'+project,launchHref:openProject(project)});
     diagramsById.set(entry.id,guide.diagrams);
     await json(path.join(output,entry.file),guide);
     items.push({...entry,title:manifest.title,summary:manifest.summary,project:'../work/'+entry.id+'-4.0.sb3',script:'../work/'+entry.id+'.k4.yml'});
@@ -66,7 +67,7 @@ for(const [i,{entry,manifest}] of lessons.entries()){
 await json(path.join(output,'index.json'),{version:1,course:course.id,title:course.title,lessons:items});
 const instructions='<p>星集めゲームを題材に、AIへの指示、試行錯誤、仕様、レビュー、復元、テストを学びます。AI・GitHubのアカウントなしでも固定例と独立作品で学習できます。実AIや送信は許可済みの環境でのみ行います。</p><p>ステージをクリックして会話を進めます。Spaceキーで一時停止と再生を切り替え、左右キーで発話、上下キーで場面を移動できます。「解説」から、この単元の4種類の図解を見比べられます。Plus Editorで復元を試すときは、別のタブで練習用の作品を開いてください。</p>';
 const toc='<ol>'+items.map((x,i)=>`<li><a href="#chapter-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a></li>`).join('')+'</ol>';
-const all=`<a href="${openProject('work/vibe-coding-4.0.sb3')}" target="_blank" rel="noopener">全15単元の通し版を開く</a> · <a href="../work/vibe-coding-4.0.sb3" download>通し版SB3</a>`;
+const all=`<a href="${openProject('work/vibe-coding-4.0.sb3')}" target="_blank" rel="noopener">全15単元の通し版を開く</a> <a href="../work/vibe-coding-4.0.sb3" download>通し版SB3</a>`;
 const capabilities=await readJSON(path.join(root,'exercises/environment-capabilities.json'));
 assert.equal(capabilities.version,1);
 const capabilityTable=(title,headers,rows,fields)=>`<div class="capability-table" tabindex="0" role="region" aria-label="${esc(title)}（横にスクロール可能）"><table><caption>${esc(title)}</caption><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr data-capability="${esc(row.id)}">${fields.map((f,i)=>i===0?`<th scope="row">${esc(row[f])}</th>`:`<td>${esc(row[f])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -86,14 +87,14 @@ await writeFile(path.join(output,'real-ai.html'),page(realAiGuide.title,realAiPa
 const header=`<header><h1>${esc(course.title)}</h1><p>${esc(course.summary)}</p></header>`;
 const textIndex=contents=>`<details class="toc"><summary>文字の目次</summary>${contents}</details>`;
 await writeFile(path.join(output,'index.html'),page(course.title,`${header}
-    <nav>${all} · <a href="real-ai.html">実AI導入ガイド</a> · <a href="../exercises/">練習作品</a> · <a href="../exercises/evaluation.md" download>学習記録・試用評価票（Markdown）</a></nav>
+    <nav>${all} <a href="real-ai.html">実AI導入ガイド</a> <a href="../exercises/">練習作品</a> <a href="../exercises/evaluation.md" download>学習記録・試用評価票（Markdown）</a></nav>
     ${diagramIndex(units,diagramsById)}
     ${textIndex(toc)}
     <section class="panel"><h2>使い方</h2>${instructions}</section>
     ${envLink("environment.html")}${cards.join('')}<footer><a href="../">講座トップに戻る</a></footer>`));
 const links=items.map((x,i)=>`<li><a href="talk-lessons/#chapter-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`);
 await writeFile(path.join(root,'docs/index.html'),page(course.title,`${header}
-    <nav><a href="talk-lessons/">全15単元の会話・実習・図解</a> · <a href="talk-lessons/real-ai.html">実AI導入ガイド</a> · <a href="exercises/">練習作品</a> · <a href="exercises/evaluation.md" download>学習記録・試用評価票</a></nav>
+    <nav><a href="talk-lessons/">全15単元の会話・実習・図解</a> <a href="talk-lessons/real-ai.html">実AI導入ガイド</a> <a href="exercises/">練習作品</a> <a href="exercises/evaluation.md" download>学習記録・試用評価票</a></nav>
     ${diagramIndex(units,diagramsById,'talk-lessons/')}
     ${textIndex('<ol>'+links.join('')+'</ol>')}
     <section class="panel"><h2>使い方</h2>${instructions}</section>
