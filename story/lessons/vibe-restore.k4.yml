@@ -202,7 +202,7 @@ scenes:
       styles:
       - pura
       stableId: restore-practice-07
-      text: リモートが変わっていないことも確認してね。会話を進めただけでは、復元済みにならないよ。
+      text: リモートの変化も確認してね。実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順を見よう。会話だけでは復元済みにならない。復元操作は人が判断して行うよ。
       waitFor: advance
   - goto: more
   more:

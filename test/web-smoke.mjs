@@ -54,5 +54,15 @@ try {
  assert.ok(await page.locator('.capability-table').first().evaluate(el=>el.scrollWidth>el.clientWidth),'wide capability tables scroll inside their own region');
  await page.locator('.capability-table').first().focus();
  assert.equal(await page.locator('.capability-table').first().evaluate(el=>document.activeElement===el),true);
+ await page.goto(new URL('../docs/index.html',import.meta.url).href);
+ await page.getByRole('link',{name:'実AI導入ガイド',exact:true}).click();
+ await page.waitForURL('**/talk-lessons/real-ai.html');
+ assert.ok(await visibleWidth());
+ assert.equal(await page.locator('a[href^="index.html#real-ai-"]').count(),15);
+ await page.locator('a[href="index.html#real-ai-01"]').click();
+ await page.waitForURL('**/index.html#real-ai-01');
+ assert.ok(await page.locator('#real-ai-01:target').isVisible());
+ assert.equal(await page.locator('[data-real-ai]').count(),15);
+ assert.ok(await visibleWidth());
  console.log('Web smoke passed: 15 lessons, 60 diagrams, two indexes, responsive viewport, reduced motion and keyboard');
 } finally {await browser.close();}

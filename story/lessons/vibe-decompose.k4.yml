@@ -119,7 +119,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-06
-        text: "実行できないなら固定の観察例で検査条件を考えて、実測欄は未実施にしよう。許可済みAIでも、最初は1つの課題だけを頼んでね。"
+        text: "実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順へ。最初のIssueだけを頼もう。実行できなければ固定の観察例を使い、実測欄は未実施にしてね。"
         waitFor: advance
     - goto: more
   more:

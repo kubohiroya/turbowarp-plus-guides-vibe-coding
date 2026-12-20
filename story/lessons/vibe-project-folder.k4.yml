@@ -99,7 +99,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-01
-        text: "教材と練習作品は別に開こう。source-folders.zipからbaseを複製し、使い捨てフォルダAを用意するよ。先に環境別能力表を見て、対応環境か固定資料の経路かを選ぼう。"
+        text: "教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

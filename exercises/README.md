@@ -38,6 +38,8 @@ Node.js 24以上とGitが必要。追加npm依存なし。SB3・ZIPのエント�
 
 ## AI連携の準備
 
+[共通の実AI導入ガイド](../docs/talk-lessons/real-ai.html)（[正本](real-ai-guide.json)）を参照し、各単元の `realAi` 手順で操作する。準備済みコピーを標準とし、既存SB3から始める場合はProject Folder Starterを利用する。外部AIの検査・Git作業は許可された範囲で委任し、Editorで結果を確認する。
+
 先に[環境別能力表](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/environment.html)（[正本JSON](environment-capabilities.json)）を確認し、使える経路を選ぶ。OPFSのブラウザー内保存と外部フォルダ共有、公開PRの読取とレビュー送信は別の操作。未対応の機能は固定資料で代替する。
 
 展開した各作品フォルダにある AGENTS.md / CLAUDE.md を読み、保存・停止を確認してから書込範囲を明示し、固定版の構造検査と再生成を行う。AIサービスを起動しただけではフォルダへの書込権限は付かない。公開・送信・マージは別の明示承認が必要。

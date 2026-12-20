@@ -114,7 +114,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-03
-        text: "指示を作ったら、許可済のAI環境か固定された変更案を選ぶ。AIを使わない場合も自分で編集したものを使えるよ。"
+        text: "共通の実AI導入ガイドとこの単元の実AI手順で、作った指示をAIに送ろう。固定された変更案や自分で編集したものを選んでもいいよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

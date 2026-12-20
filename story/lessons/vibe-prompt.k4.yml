@@ -104,7 +104,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-04
-        text: "練習作品一覧のenemy.sb3とsound.sb3を開き、base.sb3とのブロックの違いを見よう。あるいは許可されたAIに練習用コピーだけを渡して頼んでもいいよ。固定例と実AIの結果は別に記録しよう。"
+        text: "練習作品一覧のenemy.sb3とsound.sb3を開き、base.sb3と比べよう。実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順に沿って練習コピーを使うよ。音素材は人が準備してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

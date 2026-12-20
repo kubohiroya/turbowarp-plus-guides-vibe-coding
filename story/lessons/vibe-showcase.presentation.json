@@ -43,6 +43,14 @@
         {
           "label": "AI連携とGitHubの機能ガイド",
           "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+        },
+        {
+          "label": "共通の実AI導入ガイド",
+          "url": "real-ai.html"
+        },
+        {
+          "label": "この単元の実AI手順",
+          "url": "index.html#real-ai-15"
         }
       ]
     },

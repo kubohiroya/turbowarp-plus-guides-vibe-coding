@@ -89,7 +89,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-01
-        text: "教材とは別に、星集め練習作品のA（5個）とB（6個）を開けるようにしよう。復元を試すときはhistory-intro.zipを展開し、使い捨てのフォルダを開いてね。"
+        text: "教材とは別に、星集め練習作品のA（5個）とB（6個）を開こう。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は別に展開したhistory-intro.zipの使い捨てフォルダで試そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

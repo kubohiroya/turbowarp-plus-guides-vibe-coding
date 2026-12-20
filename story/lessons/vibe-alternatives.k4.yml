@@ -109,7 +109,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-02
-        text: "認証なしの練習では固定された変更案や対話で比べよう。実際にAIへ送信したり、ブランチを切り替えたりしたわけではないよ。"
+        text: "実AIで試す人は共通の実AI導入ガイドとこの単元の実AI手順を開こう。認証なしなら固定された変更案や対話で比べるよ。実際の送信や切替とは別だね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

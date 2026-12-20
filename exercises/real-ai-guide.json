@@ -1,0 +1,84 @@
+{
+  "title": "実AIで実習する ― Codex / Claude Code",
+  "intro": "Plus EditorとAIが同じ端末上の作品フォルダを使います。人がEditorで作品の動作を確かめ、AIには指定した変更や検査を任せます。GitHubに送信しなくても実習できます。利用できないときは各単元の固定資料で学べます。",
+  "checked": "2026-12-20",
+  "tools": [
+    {
+      "name": "Codex CLI",
+      "url": "https://developers.openai.com/codex/cli",
+      "command": "codex",
+      "rule": "AGENTS.md"
+    },
+    {
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/quickstart",
+      "command": "claude",
+      "rule": "CLAUDE.md（同梱のAGENTS.mdを参照）"
+    }
+  ],
+  "sections": [
+    {
+      "id": "prepare",
+      "title": "1. 練習フォルダを用意する",
+      "steps": [
+        "練習作品一覧のsource-folders.zipをダウンロードして展開し、単元が指定する作品名のフォルダ（最初はbase）を別名の使い捨てコピーにする。履歴を使う単元では指定の履歴ZIPを別に展開する。",
+        "コピーの直下にproject.source.json、sb3-source.json、assets、AGENTS.md、CLAUDE.mdがあることを確認する。ZIP全体の展開先ではなく、個別作品のフォルダを選ぶ。",
+        "自分のSB3から準備する場合はProject Folder StarterのREADMEに従う（例：npx @kubohiroya/turbowarp-plus-project-folder-starter@0.4.10 init ./base.sb3 --dir my-vibe-practice）。実習では準備済みコピーで十分。initはローカル作品フォルダを作る操作で、生成されたルール・検査版を利用する。publish（リモート作成・送信）は別の操作で、前半では不要。Gitの記録者が必要なときは練習コピー内だけで設定する。",
+        "講座を開いたタブは残し、別のPlus Editorタブの「ファイル」→「別の場所から開く」→「フォルダを開く…」でコピーを開く。開始状態を試し、実行を停止して「プロジェクトを保存」する。"
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "2. AIを起動して同じフォルダを指定する",
+      "steps": [
+        "上の公式導入ガイドに従い、利用が許可された端末にどちらか一方を導入する。初回の認証は自分の端末で行う。年齢・学校の規則・料金や情報の送信条件を確認し、教材にパスワードやトークンを入力しない。",
+        "ターミナルで練習コピーを作業先にする。たとえばフォルダの実際の絶対パスを引用符で囲んで cd \"作品フォルダの絶対パス\" と入力し、Codexなら codex、Claude Codeなら claude を起動する。既に使っているローカル対応アプリなら同じフォルダを選択する。",
+        "AIに「作業中のフォルダと作業ルールを確認してください。まだファイルは変更しないでください」と伝える。表示された場所がEditorで開いたコピーと一致し、同梱ルールを参照したか確認する。必要な範囲だけアクセスを許可し、別フォルダや秘密へのアクセスは許可しない。サービスを開くだけではフォルダの権限は付かない。 Editorの「AI エージェント」メニューは外部サービスを開く入口であり、ローカルCLIの作業先を設定する機能ではない。"
+      ]
+    },
+    {
+      "id": "change",
+      "title": "3. 指示して、変更を取り込む",
+      "steps": [
+        "Editorで保存・停止済み、未保存の編集がないことをAIに伝え、単元の「指示の例」を送る。書込を許可するのは指定した練習コピーだけ。素材の追加・削除は人がEditorで行って保存し、必要な変更をAIに依頼する。",
+        "AIが実際にファイルを編集したか、どのファイルを変えたか、何を確認したかを尋ねる。AGENTS.mdに沿った固定版sb3-toolchainのcheckや必要なbuildはAIに任せる。実行や初回パッケージ取得等の承認は必要な範囲で個別に行う。AIの回答だけでは変更や検査の成功を意味しない。",
+        "AIの書き込みが終わってからEditorの「外部変更あり」通知を確認する。必要なら「ファイル」→「外部変更を確認」。数値などは部分反映される場合があり、構造変更では「作品全体を再読み込み」を選ぶ。",
+        "Git対応のコピーなら差分・履歴をEditorで確認し、そうでなければ変更前の別コピーとブロックを比較する。緑の旗で実行し、単元の期待条件を確かめる。検査の成功だけで採用を決めない。",
+        "期待通りでなければ症状・手順・維持する条件を伝え直す。再編集前に保存・停止する。変更を記録・送信する操作は別途確認し、commit・push・PR送信・マージ・公開を無断で行わない。"
+      ]
+    },
+    {
+      "id": "trouble",
+      "title": "4. うまくいかないとき",
+      "steps": [
+        "AIが別の場所を開いた、編集しない、または許可がない：変更せず止め、正しいコピーと権限を確認する。AIの認証ができなければ固定対話へ切り替える。",
+        "未保存編集との競合通知：未保存内容を破棄せず、比較できる場合は比較する。両者の編集を同時に続けず、人が安全な再開方法を選ぶ。",
+        "変更が反映されない：書き込みが完了したかと作業先を確認し、外部変更を確認する。再読込や再生成が必要な場合は対応機能と版を確認し、できない操作を無理に行わない。",
+        "OPFS（ブラウザー内保存）の作品は通常の外部AIから直接読めない。環境別能力表の手順でZIPを書き出して端末上へ展開し、別のコピーをAIで編集して、対応Editorで開くか検査済みSB3を読み込む。対応する端末フォルダが開けないときは固定資料へ。",
+        "模擬資料で確かめたこと、実AIで編集できたこと、実施できなかったことを分けて記録する。認証付きAIや物理端末での確認は別途検証する。"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "label": "Project Folder Starter（日本語）",
+      "url": "https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.ja.md"
+    },
+    {
+      "label": "Plus Editor：Gitと作品フォルダ",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/git/"
+    },
+    {
+      "label": "Plus Editor：エージェントへの委任",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+    },
+    {
+      "label": "プラとモコのGit講座",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/"
+    },
+    {
+      "label": "Plus Editor：メニューと画面",
+      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/screen/"
+    }
+  ]
+}

@@ -166,7 +166,7 @@ scenes:
       styles:
       - pura
       stableId: testing-practice-01
-      text: 今回はアカウント不要の練習版を別タブで開こう。AIの報告は模擬応答だよ。検査結果は実際に観察したことだけ記録してね。
+      text: 別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。
       waitFor: advance
   - Moko.say:
       styles:
