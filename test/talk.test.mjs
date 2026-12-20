@@ -66,8 +66,8 @@ test('both indexes use the help diagrams in lesson order and link to the correct
    const data=JSON.parse(page.match(/<script type="application\/json">([^<]+)<\/script>/)[1]);
    assert.deepEqual(data,entries.map(row=>row.map(d=>({...d,src:prefix+d.src}))));
    const targets=Array.from(page.matchAll(/class="di-unit" href="([^"]+)"/g),m=>m[1]);
-   const target=prefix ? 'talk-lessons/index.html' : '';
-   assert.deepEqual(targets,lessons.map((_,i)=>target+'#chapter-'+String(i+1).padStart(2,'0')));
+   assert.deepEqual(targets.map(href=>new URL(href.replaceAll('&amp;','&')).searchParams.get('project_url')),
+     lessons.map(({entry})=>'https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/work/'+entry.id+'-4.0.sb3'));
    assert.doesNotMatch(page,/data-play|data-stop|data-frame=|\.gif" download/);
  }
 });

@@ -27,8 +27,8 @@ try {
    assert.equal(await chapter.locator('.di-desc').isVisible(),true);
    assert.equal(await chapter.locator('ol').isVisible(),false);
    assert.match(await gif.getAttribute('src'),/vibe-intro-2\.gif$/);
-   await chapter.getByRole('link').focus();
-   await page.keyboard.press('Enter');
+   assert.match(decodeURIComponent(await chapter.locator('.di-unit').getAttribute('href')), /work\/vibe-intro-4\.0\.sb3$/);
+   await chapter.locator('.di-details').press('Enter');
    await page.waitForURL('**/talk-lessons/index.html#chapter-01');
    assert.ok(await page.locator('#chapter-01:target').isVisible());
    await page.emulateMedia({reducedMotion:'reduce'});
