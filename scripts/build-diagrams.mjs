@@ -18,36 +18,18 @@ const colors = {
     'Plus Editor': ['#e4f3ef','#216c58'],
     'FAQ': ['#fff2e0','#845219']
 };
-// Each caption is a distinct state. Pictograms summarise the actual concepts
-// named in that state; the full, unchanged caption is included in every frame.
-const concepts = [
-    [/プルリクエスト|\bPR\b/i, 'PR', 'branch'],
-    [/コミット|履歴|記録/, '記録', 'history'],
-    [/戻す|復元|ロールバック|元に戻/, '復元', 'restore'],
-    [/ブランチ|分岐|別案|選択肢/, '分岐', 'branch'],
-    [/差分|比較|見比べ/, '比較', 'compare'],
-    [/テスト|試す|検査|\bCI\b/i, '検証', 'check'],
-    [/修正|デバッグ|不具合|バグ|原因/, '修正', 'wrench'],
-    [/ルール|AGENTS|約束|権限/, 'ルール', 'lock'],
-    [/要件|仕様|条件|制約|要求/, '仕様', 'doc'],
-    [/指示|伝える|プロンプト|お願い|言葉/, '指示', 'chat'],
-    [/保存|フォルダ|コピー|ファイル/, '作品ファイル', 'folder'],
-    [/ブロック|スクリプト|コード|実装/, 'コード', 'blocks'],
-    [/AI|エージェント|生成/i, 'AI', 'spark'],
-    [/公開|発表|共有/, '共有', 'share'],
-    [/スコア|星集め|星|ポイント/, '星集め', 'star'],
-    [/時間|秒|タイマ/, '時間', 'clock'],
-    [/音|効果音/, '効果音', 'sound'],
-    [/実行|動かす|動作|画面|動く/, '実行', 'play'],
-    [/確認|判断|承認|合否|採否|確かめ/, '判断', 'check'],
-    [/作る|作品|ゲーム/, '作品', 'blocks']
-];
-function concept(caption, i, used) {
-    const hits=concepts.flatMap(([pattern,label,shape], i)=>{
-        const m=pattern.exec(caption);return m?[{label,shape,pos:m.index,i}]:[];
+// Artwork is selected by the author, independently of caption wording.
+const shapes = new Set('doc chat folder blocks spark play check compare history restore branch lock wrench share star clock sound fail search link'.split(' '));
+function artwork(figure) {
+    assert.equal(figure.visuals.length, 3, figure.title);
+    const layout = figure.layout ?? 'steps';
+    assert.ok(['steps', 'fork', 'delta'].includes(layout), figure.title);
+    const flow = figure.visuals.map(pair => {
+        const [shape,label,...extra] = pair.split('=');
+        assert.ok(shapes.has(shape) && label && !extra.length, pair);
+        return {shape,label};
     });
-    hits.sort((a,b)=>a.pos-b.pos||a.i-b.i);
-    return hits.find(h=>!used.has(h.label)) || hits[0] || [{label:'始める',shape:'doc'},{label:'試す',shape:'play'},{label:'確かめる',shape:'check'}][i];
+    return {layout,flow};
 }
 
 const python = String.raw`
@@ -146,7 +128,39 @@ def draw_icon(d,x,y,shape,c):
         line([(7,24),(18,24),(30,14),(30,50),(18,40),(7,40),(7,24)])
         d.arc((x+22,y+20,x+54,y+44),-72,72,fill=c,width=3)
         d.arc((x+24,y+13,x+62,y+51),-65,65,fill=c,width=3)
-    else: circle(32,32,22)
+    elif shape=="fail":
+        circle(32,32,24);line([(21,21),(43,43)]);line([(21,43),(43,21)])
+    elif shape=="search":
+        circle(26,26,17);line([(38,38),(56,56)],5)
+    elif shape=="link":
+        rect(4,20,34,24,8);rect(26,20,34,24,8)
+    else: raise ValueError(shape)
+
+def comparison(d,fig,step,soft,dark):
+    focus=([0,2,2] if fig["category"]=="用語" else [1,2,2])[step]
+    for i,(name,count,gap) in enumerate([("基準",5,60),("要求",6,60),("実際",6,50)]):
+        y=86+i*47
+        rounded(d,(25,y,615,y+42),7,soft if i==focus else "#ffffff",dark,1)
+        txt(d,(75,y+20),name,17,dark,True,"mm")
+        for j in range(count):
+            x=145+round(j*gap*0.82)
+            pts=[(x+math.cos(k*math.pi/5-math.pi/2)*(15 if k%2==0 else 7),
+                  y+20+math.sin(k*math.pi/5-math.pi/2)*(15 if k%2==0 else 7)) for k in range(10)]
+            d.polygon(pts,fill="#ffce56",outline="#805612",width=2)
+        txt(d,(456,y+20),str(count)+"個",17,dark,True,"mm")
+        txt(d,(550,y+20),"間隔 "+str(gap),17,"#ac3024" if i==2 else dark,True,"mm")
+        if i==2 and step>=1:d.rounded_rectangle((497,y+4,604,y+38),6,outline="#ac3024",width=3)
+    txt(d,(320,68),fig["flow"][step]["label"],16,dark,True,"mm")
+
+def alternatives(d,fig,step,soft,dark):
+    for i,(label,value) in enumerate([("A","共通の基準版"),("B","星の個数だけ"),("C","制限時間だけ")]):
+        x,y=[(34,122),(342,79),(342,163)][i]
+        if i: d.line([(228,153),(270,153),(316,y+31),(342,y+31)],fill=dark,width=4)
+        rounded(d,(x,y,x+194,y+60),11,soft if step==i else "#ffffff",dark,4 if step==i else 1)
+        txt(d,(x+24,y+30),label,22,dark,True,"mm")
+        txt(d,(x+112,y+30),value,17,dark,True,"mm")
+    txt(d,(158,97),fig["flow"][step]["label"],16,dark,True,"mm")
+
 def render(fig,step):
     im=Image.new("RGB",(W,H),"#f8fafc");d=ImageDraw.Draw(im)
     soft,dark=fig["colors"]
@@ -154,19 +168,26 @@ def render(fig,step):
     text_box(d,fig["title"],(24,34,508,61),22,17,"#19273a",True)
     rounded(d,(550,14,614,42),12,soft)
     txt(d,(582,28),str(step+1)+" / 3",15,dark,True,"mm")
-    for i,node in enumerate(fig["flow"]):
-        x=43+i*188
-        active=i==step
-        color=dark if i<=step else "#45556a"
-        rounded(d,(x,102,x+176,224),12,soft if active else "#ffffff",color,2)
-        draw_icon(d,x+56,109,node["shape"],color)
-        txt(d,(x+88,190),node["label"],16,color,True,"mm")
-        txt(d,(x+88,211),"場面 "+str(i+1),12,"#536679",anchor="mm")
-        if i<2:
-            # Flow arrows live in the inter-card gutter, never cover either card.
-            ax=x+179;ay=164
-            d.line([(ax,ay),(ax+7,ay)],fill="#586b80",width=2)
-            d.polygon([(ax+6,ay-4),(ax+12,ay),(ax+6,ay+4)],fill="#586b80")
+    if fig["layout"]=="delta":
+        comparison(d,fig,step,soft,dark)
+    elif fig["layout"]=="fork":
+        alternatives(d,fig,step,soft,dark)
+    else:
+        for i,node in enumerate(fig["flow"]):
+            x=43+i*188
+            active=i==step
+            color=dark if i<=step else "#45556a"
+            if node["shape"]=="fail": color="#af3126"
+            rounded(d,(x,102,x+176,224),12,soft if active else "#ffffff",color,2)
+            draw_icon(d,x+56,109,node["shape"],color)
+            if d.textlength(node["label"],font=font(16,True))>168: raise ValueError(node["label"])
+            txt(d,(x+88,190),node["label"],16,color,True,"mm")
+            txt(d,(x+88,211),"場面 "+str(i+1),12,"#536679",anchor="mm")
+            if i<2:
+                # Flow arrows live in the inter-card gutter, never cover either card.
+                ax=x+179;ay=164
+                d.line([(ax,ay),(ax+7,ay)],fill="#586b80",width=2)
+                d.polygon([(ax+6,ay-4),(ax+12,ay),(ax+6,ay+4)],fill="#586b80")
     rounded(d,(24,234,616,347),10,"#ffffff","#c5d2de")
     txt(d,(39,241),"場面 "+str(step+1),13,dark,True)
     for i in range(3):rounded(d,(528+26*i,252,550+26*i,257),2,dark if i==step else "#dbe3ec")
@@ -197,9 +218,8 @@ async function main() {
             for(const frame of f.frames)assert(typeof frame==='string'&&frame.trim());
             const id=unit.id+'-'+(i+1);
             const stills=[1,2,3].map(n=>'assets/'+id+'-'+n+'.png');
-            const used=new Set();
-            const flow=f.frames.map((caption,j)=>{const c=concept(caption,j,used);used.add(c.label);return c;});
-            diagrams.push({id,unit:unit.id,unitTitle:unit.title,title:f.title,category,frames:f.frames,gif:'assets/'+id+'.gif',poster:stills[0],stills,flow,colors:colors[category]});
+            const {layout,flow}=artwork(f);
+            diagrams.push({id,unit:unit.id,unitTitle:unit.title,title:f.title,category,frames:f.frames,gif:'assets/'+id+'.gif',poster:stills[0],stills,layout,flow,colors:colors[category]});
         }
     }
     await mkdir(path.join(out,'assets'),{recursive:true});
@@ -213,7 +233,7 @@ async function main() {
         assert.equal(decoded.numFrames(),3,f.id);
         assert.equal(decoded.width,640);assert.equal(decoded.height,360);
         for(let i=0;i<3;i++)assert.equal(decoded.frameInfo(i).delay,260);
-        delete f.flow; delete f.colors;
+        delete f.flow; delete f.colors; delete f.layout;
     }
     await writeFile(path.join(out,'diagrams.json'),JSON.stringify({version:1,diagrams},null,2)+'\n');
     console.log('Generated '+diagrams.length+' figures.');
