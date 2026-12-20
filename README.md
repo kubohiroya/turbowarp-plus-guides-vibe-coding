@@ -26,6 +26,7 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 - `*.presentation.json`：会話ガイドの配置・注釈・操作待ちだけ（台詞は持たない）。
 - `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
 - `exercises/real-ai-guide.json`：Codex / Claude Codeの共通導入・連携ガイドの正本。単元の `realAi` 項目で開始コピー・実技・確認・代替を記録。
+- `exercises/ds930-references.json`：DS-930の参照版、各単元の該当節・本文ページ・実習後の問いの正本。
 - `exercises/environment-capabilities.json`：環境別能力表の正本。公開版の環境別能力表と検証範囲を生成する。
 - `scripts/build-fixtures.mjs`：独立実習作品の生成。
 - `npm run build:diagrams` で4分類×15単元のGIFと静止画を作成します。講座トップと会話目次、Plus Editorの「解説」で同じ図解を使います。詳しくは[図解の更新手順](story/diagrams.md)を参照してください。
@@ -40,6 +41,15 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。展開ソースに同梱された AGENTS.md / CLAUDE.md と固定版 sb3-toolchain の検査手順を読み、認められた範囲だけを変更する。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
 
 過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。履歴ZIPには架空のローカル記録者を設定済み。もし未設定の作業コピーで「記録者名とメールアドレス」が求められたら、練習用の名前と example.invalid のメールアドレスをリポジトリ内だけに設定する（GitHubログイン不要）。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
+
+## 参考文献：デジタル庁 DS-930
+
+デジタル庁『AI駆動開発実践ガイドブック』（DS-930、第1.0版、2026-12-17公開）：[公表ページ](https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79)・[本文（PDF）](https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf)。
+
+- [全15単元の教員向け補足資料（Markdown）](docs/ds930-teacher-notes.md)（比較分析時点の記録、2026年12月21日。公開・検証状況の最新情報は[#34](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/34)、[#24](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/24)、[#22](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/22)を参照）。
+- [講座の参照資料と各単元の問い（公開版）](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/#ds930-references)。各単元の実習・会話ガイドからも対応する箇所を開ける。固定資料でも取り組め、政府固有の手続きや特定のAI製品を必須としない。本講座の学習効果は未測定。
+- 改定時は [参照正本JSON](exercises/ds930-references.json) の版・公開日・公表/本文URL・PDF通算ページ数・本文ページからのオフセット（初版は+5）と、全15単元の節・開始/終了ページ・問いを新しい原文と再照合し、教員向け補足資料・READMEも更新する。節へのリンクは本文の開始ページから生成し、本文ページ番号とPDF表示上のページ番号を混同しない。
+- 生成HTML・会話ガイドを直接編集せず、`npm run build:fixtures` と `npm run build:talk` で再生成し、通常の `npm run build`・`npm test`・`npm run check:web` を実施する。切り戻す場合も参照資料と生成処理の差分を戻して再生成する。
 
 ## 評価
 [学習記録・試用評価票](exercises/evaluation.md) を使用する。公開版の練習作品一覧からもダウンロードできる。

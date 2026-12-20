@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {readCourse} from './lesson-dsl.ts';
 import {buildTalkAssets} from './build-talk-assets.mjs';
 import {diagramIndex} from './diagram-index-view.mjs';
+import {readDs930,ds930Panel,ds930Unit,ds930Guide,ds930Anchor} from './ds930-references.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)), output=path.join(root,'docs/talk-lessons');
 const readJSON=async file=>JSON.parse(await readFile(file,'utf8'));
 const json=(file,data)=>writeFile(file,JSON.stringify(data,null,2)+'\n');
@@ -29,6 +30,7 @@ const diagram=d=>`<figure class="diagram">
 </figure>`;
 const {course,lessons}=await readCourse(root);
 assert.equal(lessons.length,15);
+const ds930=await readDs930(root,lessons.map(({entry})=>entry));
 await mkdir(output,{recursive:true});await mkdir(path.join(root,'docs/work'),{recursive:true});
 await buildTalkAssets(root);
 const player=['diagram-index.css','diagram-index.js'];
@@ -55,7 +57,7 @@ for(const [i,{entry,manifest}] of lessons.entries()){
     assert.equal(u.id,entry.id);
     const ds=diagrams.filter(d=>d.unit===entry.id);
     assert.equal(ds.length,4);
-    const guide={...manifest,diagrams:ds.map(d=>({category:d.category,title:d.title,description:d.frames.join(' → '),src:d.gif,captions:d.frames}))};
+    const guide={...ds930Guide(manifest,i),diagrams:ds.map(d=>({category:d.category,title:d.title,description:d.frames.join(' → '),src:d.gif,captions:d.frames}))};
     // Both indexes and the help popup consume the same four diagrams in course order.
     const project='work/'+entry.id+'-4.0.sb3';
     units.push({id:entry.id,title:u.title,project:'../'+project,launchHref:openProject(project)});
@@ -63,13 +65,13 @@ for(const [i,{entry,manifest}] of lessons.entries()){
     await json(path.join(output,entry.file),guide);
     items.push({...entry,title:manifest.title,summary:manifest.summary,project:'../work/'+entry.id+'-4.0.sb3',script:'../work/'+entry.id+'.k4.yml'});
     const actual=manifest.sections.map(s=>`<h3>${esc(s.title)}</h3><ol>${s.steps.map(step=>`<li><strong>${step.actor==='pura'?'プラ':'モコ'}</strong>：${esc(step.text)}</li>`).join('')}</ol>`).join('');
-    cards.push(`<article id="chapter-${String(i+1).padStart(2,'0')}"><h2>${i+1}. ${esc(manifest.title)}</h2><p>${esc(manifest.summary)}　目安：${esc(u.minutes)}</p><div class="actions"><a href="${openProject('work/'+entry.id+'-4.0.sb3')}" target="_blank" rel="noopener">Plus Editorで講座を開く</a></div><details class="alt-use"><summary>この教材を別の形で利用する</summary><div class="actions"><a href="../work/${entry.id}-4.0.sb3" download>作品を保存（SB3）</a><a href="${openGuide(entry.file)}" target="_blank" rel="noopener">会話ガイド</a><a href="../work/${entry.id}.k4.yml">DSL台本</a></div></details><p class="callout">講座と練習作品は別のタブで開いてください。会話を進めても実技は完了しません。<a href="../exercises/" target="_blank" rel="noopener">練習用作品一覧（別タブ）</a> · <a href="environment.html" target="_blank" rel="noopener">環境別能力表（別タブ）</a></p><h3>実習（認証不要の固定資料・基本手順）</h3><p><a href="#real-ai-${String(i+1).padStart(2,'0')}">実AIで実習する</a> · <a href="real-ai.html">共通の実AI導入ガイド</a></p><p><strong>開始条件：</strong>${esc(u.start)}</p><p><strong>到達目標：</strong>${esc(u.goal)}</p><h4>指示の例（固定例・実AIは任意）</h4><pre>${esc(u.prompt)}</pre><h4>期待する結果</h4><p>${esc(u.expected)}</p><h4>操作・観察</h4>${list(u.steps)}<h4>確認条件</h4>${list(u.checks)}<h4>自分で確かめる課題</h4><p>${esc(assessments[entry.id])}</p><p><strong>代替：</strong>${esc(u.fallback)}</p>${renderRealAi(u,i)}<details><summary>この単元の図解をまとめて見る</summary><div class="grid">${ds.map(diagram).join('')}</div></details>
+    cards.push(`<article id="chapter-${String(i+1).padStart(2,'0')}"><h2>${i+1}. ${esc(manifest.title)}</h2><p>${esc(manifest.summary)}　目安：${esc(u.minutes)}</p><div class="actions"><a href="${openProject('work/'+entry.id+'-4.0.sb3')}" target="_blank" rel="noopener">Plus Editorで講座を開く</a></div><details class="alt-use"><summary>この教材を別の形で利用する</summary><div class="actions"><a href="../work/${entry.id}-4.0.sb3" download>作品を保存（SB3）</a><a href="${openGuide(entry.file)}" target="_blank" rel="noopener">会話ガイド</a><a href="../work/${entry.id}.k4.yml">DSL台本</a></div></details><p class="callout">講座と練習作品は別のタブで開いてください。会話を進めても実技は完了しません。<a href="../exercises/" target="_blank" rel="noopener">練習用作品一覧（別タブ）</a> · <a href="environment.html" target="_blank" rel="noopener">環境別能力表（別タブ）</a></p><h3>実習（認証不要の固定資料・基本手順）</h3><p><a href="#real-ai-${String(i+1).padStart(2,'0')}">実AIで実習する</a> · <a href="real-ai.html">共通の実AI導入ガイド</a> · <a href="#${ds930Anchor(i)}">DS-930：参照箇所と問い</a></p><p><strong>開始条件：</strong>${esc(u.start)}</p><p><strong>到達目標：</strong>${esc(u.goal)}</p><h4>指示の例（固定例・実AIは任意）</h4><pre>${esc(u.prompt)}</pre><h4>期待する結果</h4><p>${esc(u.expected)}</p><h4>操作・観察</h4>${list(u.steps)}<h4>確認条件</h4>${list(u.checks)}<h4>自分で確かめる課題</h4><p>${esc(assessments[entry.id])}</p><p><strong>代替：</strong>${esc(u.fallback)}</p>${ds930Unit(ds930,entry.id,i)}${renderRealAi(u,i)}<details><summary>この単元の図解をまとめて見る</summary><div class="grid">${ds.map(diagram).join('')}</div></details>
         <details><summary>会話を読む（台本から生成）</summary>${actual}</details>
         <nav class="actions" aria-label="単元間の移動">${i>0?'<a href="#chapter-'+String(i).padStart(2,'0')+'">← 前の単元</a>':''}<a href="#diagram-index">図解目次に戻る</a>${i+1<lessons.length?'<a href="#chapter-'+String(i+2).padStart(2,'0')+'">次の単元 →</a>':'<a href="../exercises/evaluation.md" download>振り返り・確認票 →</a>'}</nav></article>`);
 }
 await json(path.join(output,'index.json'),{version:1,course:course.id,title:course.title,lessons:items});
 const instructions='<p>星集めゲームを題材に、AIへの指示、試行錯誤、仕様、レビュー、復元、テストを学びます。AI・GitHubのアカウントなしでも固定例と独立作品で学習できます。実AIや送信は許可済みの環境でのみ行います。</p><p>ステージをクリックして会話を進めます。Spaceキーで一時停止と再生を切り替え、左右キーで発話、上下キーで場面を移動できます。「解説」から、この単元の4種類の図解を見比べられます。Plus Editorで復元を試すときは、別のタブで練習用の作品を開いてください。</p>';
-const toc='<ol>'+items.map((x,i)=>`<li><a href="#chapter-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a></li>`).join('')+'</ol>';
+const toc='<ol>'+items.map((x,i)=>`<li><a href="#chapter-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a> · <a href="#${ds930Anchor(i)}">DS-930の問い</a></li>`).join('')+'</ol>';
 const all=`<a href="${openProject('work/vibe-coding-4.0.sb3')}" target="_blank" rel="noopener">全15単元の通し版を開く</a> <a href="../work/vibe-coding-4.0.sb3" download>通し版SB3</a>`;
 const capabilities=await readJSON(path.join(root,'exercises/environment-capabilities.json'));
 assert.equal(capabilities.version,1);
@@ -84,7 +86,8 @@ await writeFile(path.join(output,'environment.html'),page(capabilities.title,env
 const realAiPage=`<header><h1>${esc(realAiGuide.title)}</h1><p>${esc(realAiGuide.intro)}</p><div class="actions"><a href="../">講座トップ</a><a href="index.html">各単元の実AI手順</a><a href="../exercises/">練習作品</a><a href="environment.html">環境別能力表</a></div></header>
 <section class="panel"><h2>どちらか一方を選ぶ</h2><p>公式導入資料の確認日：${esc(realAiGuide.checked)}。導入・認証・許可の表示は製品や版に従ってください。</p><ul>${realAiGuide.tools.map(t=>`<li><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.name)} の公式導入ガイド</a>：起動 <code>${esc(t.command)}</code>、作業ルール <code>${esc(t.rule)}</code></li>`).join('')}</ul></section>
 ${realAiGuide.sections.map(s=>`<section class="panel" id="${esc(s.id)}"><h2>${esc(s.title)}</h2>${list(s.steps)}</section>`).join('')}
-<section class="panel"><h2>既存の機能ガイド</h2><ul>${realAiGuide.references.map(ref=>`<li><a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.label)}</a></li>`).join('')}</ul><h3>単元別の実AI手順</h3><ol>${items.map((x,i)=>`<li><a href="index.html#real-ai-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a></li>`).join('')}</ol></section>`;
+<section class="panel"><h2>既存の機能ガイド</h2><ul>${realAiGuide.references.map(ref=>`<li><a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.label)}</a></li>`).join('')}</ul><h3>単元別の実AI手順</h3><ol>${items.map((x,i)=>`<li><a href="index.html#real-ai-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a> · <a href="index.html#${ds930Anchor(i)}">DS-930の問い</a></li>`).join('')}</ol></section>
+${ds930Panel(ds930,'../')}`;
 await writeFile(path.join(output,'real-ai.html'),page(realAiGuide.title,realAiPage));
 
 const header=`<header><h1>${esc(course.title)}</h1><p>${esc(course.summary)}</p></header>`;
@@ -94,18 +97,18 @@ await writeFile(path.join(output,'index.html'),page(course.title,`${header}
     ${diagramIndex(units,diagramsById)}
     ${textIndex(toc)}
     <section class="panel"><h2>使い方</h2>${instructions}</section>
-    ${envLink("environment.html")}${cards.join('')}<footer><a href="../">講座トップに戻る</a></footer>`));
+    ${envLink("environment.html")}${ds930Panel(ds930,'../')}${cards.join('')}<footer><a href="../">講座トップに戻る</a></footer>`));
 const links=items.map((x,i)=>`<li><a href="talk-lessons/#chapter-${String(i+1).padStart(2,'0')}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`);
 await writeFile(path.join(root,'docs/index.html'),page(course.title,`${header}
     <nav><a href="talk-lessons/">全15単元の会話・実習・図解</a> <a href="talk-lessons/real-ai.html">実AI導入ガイド</a> <a href="exercises/">練習作品</a> <a href="exercises/evaluation.md" download>学習記録・試用評価票</a></nav>
     ${diagramIndex(units,diagramsById,'talk-lessons/')}
     ${textIndex('<ol>'+links.join('')+'</ol>')}
     <section class="panel"><h2>使い方</h2>${instructions}</section>
-    ${envLink("talk-lessons/environment.html")}`));
+    ${envLink("talk-lessons/environment.html")}${ds930Panel(ds930,'','talk-lessons/index.html#ds930-references')}`));
 await writeFile(path.join(root,'docs/work/vibe-coding-index.html'),page(course.title,`<h1>${esc(course.title)}</h1><a href="../talk-lessons/">単元一覧</a> · <a href="vibe-coding-4.0.sb3" download>通し版SB3</a>`));
 await addGuideNavigation(root, course.id);
 const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
-const sourcePaths=['story/assessment-checks.json','scripts/guide-navigation.mjs','scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','exercises/real-ai-guide.json','story/course.json','scripts/build-talk.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.png','moko-think.png','moko-celebrate.png'].map(f=>'story/assets/'+f)];
-const files=[...player,'index.json','index.html','environment.html','real-ai.html','diagrams.json','../index.html',...items.map(i=>i.file),...(await readdir(path.join(output,'assets'))).map(s=>'assets/'+s)];
+const sourcePaths=['exercises/ds930-references.json','scripts/ds930-references.mjs','docs/'+ds930.document.teacherNotes,'story/assessment-checks.json','scripts/guide-navigation.mjs','scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','exercises/real-ai-guide.json','story/course.json','scripts/build-talk.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.png','moko-think.png','moko-celebrate.png'].map(f=>'story/assets/'+f)];
+const files=[...player,'index.json','index.html','environment.html','real-ai.html','diagrams.json','../index.html','../'+ds930.document.teacherNotes,...items.map(i=>i.file),...(await readdir(path.join(output,'assets'))).map(s=>'assets/'+s)];
 await json(path.join(output,'build-manifest.json'),{version:1,issue:'kubohiroya/turbowarp-plus-guides-vibe-coding#1',course:course.id,lessons:items.length,sources:Object.fromEntries(await Promise.all(sourcePaths.map(async p=>[p,await hash(path.join(root,p))]))),files:Object.fromEntries(await Promise.all(files.map(async f=>[f,await hash(path.join(output,f))])))});
 console.log('Generated '+items.length+' talk guides and 60 diagrams.');
