@@ -79,7 +79,7 @@ scenes:
           - "を示そう。"
         figure:
           asset: figure_vibe_showcase
-          alt: "AIとつくった作品を発表しようの説明図"
+          alt: "AIとつくった作品を発表しよう：元の作品：変更前、AIへの指示：目的と条件、結果：変更とテストの証拠"
           caption: "AIとつくった作品を発表しよう"
         waitFor: advance
     - Moko.say:

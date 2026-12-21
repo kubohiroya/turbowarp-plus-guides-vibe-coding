@@ -72,7 +72,7 @@ scenes:
           - "は編集とは別に考える。"
         figure:
           asset: figure_vibe_rules
-          alt: "AIとの約束を決めようの説明図"
+          alt: "AIとの約束を決めよう：作業の指示：変更範囲を明記、権限：必要なファイルに限定、外部送信・公開は別に許可"
           caption: "AIとの約束を決めよう"
         waitFor: advance
     - Moko.say:

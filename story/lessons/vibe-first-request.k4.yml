@@ -67,7 +67,7 @@ scenes:
           - "を具体的に伝えよう。"
         figure:
           asset: figure_vibe_first_request
-          alt: "AIにお願いしてみようの説明図"
+          alt: "バイブコーディング：AIにお願いしてみよう：目的：速くしたい、対象：星の移動だけ、変更範囲：他の動きは維持"
           caption: "AIにお願いしてみよう"
         waitFor: advance
     - Moko.say:

@@ -118,7 +118,7 @@ scenes:
         - "も確かめるよ。"
       figure:
         asset: figure_vibe_testing
-        alt: "動いているから大丈夫？の説明図"
+        alt: "動いているから大丈夫？：正常系：いつもの操作、境目：0秒に達する瞬間、回帰：以前の機能も動くか"
         caption: "動いているから大丈夫？"
       waitFor: advance
   - Moko.say:

@@ -78,7 +78,7 @@ scenes:
           - "は変更を取り込んでほしいという提案だね。"
         figure:
           asset: figure_vibe_pr_review
-          alt: "AIに仕事を任せてレビューしようの説明図"
+          alt: "AIに仕事を任せてレビューしよう：Issue：仕事の内容、ブランチ：変更の作業場所、PR：取り込みを提案する"
           caption: "AIに仕事を任せてレビューしよう"
         waitFor: advance
     - Moko.say:

@@ -63,7 +63,7 @@ scenes:
           - "を、別の状態として考えよう。"
         figure:
           asset: figure_vibe_spec
-          alt: "作りたいものを設計しようの説明図"
+          alt: "作りたいものを設計しよう：開始前、プレイ中：残り時間を減らす、終了：残り0秒"
           caption: "作りたいものを設計しよう"
         waitFor: advance
     - Moko.say:

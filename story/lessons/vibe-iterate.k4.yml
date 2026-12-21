@@ -66,7 +66,7 @@ scenes:
           - "は同じとは限らないよ。確認する項目を別々に書こう。"
         figure:
           asset: figure_vibe_iterate
-          alt: "動かして、もっとよくしようの説明図"
+          alt: "バイブコーディング：動かして、もっとよくしよう：AIの説明：何を変えたか、観察：作品はどう動くか、差があれば再度指示"
           caption: "動かして、もっとよくしよう"
         waitFor: advance
     - Moko.say:

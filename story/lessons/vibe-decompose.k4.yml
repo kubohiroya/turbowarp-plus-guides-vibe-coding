@@ -69,7 +69,7 @@ scenes:
           - "する。"
         figure:
           asset: figure_vibe_decompose
-          alt: "大きな仕事を小さく分けようの説明図"
+          alt: "大きな仕事を小さく分けよう：時間の表示と減少、0秒で終了へ切り替える、難易度、終了画面を別々に追加"
           caption: "大きな仕事を小さく分けよう"
         waitFor: advance
     - Moko.say:

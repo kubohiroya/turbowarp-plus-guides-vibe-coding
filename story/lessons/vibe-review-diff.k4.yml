@@ -114,7 +114,7 @@ scenes:
         - "で違う部分のことだよ。"
       figure:
         asset: figure_vibe_review_diff
-        alt: "AIが書いたコードを読もうの説明図"
+        alt: "AIが書いたコードを読もう：変更前：星の個数 5、変更後：星の個数 6、差分：個数 5 → 6"
         caption: "AIが書いたコードを読もう"
       waitFor: advance
   - Moko.say:

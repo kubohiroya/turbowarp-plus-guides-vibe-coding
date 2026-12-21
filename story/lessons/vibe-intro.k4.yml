@@ -65,7 +65,7 @@ scenes:
           - "と呼ぶことがあるよ。"
         figure:
           asset: figure_vibe_intro
-          alt: "バイブコーディングって何？の説明図"
+          alt: "バイブコーディング：バイブコーディングって何？：したいことをAIに伝える、AIの変更を見て動かす、人が採用するか判断"
           caption: "バイブコーディングって何？"
         waitFor: advance
     - Moko.say:

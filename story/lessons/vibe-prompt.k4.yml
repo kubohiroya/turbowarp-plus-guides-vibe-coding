@@ -76,7 +76,7 @@ scenes:
           - "は何かな？"
         figure:
           asset: figure_vibe_prompt
-          alt: "「いい感じに」を言葉にしようの説明図"
+          alt: "「いい感じに」を言葉にしよう：変える目的と範囲、変えない条件：既存の動き、完成条件：何を確かめるか"
           caption: "「いい感じに」を言葉にしよう"
         waitFor: advance
     - Moko.say:

@@ -115,7 +115,7 @@ scenes:
         - "は、その現象がなぜ起きるかの予想。"
       figure:
         asset: figure_vibe_debug
-        alt: "AIと一緒にバグを直そうの説明図"
+        alt: "AIと一緒にバグを直そう：症状・期待：違いを言葉に、再現手順：同じ現象を起こす、原因の仮説：証拠で検証"
         caption: "AIと一緒にバグを直そう"
       waitFor: advance
   - Moko.say:

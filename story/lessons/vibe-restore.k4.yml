@@ -130,7 +130,7 @@ scenes:
         - "なんだ。"
       figure:
         asset: figure_vibe_restore
-        alt: "失敗しても元に戻せるの説明図"
+        alt: "失敗しても元に戻せる：履歴：A → B → C、復元コミット R：内容は B、新しい履歴：A → B → C → R"
         caption: "失敗しても元に戻せる"
       waitFor: advance
   - Moko.say:

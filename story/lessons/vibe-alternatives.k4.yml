@@ -77,7 +77,7 @@ scenes:
           - "。"
         figure:
           asset: figure_vibe_alternatives
-          alt: "いくつかの作り方を試そうの説明図"
+          alt: "いくつかの作り方を試そう：共通の作品 A、ブランチ B：案1、ブランチ C：案2"
           caption: "いくつかの作り方を試そう"
         waitFor: advance
     - Moko.say:
