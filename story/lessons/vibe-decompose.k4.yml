@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？"
+        text: "おもちゃ箱をひっくり返したみたい！ 固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]

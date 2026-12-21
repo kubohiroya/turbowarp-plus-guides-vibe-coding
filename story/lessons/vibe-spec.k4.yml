@@ -31,7 +31,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-01
-        text: "20秒の制限時間をつけてみたら、時間切れの後でも星が取れて得点が増える例があったんだ。"
+        text: "20秒の制限時間をつけてみたら、時間切れの後でも星が取れて得点が増える例があったんだ。チャイムが鳴った後のテストに答えを書き足すみたいで、ずるいよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

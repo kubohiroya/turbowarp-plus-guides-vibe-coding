@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。"
+        text: "星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。ついでにモコが踊りだしたら、もっと楽しい！"
         waitFor: advance
     - Pura.say:
         styles: [pura]

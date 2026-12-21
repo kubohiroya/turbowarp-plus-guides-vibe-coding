@@ -31,7 +31,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-01
-        text: "星集めゲームを作ったよ。一度に星を5個並べるんだけど、6個にしてみたいな。"
+        text: "星集めゲームを作ったよ。一度に星を5個並べるんだけど、6個にしてみたいな。6個目の星は、ぼくの分ってことで。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

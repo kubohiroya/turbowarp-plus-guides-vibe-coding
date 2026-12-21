@@ -57,7 +57,7 @@ scenes:
       styles:
       - moko
       anchor: testing-motivation-02
-      text: でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？
+      text: "でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？ ぼくの宿題も、前の答えが残ってたことがある。"
       waitFor: advance
   - Pura.say:
       styles:

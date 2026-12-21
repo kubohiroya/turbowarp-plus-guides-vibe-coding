@@ -31,7 +31,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-01
-        text: "AIに星を取る演出だけをお願いしたのに、素材や公開設定まで変える固定の誤例があったよ。"
+        text: "AIに星を取る演出だけをお願いしたのに、素材や公開設定まで変える固定の誤例があったよ。おつかいを頼んだら、家の模様替えまでされたみたい。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

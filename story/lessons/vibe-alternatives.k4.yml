@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "私は制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。"
+        text: "私は制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。迷ったら、両方作って比べればいいんだよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
