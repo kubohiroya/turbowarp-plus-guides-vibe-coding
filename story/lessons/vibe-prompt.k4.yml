@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "「いい感じに」を言葉にしよう"
   summary: "要求の対象・動作・変えない条件・完成条件を具体化し、変更案の採否を説明できます。"
@@ -66,7 +69,15 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-03
-        text: "変えない条件は移動、1個1点、星は5個、クリア条件。完成条件は何かな？"
+        text:
+          - span: {text: "変えない条件", style: keyword}
+          - "は移動、1個1点、星は5個、クリア条件。"
+          - span: {text: "完成条件", style: keyword}
+          - "は何かな？"
+        figure:
+          asset: figure_vibe_prompt
+          alt: "「いい感じに」を言葉にしよう：変える目的と範囲、変えない条件：既存の動き、完成条件：何を確かめるか"
+          caption: "「いい感じに」を言葉にしよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -152,6 +163,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_prompt:
+    kind: image
+    file: figures/prompt.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

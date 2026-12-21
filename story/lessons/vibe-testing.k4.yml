@@ -8,6 +8,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 動いているから大丈夫？
   summary: 正常系・境界値・再実行・回帰を検証し、構造検査と機能テストを区別する。
@@ -107,7 +110,16 @@ scenes:
       styles:
       - pura
       stableId: testing-feature-02
-      text: 普段の操作が期待どおりか確かめるのが正常系。0秒になる瞬間など、状態が切り替わる境目も確かめるよ。
+      text:
+        - "普段の操作が期待どおりか確かめるのが"
+        - span: {text: "正常系", style: keyword}
+        - "。0秒になる瞬間など、"
+        - span: {text: "状態が切り替わる境目", style: keyword}
+        - "も確かめるよ。"
+      figure:
+        asset: figure_vibe_testing
+        alt: "動いているから大丈夫？：正常系：いつもの操作、境目：0秒に達する瞬間、回帰：以前の機能も動くか"
+        caption: "動いているから大丈夫？"
       waitFor: advance
   - Moko.say:
       styles:
@@ -275,6 +287,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_vibe_testing:
+    kind: image
+    file: figures/testing.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

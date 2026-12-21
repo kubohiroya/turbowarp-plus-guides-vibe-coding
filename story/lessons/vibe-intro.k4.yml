@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "バイブコーディング：バイブコーディングって何？"
   summary: "AIとの対話で作品を試作する方法と手作業との違いを説明し、変更を自分で確かめて判断する。"
@@ -56,7 +59,14 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-01
-        text: "やりたいことを言葉にしてAIに伝え、できた作品を試してみる。直感的な試作の方法をバイブコーディングと呼ぶことがあるよ。"
+        text:
+          - "やりたいことを言葉にしてAIに伝え、できた作品を試してみる。直感的な試作の方法を"
+          - span: {text: "バイブコーディング", style: keyword}
+          - "と呼ぶことがあるよ。"
+        figure:
+          asset: figure_vibe_intro
+          alt: "バイブコーディング：バイブコーディングって何？：したいことをAIに伝える、AIの変更を見て動かす、人が採用するか判断"
+          caption: "バイブコーディングって何？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -187,6 +197,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_intro:
+    kind: image
+    file: figures/intro.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "作りたいものを設計しよう"
   summary: "状態と境界条件を仕様に表現し、期待する動作をテストにして評価できます。"
@@ -51,7 +54,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-01
-        text: "はじめていない状態、遊んでいる状態、終了した状態を、別の状態として考えよう。"
+        text:
+          - span: {text: "はじめていない状態", style: keyword}
+          - "、"
+          - span: {text: "遊んでいる状態", style: keyword}
+          - "、"
+          - span: {text: "終了した状態", style: keyword}
+          - "を、別の状態として考えよう。"
+        figure:
+          asset: figure_vibe_spec
+          alt: "作りたいものを設計しよう：開始前、プレイ中：残り時間を減らす、終了：残り0秒"
+          caption: "作りたいものを設計しよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -147,6 +160,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_spec:
+    kind: image
+    file: figures/spec.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

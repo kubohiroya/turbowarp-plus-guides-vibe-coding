@@ -10,6 +10,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: "AIとの約束を決めよう"
   summary: "作業範囲・最小限の権限・検査・人間の承認・秘密保護を共通ルールとして明記できます。"
@@ -61,7 +64,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-03
-        text: "使わせるのは必要なファイルへの最小限の権限。パスワード、APIキー、個人情報、本番作品を渡さない。外部送信や公開の許可は編集とは別に考える。"
+        text:
+          - "使わせるのは必要なファイルへの"
+          - span: {text: "最小限の権限", style: keyword}
+          - "。パスワード、APIキー、個人情報、本番作品を渡さない。"
+          - span: {text: "外部送信や公開の許可", style: keyword}
+          - "は編集とは別に考える。"
+        figure:
+          asset: figure_vibe_rules
+          alt: "AIとの約束を決めよう：作業の指示：変更範囲を明記、権限：必要なファイルに限定、外部送信・公開は別に許可"
+          caption: "AIとの約束を決めよう"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -152,6 +164,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_vibe_rules:
+    kind: image
+    file: figures/rules.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

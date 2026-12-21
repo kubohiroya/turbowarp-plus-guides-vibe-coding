@@ -8,6 +8,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: 失敗しても元に戻せる
   summary: 閲覧・分岐・復元・コミットの違いを説明し、履歴を守って安全に過去版へ戻す。
@@ -119,7 +122,16 @@ scenes:
       styles:
       - pura
       stableId: restore-feature-04
-      text: 図にすると、A、B、C、Rだね。Rの中身はBと同じでも、別の記録だから親はCなんだ。
+      text:
+        - "図にすると、A、B、C、Rだね。"
+        - span: {text: "Rの中身はBと同じ", style: keyword}
+        - "でも、別の記録だから"
+        - span: {text: "親はC", style: keyword}
+        - "なんだ。"
+      figure:
+        asset: figure_vibe_restore
+        alt: "失敗しても元に戻せる：履歴：A → B → C、復元コミット R：内容は B、新しい履歴：A → B → C → R"
+        caption: "失敗しても元に戻せる"
       waitFor: advance
   - Moko.say:
       styles:
@@ -282,6 +294,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_vibe_restore:
+    kind: image
+    file: figures/restore.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

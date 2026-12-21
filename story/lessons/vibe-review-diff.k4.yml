@@ -8,6 +8,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: AIが書いたコードを読もう
   summary: AIの説明をうのみにせず、差分の対象・値・意図を読み、採用の可否を根拠で判断する。
@@ -101,7 +104,18 @@ scenes:
       styles:
       - pura
       stableId: review-diff-feature-01
-      text: AIが何を変えたかは「差分」で調べよう。差分とは、変更前と変更後で違う部分のことだよ。
+      text:
+        - "AIが何を変えたかは「"
+        - span: {text: "差分", style: keyword}
+        - "」で調べよう。"
+        - span: {text: "差分", style: keyword}
+        - "とは、"
+        - span: {text: "変更前と変更後", style: keyword}
+        - "で違う部分のことだよ。"
+      figure:
+        asset: figure_vibe_review_diff
+        alt: "AIが書いたコードを読もう：変更前：星の個数 5、変更後：星の個数 6、差分：個数 5 → 6"
+        caption: "AIが書いたコードを読もう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -270,6 +284,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_vibe_review_diff:
+    kind: image
+    file: figures/review-diff.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura
