@@ -22,7 +22,14 @@ test('15 independent lessons, four scenes, matching fixed exercises and generate
     for(const key of ['steps','checks'])assert.ok(Array.isArray(u[key])&&u[key].length>=2);
     assert.deepEqual(u.figures.map(f=>f.category).sort(),cats.toSorted());
     for(const f of u.figures)assert.equal(f.frames.length,3);
-    const {diagrams,...guide}=await json(path.join(out,l.entry.file));assert.deepEqual(guide,l.manifest);assert.equal(diagrams.length,4);
+    const {diagrams,...guide}=await json(path.join(out,l.entry.file));
+    // The generated guide adds exactly one ordinary reference link on an existing practice step.
+    const target='index.html#ds930-unit-'+String(i+1).padStart(2,'0');
+    const linkSteps=guide.sections.find(s=>s.id==='practice').steps.filter(s=>s.links?.some(link=>link.url===target));
+    assert.equal(linkSteps.length,1,u.id);
+    assert.deepEqual(linkSteps[0].links.filter(link=>link.url===target),[{label:'DS-930：この単元の参照箇所と問い',url:target}]);
+    linkSteps[0].links=linkSteps[0].links.filter(link=>link.url!==target);
+    assert.deepEqual(guide,l.manifest);assert.equal(diagrams.length,4);
     assert.equal(Object.keys(l.presentation.operationWaits).length,0,'external exercises use observed/explicit self-check, never fabricated wait');
     for(const section of l.manifest.sections)assert.ok(section.steps.length>=3);
     assert.deepEqual(Object.keys(l.document.actors),['Pura','Moko','Heading']);
@@ -30,6 +37,17 @@ test('15 independent lessons, four scenes, matching fixed exercises and generate
     const changed=structuredClone(l.document);const speech=changed.scenes.motivation.find(s=>s['Pura.say']||s['Moko.say']);
     Object.values(speech)[0].text='自分で変更した発話';
     assert.equal(lessonManifest(changed,l.presentation).sections[0].steps[0].text,'自分で変更した発話');
+  }
+});
+test('review comparisons and alternatives retain their dedicated layouts',async()=>{
+  for (const [unit,layout,categories] of [
+    ['vibe-review-diff','delta',['機能','用語','FAQ']],
+    ['vibe-alternatives','fork',['機能','用語']]
+  ]) {
+    const {figures}=await json(path.join(root,'exercises/units',unit+'.json'));
+    for (const category of categories) {
+      assert.equal(figures.find(f=>f.category===category)?.layout,layout,unit+' '+category);
+    }
   }
 });
 test('60 independent GIFs with 3 changing frames, stills, captions and checksum records',async()=>{
@@ -146,4 +164,68 @@ test('real AI guide and all 15 optional exercise routes share the existing cours
  const build=await json(path.join(out,'build-manifest.json'));
  assert.equal(build.sources['exercises/real-ai-guide.json'],await sha(path.join(root,'exercises/real-ai-guide.json')));
  assert.equal(build.files['real-ai.html'],await sha(path.join(out,'real-ai.html')));
+});
+
+
+test('DS-930 versioned references, teacher notes and unit questions: all 15 and all entry pages',async()=>{
+ const catalog=await json(path.join(root,'exercises/ds930-references.json'));
+ const d=catalog.document;
+ assert.equal(catalog.version,1);
+ assert.deepEqual(Object.keys(catalog.units).sort(),lessons.map(l=>l.entry.id).sort());
+ assert.ok(catalog.scope.includes('固定資料')&&catalog.scope.includes('学習効果は未測定'));
+ const readme=await readFile(path.join(root,'README.md'),'utf8');
+ const notes=await readFile(path.join(root,'docs',d.teacherNotes),'utf8');
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ assert.ok(readme.includes(d.announcement)&&readme.includes(d.pdf)&&readme.includes('docs/'+d.teacherNotes));
+ assert.ok(readme.includes(d.edition)&&readme.includes(d.published));
+ assert.match(readme,/オフセット/);
+ assert.match(notes,/学習効果は未測定/);
+ const page=await readFile(path.join(out,'index.html'),'utf8');
+ const realAiPage=await readFile(path.join(out,'real-ai.html'),'utf8');
+ const pages=[['docs/index.html',''],['docs/talk-lessons/index.html','../'],['docs/talk-lessons/real-ai.html','../'],['docs/exercises/index.html','../']];
+ for(const [file,prefix] of pages){
+   const html=await readFile(path.join(root,file),'utf8');
+   const panel=html.split('id="ds930-references"')[1]?.split('</section>')[0];
+   assert.ok(panel,file);
+   for(const href of [d.announcement,d.pdf,prefix+d.teacherNotes])assert.ok(panel.includes('href="'+esc(href)+'"'),file+' '+href);
+   assert.ok(panel.includes(esc(catalog.scope)),file);
+   assert.ok(panel.includes(d.published)&&panel.includes(d.edition),file);
+   assert.ok(panel.includes('＋'+d.pdfPageOffset),file);
+   const notesLink=path.resolve(path.dirname(path.join(root,file)),prefix+d.teacherNotes);
+   assert.equal(await readFile(notesLink,'utf8'),notes,file+' local notes link');
+ }
+ assert.equal((page.match(/data-ds930-unit="/g)||[]).length,15);
+ for(const [i,l] of lessons.entries()){
+   const id=l.entry.id,num=String(i+1).padStart(2,'0'),anchor='ds930-unit-'+num;
+   const unit=catalog.units[id],u=await json(path.join(root,'exercises/units',id+'.json'));
+   assert.ok(notes.includes('### '+num+' '+u.title),id+' notes heading');
+   assert.ok(unit.question.trim(),id);
+   const article=page.split('id="chapter-'+num+'"')[1]?.split('</article>')[0];
+   assert.ok(article?.includes('data-ds930-unit="'+id+'"'),id);
+   assert.ok(article.includes('href="#'+anchor+'"'),id);
+   assert.ok(realAiPage.includes('href="index.html#'+anchor+'"'),id);
+   const block=article.split('id="'+anchor+'"')[1]?.split('</aside>')[0];
+   assert.ok(block?.includes(esc(unit.question)),id);
+   for(const r of unit.references){
+     const [a,b]=r.pages;
+     assert.ok(Number.isInteger(a)&&Number.isInteger(b)&&0<a&&a<=b&&b+d.pdfPageOffset<=d.pdfPages,id);
+     const printed=a===b?'本文 p.'+a:'本文 pp.'+a+'–'+b;
+     assert.ok(block.includes('第'+r.section+'節（'+printed+'）'),id);
+     assert.ok(block.includes('href="'+esc(d.pdf+'#page='+(a+d.pdfPageOffset))+'"'),id);
+   }
+   assert.ok(article.includes(esc(u.prompt)),id+' fixed prompt unchanged');
+   assert.ok(article.includes('data-real-ai="'+id+'"'),id+' real AI still optional');
+   const generated=await json(path.join(out,l.entry.file));
+   const links=generated.sections.flatMap(s=>s.steps.flatMap(step=>step.links??[]));
+   assert.equal(links.filter(link=>link.url==='index.html#'+anchor).length,1,id+' guide linkage');
+ }
+ for(const id of ['vibe-first-request','vibe-prompt','vibe-spec']){
+   assert.ok(catalog.units[id].references.some(r=>r.section==='2.2.1'),id);
+ }
+ for(const id of ['vibe-review-diff','vibe-testing','vibe-debug','vibe-pr-review']){
+   assert.ok(catalog.units[id].references.some(r=>r.section==='2.3.7'),id);
+ }
+ const build=await json(path.join(out,'build-manifest.json'));
+ for(const file of ['exercises/ds930-references.json','scripts/ds930-references.mjs','docs/'+d.teacherNotes])assert.equal(build.sources[file],await sha(path.join(root,file)),file);
+ assert.equal(build.files['../'+d.teacherNotes],await sha(path.join(root,'docs',d.teacherNotes)));
 });

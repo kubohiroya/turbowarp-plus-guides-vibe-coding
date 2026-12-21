@@ -25,7 +25,7 @@ test('common actors, controls, scene transitions and combined ID isolation',()=>
  }
  assert.ok(stableIds.size>=300);
 });
-test('all 16 SB3s contain pinned runtime, editable source, startup and matching artifact hashes',async()=>{
+test('all 16 SB3s reference the pinned runtime and retain editable source, startup and matching artifact hashes',async()=>{
  const m=await json(path.join(out,'dsl-build-manifest.json'));
  const release=await json(path.join(root,'app-release.json'));
  assert.equal(m.artifacts.length,16);assert.equal(m.app.version,release.version);assert.equal(m.app.baseSha256,release.artifact.sha256);
@@ -34,6 +34,10 @@ test('all 16 SB3s contain pinned runtime, editable source, startup and matching 
    const data=await readFile(path.join(out,item.filename));assert.equal(item.bytes,data.length);assert.equal(item.sha256,hash(data));
    assert.equal(item.sourceSha256,hash(await readFile(path.join(root,item.source))));
    const z=unzipSync(data);const p=JSON.parse(strFromU8(z['project.json']));
+   assert.equal(p.extensionURLs?.kubohiroyakamishibai4, undefined);
+   assert.equal(m.app.runtimeUrl,`https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${release.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`);
+   assert.deepEqual(p.turboWarpPlus.extensions,[{id:'kubohiroyakamishibai4', execution:'unsandboxed',
+     source:{type:'remote-cacheable',url:m.app.runtimeUrl},sha256:m.app.runtimeSha256}]);
    assert.ok(z['tw-plus/workspace.json']);
    const heading=p.targets.find(t=>t.name==='Heading').costumes[0].assetId;
    assert.ok(!headings.has(heading),item.filename+' must have a distinct saved layout');

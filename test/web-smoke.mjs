@@ -64,5 +64,37 @@ try {
  assert.ok(await page.locator('#real-ai-01:target').isVisible());
  assert.equal(await page.locator('[data-real-ai]').count(),15);
  assert.ok(await visibleWidth());
- console.log('Web smoke passed: 15 lessons, 60 diagrams, two indexes, responsive viewport, reduced motion and keyboard');
+ // The same references are available without an AI login, from each entry surface.
+ const names=['index.html','talk-lessons/index.html','talk-lessons/real-ai.html','exercises/index.html'];
+ for(const file of names){
+   await page.goto(new URL('../docs/'+file,import.meta.url).href);
+   const refs=page.locator('#ds930-references');
+   assert.ok(await refs.isVisible(),file);
+   assert.equal(await refs.locator('a[href*="digital.go.jp/press/"]').count(),1,file);
+   assert.equal(await refs.locator('a[href$=".pdf"]').count(),1,file);
+   assert.equal(await refs.locator('a[href$="ds930-teacher-notes.md"][download]').count(),1,file);
+   assert.ok(await visibleWidth(),file+' responsive references');
+ }
+ await page.getByRole('link',{name:'全15単元の参照箇所と実習後の問い'}).click();
+ await page.waitForURL('**/talk-lessons/index.html#ds930-references');
+ assert.equal(await page.locator('[data-ds930-unit]').count(),15);
+ for(let i=1;i<=15;i++){
+   const num=String(i).padStart(2,'0'),id='ds930-unit-'+num;
+   const chapter=page.locator('#chapter-'+num);
+   const link=chapter.locator('a[href="#'+id+'"]');
+   await link.focus();
+   await link.press('Enter');
+   await page.waitForURL('**/talk-lessons/index.html#'+id);
+   const section=page.locator('#'+id+':target');
+   assert.ok(await section.isVisible(),id);
+   assert.equal(await section.getByRole('heading',{name:'DS-930とのつながり・問い'}).count(),1,id);
+   assert.ok(await section.locator('a[href*=".pdf#page="]').count()>0,id);
+   assert.ok(await visibleWidth(),id);
+ }
+ await page.goto(new URL('../docs/talk-lessons/real-ai.html',import.meta.url).href);
+ assert.equal(await page.locator('a[href^="index.html#ds930-unit-"]').count(),15);
+ await page.locator('a[href="index.html#ds930-unit-14"]').click();
+ await page.waitForURL('**/talk-lessons/index.html#ds930-unit-14');
+ assert.ok(await page.locator('#ds930-unit-14:target').isVisible());
+ console.log('Web smoke passed: 15 lessons, 60 diagrams, two indexes, responsive viewport, reduced motion, keyboard, DS-930 references and 15 question links');
 } finally {await browser.close();}
