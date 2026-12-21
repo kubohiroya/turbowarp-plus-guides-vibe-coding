@@ -50,25 +50,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-motivation-01
+      anchor: review-diff-motivation-01
       text: AIに「星を1個増やして」と頼んだら、「星を6個にしました」と返ってきたよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-motivation-02
+      anchor: review-diff-motivation-02
       text: やったね！ でも、その報告だけで作品がどう変わったか分かるかな？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-motivation-03
+      anchor: review-diff-motivation-03
       text: あれ？ 星は6個だけど、並びが前より狭い。それに別のスプライトまで変わったみたい。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-motivation-04
+      anchor: review-diff-motivation-04
       text: 星の数を増やすだけなら、間隔やほかの動きは変える必要があるかな？ まず予想を書いてみよう。
       waitFor: advance
   - goto: feature
@@ -103,7 +103,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-feature-01
+      anchor: review-diff-feature-01
       text:
         - "AIが何を変えたかは「"
         - span: {text: "差分", style: keyword}
@@ -120,25 +120,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-feature-02
+      anchor: review-diff-feature-02
       text: 文章で見ると5が6になったのは分かるけど、どのブロックに対応しているのかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-feature-03
+      anchor: review-diff-feature-03
       text: Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できる。コードの場所が分かるね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-feature-04
+      anchor: review-diff-feature-04
       text: 差分では、星の個数も間隔も変わっている。でも、AIの説明には間隔の話がなかった。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-feature-05
+      anchor: review-diff-feature-05
       text: そう。差分は何が変わったかを示す。でも、変更の理由や正しさは、それだけでは証明できない。要求と実行結果を照らし合わせよう。
       waitFor: advance
   - goto: practice
@@ -173,43 +173,43 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-practice-01
+      anchor: review-diff-practice-01
       text: 会話のタブは残して、別タブで練習作品を開こう。固定例は模擬AI応答で、AIへの送信はないよ。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-practice-02
+      anchor: review-diff-practice-02
       text: 指示はこうするね。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-practice-03
+      anchor: review-diff-practice-03
       text: 基準版と星の数だけ変えた版を見比べよう。Git対応環境なら、作業コピーのGitパネルからブロック差分を開こう。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-practice-04
+      anchor: review-diff-practice-04
       text: 次は過剰変更版を読むね。個数5から6、間隔60から50、それ以外のスプライトの変更を一つずつ探そう。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-practice-05
+      anchor: review-diff-practice-05
       text: 各版を同じ条件で実行するよ。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-practice-06
+      anchor: review-diff-practice-06
       text: コメントはこうかな。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-practice-07
+      anchor: review-diff-practice-07
       text: 変更の事実と理由、修正の要求が伝わるいいコメントだね。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しよう。
       waitFor: advance
   - goto: more
@@ -244,32 +244,32 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-more-01
+      anchor: review-diff-more-01
       text: 差分が小さくても、元の機能が壊れていれば採用できないね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-more-02
+      anchor: review-diff-more-02
       text: 逆に大きな差分が必要な場合もある。大きいから悪いと決めつけず、理由とテストを確認するよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-diff-more-03
+      anchor: review-diff-more-03
       text: では、星の個数だけを6にしても星同士が重なる場合は、何を調べてどんなコメントを書く？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-more-04
+      anchor: review-diff-more-04
       text: 原因を確認して、星が重なったことと再現手順を伝える。間隔変更の必要性は、理由を聞いてから判断するね。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: review-diff-more-05
+      anchor: review-diff-more-05
       text: AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しよう！
       waitFor: advance
 bubbleStyles:

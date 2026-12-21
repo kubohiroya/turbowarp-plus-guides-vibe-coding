@@ -13,17 +13,17 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const {course,lessons}=await readCourse(root);
 test('common actors, controls, scene transitions and combined ID isolation',()=>{
  const combined=combineCourse(course,lessons);assert.equal(Object.keys(combined.document.scenes).length,60);
- const stableIds=new Set();
+ const anchors=new Set();
  for(const [i,l] of lessons.entries()){
    assert.deepEqual(Object.keys(l.document.scenes),sectionIds);
    assert.deepEqual(l.document.controls.keymaps.tutorial,{ArrowLeft:'history.previousAction',ArrowRight:'navigation.nextAction',ArrowUp:'history.previousScene',ArrowDown:'navigation.nextScene'});
    const more=combined.document.scenes[l.entry.id+'__more'];
    if(i<14)assert.deepEqual(more.at(-1),{goto:lessons[i+1].entry.id+'__motivation'});
    for(const s of sectionIds)for(const a of combined.document.scenes[l.entry.id+'__'+s])for(const k of ['Pura.say','Moko.say'])if(a[k]){
-      assert.ok(!stableIds.has(a[k].stableId));stableIds.add(a[k].stableId);
+      assert.ok(!anchors.has(a[k].anchor));anchors.add(a[k].anchor);
    }
  }
- assert.ok(stableIds.size>=300);
+ assert.ok(anchors.size>=300);
 });
 test('all 16 SB3s reference the pinned runtime and retain editable source, startup and matching artifact hashes',async()=>{
  const m=await json(path.join(out,'dsl-build-manifest.json'));

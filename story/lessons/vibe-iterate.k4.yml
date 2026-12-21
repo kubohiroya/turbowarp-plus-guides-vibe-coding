@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "星を取ったときに音が鳴る演出を考えたよ！ この案を試したら、取ったあとすぐに動けなかった。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "本当にそう動くか、結果を予想して、それから実行してみよう。"
         waitFor: advance
     - goto: feature
@@ -53,12 +53,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: feature-01
+        anchor: feature-01
         text: "AIは「効果音を追加しました」と答えたけれど、移動も止まるとは言っていないね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-02
+        anchor: feature-02
         text:
           - span: {text: "AIが説明したこと", style: keyword}
           - "と、"
@@ -71,12 +71,12 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-03
+        anchor: feature-03
         text: "音は鳴るか、得点は1増えるか、直後の右矢印でも8歩進めるか、だね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-04
+        anchor: feature-04
         text: "問題を観察したら、その事実をAIに伝えて、もう一度試す。繰り返して作品をよくしていくんだ。"
         waitFor: advance
     - goto: practice
@@ -89,37 +89,37 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-01
+        anchor: practice-01
         text: "右移動8歩のspeed-8と二つの固定変更案を教材とは別に開こう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼もう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-02
+        anchor: practice-02
         text: "お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-03
+        anchor: practice-03
         text: "星1個を取る前と取った直後の得点、位置を確認するよ。どんな結果になると合格かを書いてみて。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-04
+        anchor: practice-04
         text: "案を一つずつ動かすね。星を取ったらすぐ右矢印を1回押して、音、得点、移動距離をメモしよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05
+        anchor: practice-05
         text: "正常版では右8歩を維持。長い待機案では得点が遅れ、直後の入力も止まる。待機後の右移動は8歩でも、得点が最終的に1増えても、合格とは言えないよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-06
+        anchor: practice-06
         text: "「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」と再指示しよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-07
+        anchor: practice-07
         text: "実際の症状、期待、変えない条件が入っているね。正常版を次の案としてもう一度試し、結果を記録しよう。"
         waitFor: advance
     - goto: more
@@ -132,27 +132,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: more-01
+        anchor: more-01
         text: "1回うまくいけば完成にしていいかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-02
+        anchor: more-02
         text: "星が連続して取れたときや、違う位置でも試そう。たまたま1回うまくいくだけでは足りないよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-03
+        anchor: more-03
         text: "もし音が聞こえない環境だったら、音の確認は未実施。コードの差分や固定資料を見たことと、実際に聞いたことを混ぜないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-04
+        anchor: more-04
         text: "今回の問題を短く伝え直すなら、どんな事実とお願いが必要だった？ 自分の言葉で説明してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-05
+        anchor: more-05
         text: "予想する、動かす、観察する、伝え直す。次に試すときも、変えていい範囲を決めよう！"
         waitFor: advance
 bubbleStyles:

@@ -22,7 +22,7 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 ## 正本・進行
 
 - `story/course.json`：15単元、安定したIDと順序。
-- `story/lessons/*.k4.yml`：会話の正本。動機・機能・使い方・補足。発話にはstableId、styles、waitFor: advance。
+- `story/lessons/*.k4.yml`：会話の正本。動機・機能・使い方・補足。発話にはanchor、styles、waitFor: advance。
 - `*.presentation.json`：会話ガイドの配置・注釈・操作待ちだけ（台詞は持たない）。
 - `exercises/units/*.json`：個別の到達目標・開始条件・固定対話指示・確認・代替・3場面の図解。
 - `exercises/real-ai-guide.json`：Codex / Claude Codeの共通導入・連携ガイドの正本。単元の `realAi` 項目で開始コピー・実技・確認・代替を記録。

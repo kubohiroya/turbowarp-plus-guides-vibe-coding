@@ -50,25 +50,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: debug-motivation-01
+      anchor: debug-motivation-01
       text: おかしいな。星を1個取っただけなのに2点になった！
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-motivation-02
+      anchor: debug-motivation-02
       text: AIに「バグを直して」とだけ頼んだら、どう直すか分かるかな？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-motivation-03
+      anchor: debug-motivation-03
       text: バグの症状しか伝えていないね。期待する動作と、再現する手順も必要だと思う。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-motivation-04
+      anchor: debug-motivation-04
       text: 星をもう1個取ったら、何点になるはず？ 今の異常版ではどうなると予想する？
       waitFor: advance
   - goto: feature
@@ -103,7 +103,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: debug-feature-01
+      anchor: debug-feature-01
       text:
         - span: {text: "症状", style: keyword}
         - "は起きた現象。"
@@ -121,25 +121,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: debug-feature-02
+      anchor: debug-feature-02
       text: 星1個で2点、というのは症状。加点処理が複数回実行されたかもしれないね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-feature-03
+      anchor: debug-feature-03
       text: でも仮説は証拠で確かめよう。得点を変更するブロックや、関係するイベントを調べる。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-feature-04
+      anchor: debug-feature-04
       text: 移動速度を変える案があっても、得点と関係が分からなければ採用しないよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-feature-05
+      anchor: debug-feature-05
       text: 原因の範囲が絞れたら、必要な部分だけを修正する。直ったように見えても同じテストをやり直すんだ。
       waitFor: advance
   - goto: practice
@@ -174,43 +174,43 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: debug-practice-01
+      anchor: debug-practice-01
       text: 別タブの二重加点版で開始得点を確認し、星を1個取得。実測値と期待値を書き、同じ条件でもう一度試そう。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-practice-02
+      anchor: debug-practice-02
       text: 次は得点変数を操作しているスクリプトを見よう。1回の取得で何回加点処理が走るか考え、正常版のコードと比較するよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-practice-03
+      anchor: debug-practice-03
       text: 「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」と指示を作ったよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-practice-04
+      anchor: debug-practice-04
       text: 星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試そう。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で実AIに頼んでね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-practice-05
+      anchor: debug-practice-05
       text: 無関係な速度変更を含む案は不採用。加点処理の重複に対応する案の差分と理由を見比べるね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-practice-06
+      anchor: debug-practice-06
       text: 修正版で同じ手順をもう一度。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-practice-07
+      anchor: debug-practice-07
       text: 版の名前・期待・実測・合否・原因仮説・確認した差分を残す。実行できないなら観察演習として区別しよう。
       waitFor: advance
   - goto: more
@@ -245,31 +245,31 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: debug-more-01
+      anchor: debug-more-01
       text: AIが直せないときに、あれこれ試すだけでは何が効いたか分からなくなるね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-more-02
+      anchor: debug-more-02
       text: 仮説を一つずつ検証しよう。操作や版をそろえて複数回調べ、観察をもとに次の質問を考えるよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-more-03
+      anchor: debug-more-03
       text: では「星を取っても得点が増えない」場合、何を最初に記録する？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: debug-more-04
+      anchor: debug-more-04
       text: 初期状態、操作、期待値、実測値、再現する条件だね。得点変更のブロックを見て、仮説を絞るよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: debug-more-05
+      anchor: debug-more-05
       text: 症状から証拠へ、証拠から仮説へ、最小修正からもう一度検証へ。これがAIとのデバッグだね。
       waitFor: advance
 bubbleStyles:

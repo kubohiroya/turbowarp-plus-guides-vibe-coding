@@ -50,25 +50,25 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: testing-motivation-01
+      anchor: testing-motivation-01
       text: AIが「時間制限を付けました。テストも成功です」と言ってくれたよ。1回目は楽しく遊べた！
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-motivation-02
+      anchor: testing-motivation-02
       text: でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-motivation-03
+      anchor: testing-motivation-03
       text: たしかに変だ。新しく始めるなら初めは何点？ 残り時間は何秒？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-motivation-04
+      anchor: testing-motivation-04
       text: 得点0、時間20秒だと思う。実際にそうなるか、同じ条件で調べよう。
       waitFor: advance
   - goto: feature
@@ -103,13 +103,13 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: testing-feature-01
+      anchor: testing-feature-01
       text: テストは、期待した結果と実際に起きた結果を比べることなんだね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-feature-02
+      anchor: testing-feature-02
       text:
         - "普段の操作が期待どおりか確かめるのが"
         - span: {text: "正常系", style: keyword}
@@ -124,25 +124,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: testing-feature-03
+      anchor: testing-feature-03
       text: 再スタートしたら前の値を引き継がないか、既存の移動も壊れていないかを確かめたい。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-feature-04
+      anchor: testing-feature-04
       text: 以前できていた機能が変更後も使えるか調べるのを、回帰テストというよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-feature-05
+      anchor: testing-feature-05
       text: sb3-toolchain checkはどうなの？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-feature-06
+      anchor: testing-feature-06
       text: 作品データの構造や整合性を検査する道具だよ。成功してもゲームのルールが正しいとは限らない。実行時の確認も必要なんだ。
       waitFor: advance
   - goto: practice
@@ -177,43 +177,43 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: testing-practice-01
+      anchor: testing-practice-01
       text: 別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-practice-02
+      anchor: testing-practice-02
       text: まず、版の名前、操作、期待値、実測値、合否を書く表を作ろう。正常版を開始したら、得点0、時間20秒になるはず。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-practice-03
+      anchor: testing-practice-03
       text: プレイ中に星を1個取って何点増えるか確認。次に0秒になって終了したら、得点が増えないかも確認してね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-practice-04
+      anchor: testing-practice-04
       text: 同じ版で再スタートするね。得点と時間は初期値に戻るかな？ もともとの移動も試すよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-practice-05
+      anchor: testing-practice-05
       text: 今度は初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施しよう。予想した値と違うところに不合格を付けてね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-practice-06
+      anchor: testing-practice-06
       text: 「2回目に前回の得点が残った。期待0点」と、期待と実測、再現手順を添えて修正を頼めるね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-practice-07
+      anchor: testing-practice-07
       text: 構造検査を実施したなら版と結果を表に追記しよう。実施していない検査には、成功と書かないよ。
       waitFor: advance
   - goto: more
@@ -248,31 +248,31 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: testing-more-01
+      anchor: testing-more-01
       text: CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあるよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-more-02
+      anchor: testing-more-02
       text: 「AIは成功と言った」は結果の記録ではないんだね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-more-03
+      anchor: testing-more-03
       text: じゃあ難易度を変更したとき、新しいテストとしてどんな条件を追加する？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: testing-more-04
+      anchor: testing-more-04
       text: 難易度を変えても、星1個で1点、終了後は増えない、再スタートで初期化、を同じように調べる！
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: testing-more-05
+      anchor: testing-more-05
       text: 期待値、実際の証拠、残っている未確認を区別したら、どこまで安心して採用できるか説明できるね。
       waitFor: advance
 bubbleStyles:
