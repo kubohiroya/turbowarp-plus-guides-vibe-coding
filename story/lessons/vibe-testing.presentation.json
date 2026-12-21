@@ -6,12 +6,12 @@
   "actors": {
     "pura": {
       "name": "プラ",
-      "icon": "assets/pura-explain.png",
+      "icon": "assets/pura-explain.svg",
       "sprite": "assets/pura.sprite3"
     },
     "moko": {
       "name": "モコ",
-      "icon": "assets/moko-think.png",
+      "icon": "assets/moko-think.svg",
       "sprite": "assets/moko.sprite3"
     }
   },
@@ -62,7 +62,7 @@
         }
       ],
       "stamp": {
-        "src": "assets/moko-celebrate.png",
+        "src": "assets/moko-celebrate.svg",
         "alt": "確認するポイントを整理したモコ"
       }
     }

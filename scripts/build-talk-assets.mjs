@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {drawingSize} from './cast-art.ts';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -12,15 +13,15 @@ export async function buildTalkAssets(root) {
         await writeFile(path.join(assets, filename), zipSync({'sprite.json':strToU8(JSON.stringify(target)), [assetId+'.'+ext]:image},{mtime:new Date(1980,0,1)}));
     };
     const base = (name) => ({isStage:false,name,variables:{},lists:{},broadcasts:{},blocks:{},comments:{},currentCostume:0,costumes:[],sounds:[],volume:100,visible:false,x:0,y:0,size:100,direction:90,draggable:false,rotationStyle:"don't rotate"});
-    for(const [actor,filename,name] of [['pura','pura-explain.png','プラ（講座）'],['moko','moko-think.png','モコ（講座）']]){
+    for(const [actor,filename,name] of [['pura','pura-explain.svg','プラ（講座）'],['moko','moko-think.svg','モコ（講座）']]){
         const image=await readFile(path.join(root,'story/assets',filename));
-        const width=image.readUInt32BE(16),height=image.readUInt32BE(20);
-        const target=base(name); target.size=18000/Math.max(width,height);
-        target.costumes=[{name,bitmapResolution:2,rotationCenterX:width/2,rotationCenterY:height/2}];
+        const [width,height]=drawingSize(image);
+        const target=base(name); target.size=9000/Math.max(width,height);
+        target.costumes=[{name,bitmapResolution:1,rotationCenterX:width/2,rotationCenterY:height/2}];
         await copyFile(path.join(root,'story/assets',filename),path.join(assets,filename));
-        await save(actor+'.sprite3',target,image,'png');
+        await save(actor+'.sprite3',target,image,'svg');
     }
-    await copyFile(path.join(root,'story/assets/moko-celebrate.png'),path.join(assets,'moko-celebrate.png'));
+    await copyFile(path.join(root,'story/assets/moko-celebrate.svg'),path.join(assets,'moko-celebrate.svg'));
     const t=base('講座：星の個数のコード例（実習は別作品）');
     t.costumes=[{name:'星',bitmapResolution:1,rotationCenterX:50,rotationCenterY:50}];
     const star=strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3z" fill="#ffd45b" stroke="#9a6429" stroke-width="3"/></svg>');
