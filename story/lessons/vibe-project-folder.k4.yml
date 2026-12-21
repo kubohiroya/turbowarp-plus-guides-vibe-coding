@@ -30,22 +30,22 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "AIと作品を作るなら、僕もAIも同時に直したほうが早いのかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "まだ保存していなかった僕の編集が失われたら困るな。どうやって渡せばいいんだろう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-04
+        anchor: motivation-04
         text: "作品をどこに置いているかから考えよう。"
         waitFor: advance
     - goto: feature
@@ -58,7 +58,7 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-01
+        anchor: feature-01
         text:
           - span: {text: "SB3", style: keyword}
           - "は作品をひとまとめにしたファイル。"
@@ -71,32 +71,32 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-02
+        anchor: feature-02
         text: "project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-03
+        anchor: feature-03
         text: "Editorでブロックを動かしても、保存する前は未保存の編集なんだね。外のフォルダに保存した内容とは違うことがある。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-04
+        anchor: feature-04
         text: "ブラウザ内のOPFSは、ブラウザが管理する保存領域。ローカルフォルダやcloneしたGitリポジトリとは同じ場所じゃないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-05
+        anchor: feature-05
         text: "AIを開くだけで、その領域を読めると思っていたよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-06
+        anchor: feature-06
         text: "使いたいAIや環境の利用条件、実際に許可されたアクセス先を確認してね。作品フォルダの場所や権限を勝手に広げない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-07
+        anchor: feature-07
         text: "パスワードや秘密は渡さない。それに公開やGitHubの更新まで許可する必要はないよね。"
         waitFor: advance
     - goto: practice
@@ -109,47 +109,47 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: practice-01
+        anchor: practice-01
         text: "教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-02
+        anchor: practice-02
         text: "練習作品を停止して、編集を保存する。未保存やコミットしていない変更を確認し、AIとの同時書き込みを避けよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-03
+        anchor: practice-03
         text: "依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-04
+        anchor: practice-04
         text: "外からの変更を試すなら、停止・保存済みのAへspeed-8のproject.source.jsonだけをコピー。書き込み終了後、変更反映や「外部変更を確認」を観察しよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-05
+        anchor: practice-05
         text: "Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-06
+        anchor: practice-06
         text: "Cは競合の練習専用コピーだよ。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーする。何が失われそうかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-07
+        anchor: practice-07
         text: "外部変更の通知から「比較して選ぶ…」が利用できれば、両方を見よう。Editorの未保存の9歩を残したまま、ここで止めるよ。上書きや破棄はしない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-08
+        anchor: practice-08
         text: "DではCと別の、停止・保存済みの新しいbaseコピーを使う。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-09
+        anchor: practice-09
         text: "Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。"
         waitFor: advance
     - goto: more
@@ -162,27 +162,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-01
+        anchor: more-01
         text: "同じ作品を同時に直さず、どちらがいつ変更するか決めると安心だね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-02
+        anchor: more-02
         text: "問題。Editorで未保存の編集がある状態で、AIがフォルダを書き換えたらすぐ上書きしていい？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-03
+        anchor: more-03
         text: "だめだね。未保存編集を保護して差分を比べる。保存・停止・対象の確認ができるまで外での変更を行わない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-04
+        anchor: more-04
         text: "OPFSが外部AIから直接読めるとも決めつけないでね。対応した連携か、許可された練習コピーか、固定資料を使おう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-05
+        anchor: more-05
         text: "今回のB、C、Dでは何が起きたか、どの操作が実際にできて、どれを資料で確かめたかを分けて記録しよう。"
         waitFor: advance
 bubbleStyles:

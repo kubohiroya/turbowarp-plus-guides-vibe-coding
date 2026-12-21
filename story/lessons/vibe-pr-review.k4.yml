@@ -30,27 +30,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "よかったね。でも、お願いしていない部分まで変えていないかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "終了の画面が出たら合格じゃないの？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-04
+        anchor: motivation-04
         text: "プレイ中の移動や星の得点は変えない約束だったよね。どこを見れば安心して採用できるか予想してみよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-05
+        anchor: motivation-05
         text: "そうか。結果だけじゃなく、変更したブロックと試した動作も見ないとね。"
         waitFor: advance
     - goto: feature
@@ -63,12 +63,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: feature-01
+        anchor: feature-01
         text: "やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-02
+        anchor: feature-02
         text:
           - span: {text: "Issue", style: keyword}
           - "は仕事の内容、"
@@ -83,27 +83,27 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-03
+        anchor: feature-03
         text: "エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合がある。権限によって出来ることは違うよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-04
+        anchor: feature-04
         text: "CIは自動検査・ビルドを行う仕組み。緑の合格表示は、その検査に通ったという意味なんだ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-05
+        anchor: feature-05
         text: "CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-06
+        anchor: feature-06
         text: "レビューは、Issueに書いた条件、変更、検査の結果、実際の動作を照らし合わせることだね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-07
+        anchor: feature-07
         text: "マージは変更を取り込む操作。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出そう。"
         waitFor: advance
     - goto: practice
@@ -116,57 +116,57 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-01
+        anchor: practice-01
         text: "共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできるよ。認証なしなら模擬PRと固定CIを使おう。実際の送信やCI実行とは別だね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-02
+        anchor: practice-02
         text: "開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3だよ。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-03
+        anchor: practice-03
         text: "AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。緑の旗で表示が消え、次の結果を正しく表示することも確認条件にしよう。許可のないpushやmergeはしない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-04
+        anchor: practice-04
         text: "まず、固定されたPRの差分を読み、終了画面以外のコードまで変えた案がないか探そう。その理由も考えてね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05
+        anchor: practice-05
         text: "CIの記録を読み、何を検査したかと、何が未確認かを分けて書く。報告だけでなく、実際の検査結果が証拠だよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-06
+        anchor: practice-06
         text: "提案のSB3を別タブで開こう。緑の旗で結果表示が隠れるか、移動と得点が正常かを確認。星を残して時間切れまで待つとTIME UPが出るね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-07
+        anchor: practice-07
         text: "TIME UPの直後に再び緑の旗を押そう。20秒・0点・プレイ中に戻り、古いTIME UPが消える？　続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめてね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-07a
+        anchor: practice-07a
         text: "クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかな。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが回帰テストだね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-07b
+        anchor: practice-07b
         text: "期待と実際の観察を記録したら採否を決めよう。実際に試せない動作は未実施。余計な変更や回帰する不具合があれば修正要求を書くよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-08
+        anchor: practice-08
         text: "修正要求の例は「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残る場合も報告しよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-09
+        anchor: practice-09
         text: "もし更新されたPRなら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認しよう。"
         waitFor: advance
     - goto: more
@@ -179,27 +179,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: more-01
+        anchor: more-01
         text: "問題。自動検査に合格したけれど、Issueにない変更があった。すぐマージする？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-02
+        anchor: more-02
         text: "しないよ。何が変わったかを確認し、修正を求める。検査の限界も考えよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-03
+        anchor: more-03
         text: "公開PRは接続なしでも読める場合があるよ。確認済みの印は送信とは別。実際の送信は環境別能力表で権限を確かめてね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-04
+        anchor: more-04
         text: "レビューの練習は紙やメモだけでもできる。送信やマージをしなくても、根拠を示して判断できたら学べたことになるね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-05
+        anchor: more-05
         text: "最後は人間が採否とマージを決めよう。"
         waitFor: advance
 bubbleStyles:

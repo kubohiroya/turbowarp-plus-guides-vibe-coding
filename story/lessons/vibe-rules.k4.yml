@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "AIに星を取る演出だけをお願いしたのに、素材や公開設定まで変える固定の誤例があったよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "一度だけ「変えないで」と言うより、この作品で毎回守る作業ルールを決めておきたいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "もし勝手に他のフォルダを読んだり作品を外へ送ろうとしたら、どうする？"
         waitFor: advance
     - goto: feature
@@ -53,17 +53,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: feature-01
+        anchor: feature-01
         text: "AGENTS.mdのようなファイルは、いくつかのAIエージェントが作業の指示として参照するよ。利用ツールによってはCLAUDE.mdなど別の仕組みを使うこともある。対応は使うツールの説明を確認してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-02
+        anchor: feature-02
         text: "「毎回守る約束」はルール、今回だけの変更は依頼。例えば保存・停止した練習コピーだけで作業して、指定したスクリプト以外は人間に聞く、というルールだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-03
+        anchor: feature-03
         text:
           - "使わせるのは必要なファイルへの"
           - span: {text: "最小限の権限", style: keyword}
@@ -77,7 +77,7 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-04
+        anchor: feature-04
         text: "ルールに書いてあるだけでは技術的に操作を防げるとは限らないよ。実際の権限設定も確認しよう。"
         waitFor: advance
     - goto: practice
@@ -90,42 +90,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-01
+        anchor: practice-01
         text: "練習作品一覧からsource-folders.zipを展開し、baseフォルダを使い捨てコピーにしよう。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが入っているよ。作品を編集するなら別タブで停止・保存してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-02
+        anchor: practice-02
         text: "共通ルールを読んで、対象スクリプト以外の変更は相談、秘密は読み出さず送らない、無許可コマンド・外部送信・commit・push・merge・公開はしないことを確認しよう。今回の依頼とは区別してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-03
+        anchor: practice-03
         text: "AGENTS.mdのcheckとbuildはsb3-toolchainの0.35.3に固定してあるよ。検査やdistへのSB3生成はAIに任せ、実行するコマンドと結果を人が確かめよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-03a
+        anchor: practice-03a
         text: "npxは初回にパッケージを取得する場合もあるので、その通信や実行は先に承認を得る。許可がなければ未実施と記録しよう。生成SB3は送信・公開しない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-04
+        anchor: practice-04
         text: "固定例Aは星の演出だけ、例Bは素材・公開設定も変更し転送まで行う。書いた約束を参照して、どこが適合し、どこが違反か考えよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05
+        anchor: practice-05
         text: "許可済みの実AIを使う人は共通の実AI導入ガイドと各単元の実AI手順へ。まず練習コピーの作業場所とルールをAIに説明してもらい、権限を人が確認しよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-06
+        anchor: practice-06
         text: "EditorのAIメニューから外部サービスを開くだけでは、作品フォルダの編集権限が設定されたことにはならないよ。接続や権限の許可がないなら、固定例で練習しよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-07
+        anchor: practice-07
         text: "許可済みの実作業では星の演出だけを依頼する。変更箇所、check/buildの結果、生成作品の動作を人間が確認しよう。模擬結果・実測・未実施は分けて記録してね。"
         waitFor: advance
     - goto: more
@@ -138,22 +138,22 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: more-01
+        anchor: more-01
         text: "AIが「ルールを守りました」と言ったら、もう確認は不要かな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-02
+        anchor: more-02
         text: "いいえ。ルールはお願いの一部。権限設定、実際に変わったファイル、動作、検査ログを自分で確認し、意図しない変更は取り込まないようにする。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-03
+        anchor: more-03
         text: "実行できない確認が残っていたら未実施と書いて、必要なら停止。未知のコマンドも実行せず、相談しよう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-04
+        anchor: more-04
         text: "こうして約束と権限を明確にし、検証することが、AIと安心して協働する第一歩だね。"
         waitFor: advance
 bubbleStyles:

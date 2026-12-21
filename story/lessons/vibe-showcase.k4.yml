@@ -30,27 +30,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "できた！ 星集めゲームに終了時の見せ方を工夫したよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "私は星を取った時の反応を工夫した。見た目もいいけど、どんな風に作ったかも発表してみたいな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "AIと作った作品は、見栄えがよければ一番いいのかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-04
+        anchor: motivation-04
         text: "どう伝えて、何を確かめて、どんな失敗を直したのかでも、学んだことが分かるよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-05
+        anchor: motivation-05
         text: "じゃあ、自分の作品を発表するとしたら、何を見せると伝わるか考えてみよう。"
         waitFor: advance
     - goto: feature
@@ -63,12 +63,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: feature-01
+        anchor: feature-01
         text: "最初に、どんな人にどんなことを楽しんでもらいたいか、目的を説明する。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-02
+        anchor: feature-02
         text:
           - "それから、"
           - span: {text: "元の作品の状態", style: keyword}
@@ -84,27 +84,27 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-03
+        anchor: feature-03
         text: "AIの提案を全部採用したわけじゃないね。不採用にした案と理由も、考えたことの証拠になるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-04
+        anchor: feature-04
         text: "テストは、期待した結果、実行したこと、実際の結果を分けて記録するんだった。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-05
+        anchor: feature-05
         text: "公開するときは、使った素材とライセンス、作者や出典の表示を確かめよう。権利が不明なら公開前に調べるか使わない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-06
+        anchor: feature-06
         text: "名前、メールアドレス、パスワード、APIキーなどが作品や履歴、対話に残っていないかも確認する。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-07
+        anchor: feature-07
         text: "学校やサービスのルールに従ってAIを使ったことと範囲を示そう。公開しない発表も選べるし、許可なしで公開しないよ。"
         waitFor: advance
     - goto: practice
@@ -117,42 +117,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-01
+        anchor: practice-01
         text: "別タブで基準作品か、ここまでの自分の作品の複製を開こう。まず変更する機能を一つ決める。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-02
+        anchor: practice-02
         text: "例は「星を増やす」「得点表示を変える」「終了時の表示を追加する」。どんな状態なら完成か、変えない部分は何かを書こう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-03
+        anchor: practice-03
         text: "共通の実AI導入ガイドとこの単元の実AI手順で、作った指示をAIに送ろう。固定された変更案や自分で編集したものを選んでもいいよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-04
+        anchor: practice-04
         text: "変更前と変更後を比べて、意図しない変更がないか確認。実行して期待した結果を検証する。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05
+        anchor: practice-05
         text: "うまく動かないときは、観察した事実を記録して小さく修正する。戻す必要があるなら、第11単元の安全な復元方法を使おう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-06
+        anchor: practice-06
         text: "採用の理由とテスト結果をまとめる。保存・コミットは自分で必要な範囲を判断して行い、履歴または固定版を証拠にする。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-07
+        anchor: practice-07
         text: "発表は、目的と仕様、変更差分、動作結果、失敗と改善、判断の理由、素材とAI使用の情報の順でまとめてみよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-08
+        anchor: practice-08
         text: "素材と個人情報、共有先と許可を確認したらおしまい。公開しないなら「公開未実施」として完成にできるよ。"
         waitFor: advance
     - goto: more
@@ -165,27 +165,27 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-01
+        anchor: more-01
         text: "質問。提出した作品がきれいでも、テストしたか説明できないときに、学習のすべてが評価できるかな？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-02
+        anchor: more-02
         text: "できないね。仕様・変更・検証・判断を説明してもらうと、どう学んだかが分かる。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-03
+        anchor: more-03
         text: "AIを使わず固定案を評価した人も、自分の予想や観察を根拠に説明していいんだね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-04
+        anchor: more-04
         text: "次は紙芝居の台本をDSLで書く講座や、JavaScriptで独自の拡張を作る講座にも進めるよ。Git、デバッグ、テストプレイも復習してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-05
+        anchor: more-05
         text: "AIは心強い相棒だけど、何を作ってどう確かめたか、そして採用するかは自分で決めていこう！"
         waitFor: advance
 bubbleStyles:

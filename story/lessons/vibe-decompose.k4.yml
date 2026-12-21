@@ -30,17 +30,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: motivation-01
+        anchor: motivation-01
         text: "AIに「制限時間と難易度と終了画面をまとめてつくって」とお願いしてみたよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: motivation-02
+        anchor: motivation-02
         text: "固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: motivation-03
+        anchor: motivation-03
         text: "何が原因か追うのが難しい。先に小さな変更を確かめてから次に進むには、どう分ければいい？"
         waitFor: advance
     - goto: feature
@@ -53,12 +53,12 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
     - Moko.say:
         styles: [moko]
-        stableId: feature-01
+        anchor: feature-01
         text: "作業を管理する小さな課題をIssueと呼ぶよ。今やる理由と対象、完成の確認条件を書くんだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-02
+        anchor: feature-02
         text:
           - "まず"
           - span: {text: "残り時間を表示", style: keyword}
@@ -74,17 +74,17 @@ scenes:
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-03
+        anchor: feature-03
         text: "次の課題が先の課題を必要とするときは依存関係があるよ。難易度は時間、終了画面は終了状態を使うものね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: feature-04
+        anchor: feature-04
         text: "変更を試して問題なければ採用し、記録して次に進む。履歴を残す方法はGit講座で詳しく学べるよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: feature-05
+        anchor: feature-05
         text: "ついでに素材を変えるような無関係な掃除は、今回のIssueには入れないようにするね。"
         waitFor: advance
     - goto: practice
@@ -97,42 +97,42 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: practice-01
+        anchor: practice-01
         text: "手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-02
+        anchor: practice-02
         text: "じゃあ最初のIssue。「残り20秒を表示し、プレイ中は減らして0で止める」。時間切れでの終了状態や追加の入力停止は次の課題。既存のクリア判定・移動・得点・素材を維持だね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-03
+        anchor: practice-03
         text: "この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まり0未満にならないこと、既存のクリア判定・操作が変化しないことの確認結果を示して」。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-04
+        anchor: practice-04
         text: "base.sb3と中間版timer-only.sb3を比べよう。追加するのはステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05
+        anchor: practice-05
         text: "timer-only.sb3で緑の旗を押し、星を残して20から0秒まで減ることを確認。もう少し待っても0のまま。0秒でもまだプレイ中で、移動と得点は続くよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-05a
+        anchor: practice-05a
         text: "次に星を全部集めよう。base.sb3と同じようにクリアになり、矢印キーを押しても動かない。時間以外に変更がないことも確認できたね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: practice-05b
+        anchor: practice-05b
         text: "一方、誤例timer-bad-end.sb3は状態による移動・加点の制御まで外しているよ。クリア後も動いてしまうから、時間だけの小変更とは言えない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: practice-06
+        anchor: practice-06
         text: "実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順へ。最初のIssueだけを頼もう。実行できなければ固定の観察例を使い、実測欄は未実施にしてね。"
         waitFor: advance
     - goto: more
@@ -145,17 +145,17 @@ scenes:
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
     - Pura.say:
         styles: [pura]
-        stableId: more-01
+        anchor: more-01
         text: "Issueはたくさん書けばよいのかな？　先に実行できる独立な変更と、順番が必要な変更を考えてみよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        stableId: more-02
+        anchor: more-02
         text: "数は重要じゃない。例えば終了画面の表示は終了状態が必要。説明文の誤字を直すだけなら本体と独立して扱えるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        stableId: more-03
+        anchor: more-03
         text: "この順で試して、各課題の結果を記録しよう。小さな変更でも、動作を確かめずに完了にしないのが大切だね。"
         waitFor: advance
 bubbleStyles:

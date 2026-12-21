@@ -50,25 +50,25 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: restore-motivation-01
+      anchor: restore-motivation-01
       text: AIにたくさんの機能をまとめて頼んだら、不具合だらけになった。前の正常な作品に戻したいよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-motivation-02
+      anchor: restore-motivation-02
       text: 履歴には基準A、正常B、不具合Cの三つの版が残っているね。どれを開こうか？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-motivation-03
+      anchor: restore-motivation-03
       text: Bを選んだとき、今のCは消えるのかな。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-motivation-04
+      anchor: restore-motivation-04
       text: まず予想してみよう。Bを見るだけの場合と、Bの内容に戻す場合は、履歴がどう違うだろう？
       waitFor: advance
   - goto: feature
@@ -103,25 +103,25 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: restore-feature-01
+      anchor: restore-feature-01
       text: 「この版を開く」で過去版を閲覧しても、今の作品や履歴を書き換えないよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-feature-02
+      anchor: restore-feature-02
       text: 別のブランチを作るなら、別の道筋で試すことができる。今回の目的は今のブランチを正常な作品にすることだね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-feature-03
+      anchor: restore-feature-03
       text: 復元では今の記録Cの次に、Bの作品内容を持つ新しいコミットRを作る。Cの親や過去の履歴を書き換えないんだ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-feature-04
+      anchor: restore-feature-04
       text:
         - "図にすると、A、B、C、Rだね。"
         - span: {text: "Rの中身はBと同じ", style: keyword}
@@ -136,7 +136,7 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: restore-feature-05
+      anchor: restore-feature-05
       text: 復元は公開とは違う。リモートへ送ったり、別ブランチを変更したりしないよ。
       waitFor: advance
   - goto: practice
@@ -171,49 +171,49 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: restore-practice-01
+      anchor: restore-practice-01
       text: 講座のタブはそのまま、別タブでhistory-restore.zipを展開した練習フォルダを開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-practice-01-author
+      anchor: restore-practice-01-author
       text: 配布した履歴には練習フォルダだけの架空のGit記録者が設定してあるよ。未設定なら実技ページの準備手順を確認しよう。ログインは不要だよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-practice-02
+      anchor: restore-practice-02
       text: まずGit履歴でBを選び「この版を開く」で正常な動作を見る。今のCや履歴が変わらないかも確認するね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-practice-03
+      anchor: restore-practice-03
       text: 次はCを現在としたまま、Bの「この版に戻す…」を選ぶよ。対応版なら通常起動で使える。機能がなければ図解で確認して、実操作は未実施にするね。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-practice-04
+      anchor: restore-practice-04
       text: 対象と差分を見て、いったんキャンセルしてみよう。内容と履歴は変わらないはずだね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-practice-05
+      anchor: restore-practice-05
       text: 正常版Bが対象か再確認し、「復元してコミット」を押そう。未保存やエラーが見つかったらそこで中止するよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-practice-06
+      anchor: restore-practice-06
       text: 「作品を再読込」で再読み込みし、星1個で得点1に戻ったか確認。Rの内容はB、親はC、BとCも履歴に残っているか記録しよう。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-practice-07
+      anchor: restore-practice-07
       text: リモートの変化も確認してね。実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順を見よう。会話だけでは復元済みにならない。復元操作は人が判断して行うよ。
       waitFor: advance
   - goto: more
@@ -248,38 +248,38 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: restore-more-01
+      anchor: restore-more-01
       text: AIに「resetして」とだけ頼むと、意図しない破壊的操作で履歴や作業を失うかもしれない。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-more-02
+      anchor: restore-more-02
       text: 今回の復元は作品の内容を戻しただけだから、秘密情報が過去の履歴から消えるわけでもないんだね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-more-03
+      anchor: restore-more-03
       text: 次は1つの変更ごとにテストし、正常な記録を残してから新しい修正を試すよ。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: restore-more-04
+      anchor: restore-more-04
       text: もし復元途中で未保存の作業を見つけたら、どうする？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: restore-more-05
+      anchor: restore-more-05
       text: 操作を止めて、その作業を守る方法を確認する。無理に上書きしないよ。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: restore-more-06
+      anchor: restore-more-06
       text: 失敗しても、安全に戻してまた試せる。履歴を持つことが試行錯誤を支えてくれるね！
       waitFor: advance
 bubbleStyles:
