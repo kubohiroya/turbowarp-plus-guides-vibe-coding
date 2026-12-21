@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "私は星を取った時の反応を工夫した。見た目もいいけど、どんな風に作ったかも発表してみたいな。"
+        text: "私は星を取った時の反応を工夫した。見た目もいいけど、どんな風に作ったかも発表してみたいな。発表のときは、ちょっとだけ胸を張ってもいいよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

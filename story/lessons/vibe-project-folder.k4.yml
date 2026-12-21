@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？"
+        text: "おやつの最後の一個を二人で取り合うみたいだね。もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？"
         waitFor: advance
     - Pura.say:
         styles: [pura]

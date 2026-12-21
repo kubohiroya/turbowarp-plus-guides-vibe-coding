@@ -31,7 +31,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-01
-        text: "星集めゲームをもっと楽しくしたいな。プラはどんな変更をお願いする？"
+        text: "星集めゲームをもっと楽しくしたいな。プラはどんな変更をお願いする？ ぼくなら「星を全部プリンにして」ってお願いしちゃいそう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

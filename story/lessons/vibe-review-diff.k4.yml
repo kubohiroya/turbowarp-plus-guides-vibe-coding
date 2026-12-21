@@ -51,7 +51,7 @@ scenes:
       styles:
       - moko
       anchor: review-diff-motivation-01
-      text: AIに「星を1個増やして」と頼んだら、「星を6個にしました」と返ってきたよ。
+      text: "AIに「星を1個増やして」と頼んだら、「星を6個にしました」と返ってきたよ。1個増やすのと6個にするのは同じ……かな？ 数え直そう。"
       waitFor: advance
   - Pura.say:
       styles:

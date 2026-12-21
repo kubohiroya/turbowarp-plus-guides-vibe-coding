@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "よかったね。でも、お願いしていない部分まで変えていないかな？"
+        text: "よかったね。でも、お願いしていない部分まで変えていないかな？ 頼んでないのに部屋が片づいてたら、それはそれでこわいし。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

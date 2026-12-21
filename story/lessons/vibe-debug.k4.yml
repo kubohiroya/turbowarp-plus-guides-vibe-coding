@@ -51,7 +51,7 @@ scenes:
       styles:
       - moko
       anchor: debug-motivation-01
-      text: おかしいな。星を1個取っただけなのに2点になった！
+      text: "おかしいな。星を1個取っただけなのに2点になった！ ぼくの指が二回取ったのかな……そんなわけないか。"
       waitFor: advance
   - Pura.say:
       styles:

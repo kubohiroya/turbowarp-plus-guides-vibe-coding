@@ -57,7 +57,7 @@ scenes:
       styles:
       - moko
       anchor: restore-motivation-02
-      text: 履歴には基準A、正常B、不具合Cの三つの版が残っているね。どれを開こうか？
+      text: "履歴には基準A、正常B、不具合Cの三つの版が残っているね。どれを開こうか？ 三つ並ぶと、三兄弟みたい。"
       waitFor: advance
   - Pura.say:
       styles:

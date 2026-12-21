@@ -31,7 +31,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-01
-        text: "星を集めたいけど、右に動くのがちょっと遅い。AIに「速くして！」ってお願いしようかな。"
+        text: "星を集めたいけど、右に動くのがちょっと遅い。AIに「速くして！」ってお願いしようかな。……ついでに、ぼくの朝の支度も速くしてもらえないかな。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
