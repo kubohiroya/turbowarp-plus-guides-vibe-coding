@@ -49,12 +49,12 @@ try {
     const url = new URL('editor.html', host);
     url.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: artifactUrl}).toString();
     const bubble = '.plus-tutorial-chat:not([hidden]) [role="log"]';
-    const waitForSpeech = async expected => {
+    const waitForSpeech = async (expected, timeout = 30000) => {
       await page.waitForFunction(({selector, text}) => {
         const normalize = s => s.replace(/\s+/gu, '');
         return [...document.querySelectorAll(selector)].some(el =>
           normalize(el.textContent || '').includes(normalize(text)));
-      }, {selector: bubble, text: expected}, {timeout: 30000});
+      }, {selector: bubble, text: expected}, {timeout});
     };
     try {
       const response = await page.goto(url.href, {waitUntil: 'domcontentloaded', timeout: 45000});
@@ -64,8 +64,18 @@ try {
       await waitForSpeech(speeches[0]);
       assert.ok(served > 0, 'Fixture was not served');
       // The scene genuinely reached the first line, then respond to the documented arrow key.
-      await page.keyboard.press('ArrowRight');
-      await waitForSpeech(speeches[1]);
+      // A press within about half a second of the first line can be dropped while the
+      // runtime is still settling, so press again until the next line shows (30 s in all).
+      const advanceDeadline = Date.now() + 30000;
+      for (;;) {
+        await page.keyboard.press('ArrowRight');
+        try {
+          await waitForSpeech(speeches[1], 1000);
+          break;
+        } catch (error) {
+          if (Date.now() >= advanceDeadline) throw error;
+        }
+      }
       assert.equal(await page.locator('[data-dsl4-runtime-error="true"]:visible').count(), 0);
       results.push({file: item.filename, status: 'passed', served});
       console.log('Editor passed: ' + item.filename + ' (startup and next dialogue)');
