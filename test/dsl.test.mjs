@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {unzipSync,strFromU8} from 'fflate';
+import YAML from 'yaml';
 import {readCourse,combineCourse,sectionIds} from '../scripts/lesson-dsl.ts';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.join(root,'docs/work');
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
@@ -55,4 +56,38 @@ test('all 16 SB3s reference the pinned runtime and retain editable source, start
    assert.equal(item.sections,item.filename==='vibe-coding-4.0.sb3'?60:4);
    for(const target of p.targets)for(const asset of [...target.costumes,...target.sounds])assert.ok(z[asset.md5ext],item.filename+' '+asset.md5ext);
  }
+});
+
+
+test('block figures show the practice scripts as static SVG beside the lines that read or edit them', async () => {
+    // Drawn from the real Plus Editor by npm run figures:blocks; no raster screenshots.
+    const dir = path.join(root, 'story/lessons');
+    const spec = YAML.parse(await readFile(path.join(dir, 'block-figures.yml'), 'utf8'));
+    const {readdir} = await import('node:fs/promises');
+    const sources = (await readdir(dir)).filter(name => name.endsWith('.k4.yml'));
+    const listed = new Set();
+    for (const [unit, figures] of Object.entries(spec.figures)) {
+        const source = sources.find(name => name.endsWith('-' + unit + '.k4.yml') || name === unit + '.k4.yml');
+        assert.ok(source, unit);
+        const document = YAML.parse(await readFile(path.join(dir, source), 'utf8'));
+        const says = Object.values(document.scenes).flat().map(action => Object.values(action)[0]);
+        for (const figure of figures) {
+            const asset = 'blocks_' + figure.file.replace(/\.svg$/, '').replaceAll('-', '_');
+            assert.deepEqual(document.assets[asset], {kind: 'image', file: `${spec.output}/${figure.file}`,
+                delivery: 'embedded', loading: 'eager', retention: 'story'}, asset);
+            for (const anchor of figure.anchors) {
+                const say = says.find(item => item?.anchor === anchor);
+                assert.deepEqual(say?.figure, {asset, alt: figure.alt, caption: figure.caption}, `${unit} ${anchor}`);
+            }
+            assert.ok(figure.alt && figure.caption && figure.highlight.length, figure.file);
+            const svg = await readFile(path.join(dir, spec.output, figure.file), 'utf8');
+            listed.add(figure.file);
+            assert.ok(svg.length < 1_000_000, figure.file);
+            assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+" viewBox="[^"]+" role="img">/);
+            // The App's figure viewer refuses these.
+            assert.doesNotMatch(svg, /<!DOCTYPE|<!ENTITY|<\?xml-stylesheet|<(script|style|image|foreignObject|iframe|object|embed|link|animate|set)\b|\son\w+=|href="(?!#)|url\(\s*['"]?(?!#)/i, figure.file);
+            assert.equal(svg.match(/stroke="#e5243b"/g)?.length ?? 0, figure.highlight.length, figure.file);
+        }
+    }
+    assert.deepEqual((await readdir(path.join(dir, spec.output))).sort(), [...listed].sort());
 });

@@ -1,0 +1,126 @@
+# 会話に添えるブロック図の定義です。npm run figures:blocks で figures/blocks/*.svg を作ります
+# （Playwright が要ります。入っていなければ先に npm i --no-save playwright）。
+# 図は練習作品一覧（docs/exercises/*.sb3）のブロックを Plus Editor で描き、そのまま静的な SVG に
+# 写したものです。PNG は使いません。講座用スプライトは星の個数のコード例だけなので、実習で
+# コードを読み比べる行には、その行が開く練習作品の台本を描きます。docs/exercises は
+# 生成物なので、描く前に npm run build:fixtures で作っておきます。
+#
+# anchors: 図を添えるセリフ。project: ブロックを読む作品。target: スプライト名。
+# parts: 上から並べる台本。script は帽子ブロックから下まで、block はそのブロックだけ。
+# highlight: 赤い枠で囲むブロック。opcode（カテゴリなしの名前でもよい）・hat（所属する台本の
+#            帽子ブロック）・label（値の一致）・has（値の一部）・nth（何番目か、0から）で選びます。
+output: figures/blocks
+figures:
+  first-request:
+    - anchors: [practice-05]
+      file: first-request-b.svg
+      project: docs/exercises/speed-8.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}, {script: {opcode: whenkeypressed, label: left arrow}}]
+      highlight: [{opcode: changexby, label: '8'}]
+      caption: Bで変わったのは右の台本の「x座標を8ずつ変える」だけ（赤い枠）
+      alt: 練習作品Bのプレイヤーの台本。上は右向き矢印キーの台本で「x座標を8ずつ変える」が赤い枠で囲まれています。下の左向き矢印キーの台本は-5のままです。
+    - anchors: [practice-06]
+      file: first-request-c.svg
+      project: docs/exercises/overchange.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}, {script: {opcode: whenkeypressed, label: left arrow}}]
+      highlight: [{opcode: changexby, label: '8'}, {opcode: changexby, label: '-8'}]
+      caption: Cは左の移動も変わっている（赤い枠：8と-8）
+      alt: 固定変更案Cのプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。頼んでいない左の変更も入っています。
+  project-folder:
+    - anchors: [practice-03]
+      file: project-folder-right.svg
+      project: docs/exercises/base.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}]
+      highlight: [{opcode: changexby, label: '5'}]
+      caption: 変えてよいのは右移動の「x座標を5ずつ変える」だけ（赤い枠）
+      alt: 基準版のプレイヤーの、右向き矢印キーが押されたときの台本。もし演出中が0かつ状態がプレイ中なら、x座標を5ずつ変える。この「x座標を5ずつ変える」が赤い枠で囲まれています。
+  debug:
+    - anchors: [debug-practice-02]
+      file: debug-double.svg
+      project: docs/exercises/double-score.sb3
+      target: 星1
+      parts: [{script: {opcode: whenflagclicked}}]
+      highlight: [{opcode: changevariableby, label: 得点}, {opcode: changevariableby, label: 得点, nth: 1}]
+      caption: 二重加点版の星1。得点を変えるブロックが二つ（赤い枠）
+      alt: 二重加点版の星1の台本。ずっと繰り返す中の「もし」で、取得済みを1にした後に「得点を1ずつ変える」が二回続き、その二つが赤い枠で囲まれています。正常版では一回だけです。
+  decompose:
+    - anchors: [practice-04]
+      file: decompose-timer-only.svg
+      project: docs/exercises/timer-only.sb3
+      target: Stage
+      parts: [{script: {opcode: whenflagclicked}}, {script: {opcode: whenbroadcastreceived, label: タイマー開始}}]
+      highlight: [{opcode: setvariableto, label: 残り時間}, {opcode: broadcast, label: タイマー開始}, {opcode: whenbroadcastreceived, label: タイマー開始}]
+      caption: timer-only で増えたステージの処理（赤い枠：残り時間を20に・タイマー開始を送る・受け取る台本）
+      alt: timer-only.sb3 のステージの台本。上の緑の旗の台本では「残り時間を20にする」と「タイマー開始を送る」、下の「タイマー開始を受け取ったとき」の台本では帽子が赤い枠で囲まれています。下の台本は1秒ごとに残り時間を1減らします。
+    - anchors: [practice-05b]
+      file: decompose-bad-end.svg
+      project: docs/exercises/timer-bad-end.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}]
+      highlight: [{opcode: if, hat: {opcode: whenkeypressed, label: right arrow}}]
+      caption: 誤例の移動の条件は「演出中＝0」だけ（赤い枠）。状態を見ていない
+      alt: timer-bad-end.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0なら x座標を5ずつ変える」の「もし」が赤い枠で囲まれています。正常版にある「状態＝プレイ中」の条件がありません。
+  spec:
+    - anchors: [practice-02]
+      file: spec-play-only.svg
+      project: docs/exercises/timer.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}]
+      highlight: [{opcode: equals, label: プレイ中, hat: {opcode: whenkeypressed, label: right arrow}}]
+      caption: 正常版は「状態＝プレイ中」のときだけ動く（赤い枠）。timer-bad-end.sb3 と見比べる
+      alt: timer.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0かつ状態＝プレイ中なら x座標を5ずつ変える」の「状態＝プレイ中」が赤い枠で囲まれています。
+    - anchors: [practice-05]
+      file: spec-reset.svg
+      project: docs/exercises/timer.sb3
+      target: Stage
+      parts: [{script: {opcode: whenflagclicked}}]
+      highlight: [{opcode: setvariableto, label: 得点}, {opcode: setvariableto, label: 残り時間}]
+      caption: 緑の旗で得点を0、残り時間を20に戻す（赤い枠）。timer-bad-reset.sb3 には得点を0にするブロックがない
+      alt: timer.sb3 のステージの緑の旗の台本。はじめの「得点を0にする」と「残り時間を20にする」が赤い枠で囲まれています。その後、時間切れか全部取るまで1秒ごとに残り時間を減らします。
+  iterate:
+    - anchors: [practice-05]
+      file: iterate-blocking.svg
+      project: docs/exercises/sound-blocking-speed-8.sb3
+      target: 星1
+      parts: [{script: {opcode: whenflagclicked}}]
+      highlight: [{opcode: setvariableto, label: 演出中}, {opcode: wait, label: '0.75'}, {opcode: changevariableby, label: 得点}]
+      caption: 長い待機案の星1（赤い枠：演出中を1に・0.75秒待つ・その後の得点）
+      alt: 長い待機案の星1の台本。星を取ると「演出中を1にする」で入力を止め、音を最後まで鳴らして「0.75秒待つ」。そのあとでやっと「得点を1ずつ変える」。この三つが赤い枠で囲まれています。
+  prompt:
+    - anchors: [practice-05]
+      file: prompt-enemy.svg
+      project: docs/exercises/enemy.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenflagclicked, nth: 1}}]
+      highlight: [{opcode: touchingobject, label: 敵}, {opcode: gotoxy, hat: {opcode: whenflagclicked}, nth: 1}]
+      caption: 案Aで増えた衝突の台本（赤い枠：敵に触れたか・開始位置へ戻る）
+      alt: enemy.sb3 のプレイヤーに増えた緑の旗の台本。ずっと、もし状態がプレイ中かつ敵に触れたなら、x座標-210、y座標0へ行く。「敵に触れた」と「-210、0へ行く」が赤い枠で囲まれています。
+  review-diff:
+    - anchors: [review-diff-practice-04]
+      file: review-diff-spacing.svg
+      project: docs/exercises/review-overchange.sb3
+      target: 星2
+      parts: [{script: {opcode: whenflagclicked}}]
+      highlight: [{opcode: gotoxy}]
+      caption: 過剰変更版の星2は x座標が-50（赤い枠）。基準版は-60
+      alt: 過剰変更版の星2の台本。はじめの「x座標を-50、y座標を0にする」が赤い枠で囲まれています。星どうしの間隔が60から50に変わっています。
+    - anchors: [review-diff-practice-06]
+      file: review-diff-player.svg
+      project: docs/exercises/review-overchange.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}, {script: {opcode: whenkeypressed, label: left arrow}}]
+      highlight: [{opcode: changexby, label: '8'}, {opcode: changexby, label: '-8'}]
+      caption: 要求外の「別のスプライト」の変更（赤い枠：右8・左-8）
+      alt: 過剰変更版のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。基準版はどちらも5歩です。
+  pr-review:
+    - anchors: [practice-04]
+      file: pr-review-overchange.svg
+      project: docs/exercises/end-screen-overchange.sb3
+      target: プレイヤー
+      parts: [{script: {opcode: whenkeypressed, label: right arrow}}, {script: {opcode: whenkeypressed, label: left arrow}}]
+      highlight: [{opcode: changexby, label: '8'}]
+      caption: 終了画面と関係ない右移動の変更（赤い枠：8）
+      alt: end-screen-overchange.sb3 のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」が赤い枠で囲まれています。左向き矢印キーは-5のままで、Issueは終了表示だけです。

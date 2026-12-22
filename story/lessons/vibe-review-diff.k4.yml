@@ -193,6 +193,10 @@ scenes:
       - moko
       anchor: review-diff-practice-04
       text: 次は過剰変更版を読むね。個数5から6、間隔60から50、それ以外のスプライトの変更を一つずつ探そう。
+      figure:
+        asset: blocks_review_diff_spacing
+        alt: "過剰変更版の星2の台本。はじめの「x座標を-50、y座標を0にする」が赤い枠で囲まれています。星どうしの間隔が60から50に変わっています。"
+        caption: "過剰変更版の星2は x座標が-50（赤い枠）。基準版は-60"
       waitFor: advance
   - Pura.say:
       styles:
@@ -205,6 +209,10 @@ scenes:
       - moko
       anchor: review-diff-practice-06
       text: コメントはこうかな。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。
+      figure:
+        asset: blocks_review_diff_player
+        alt: "過剰変更版のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。基準版はどちらも5歩です。"
+        caption: "要求外の「別のスプライト」の変更（赤い枠：右8・左-8）"
       waitFor: advance
   - Pura.say:
       styles:
@@ -284,6 +292,19 @@ textStyles:
     size: 115
     align: center
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_review_diff_spacing:
+    kind: image
+    file: figures/blocks/review-diff-spacing.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_review_diff_player:
+    kind: image
+    file: figures/blocks/review-diff-player.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_review_diff:
     kind: image
     file: figures/review-diff.svg

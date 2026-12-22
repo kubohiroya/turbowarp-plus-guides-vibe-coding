@@ -17,7 +17,8 @@
     "test": "npm run check:talk && npm run check:dsl && npm run check:fixtures && npm run check:regression",
     "check:web": "node test/web-smoke.mjs",
     "check:fixtures": "node --test test/fixtures.test.mjs",
-    "check:regression": "node --test test/regression.test.mjs"
+    "check:regression": "node --test test/regression.test.mjs",
+    "figures:blocks": "node scripts/render-block-figures.mjs"
   },
   "dependencies": {
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.115",

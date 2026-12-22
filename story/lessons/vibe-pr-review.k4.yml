@@ -133,6 +133,10 @@ scenes:
         styles: [moko]
         anchor: practice-04
         text: "まず、固定されたPRの差分を読み、終了画面以外のコードまで変えた案がないか探そう。その理由も考えてね。"
+        figure:
+          asset: blocks_pr_review_overchange
+          alt: "end-screen-overchange.sb3 のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」が赤い枠で囲まれています。左向き矢印キーは-5のままで、Issueは終了表示だけです。"
+          caption: "終了画面と関係ない右移動の変更（赤い枠：8）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -210,6 +214,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_pr_review_overchange:
+    kind: image
+    file: figures/blocks/pr-review-overchange.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_pr_review:
     kind: image
     file: figures/pr-review.svg

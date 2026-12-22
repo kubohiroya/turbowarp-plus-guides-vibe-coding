@@ -111,6 +111,10 @@ scenes:
         styles: [pura]
         anchor: practice-05
         text: "正常版では右8歩を維持。長い待機案では得点が遅れ、直後の入力も止まる。待機後の右移動は8歩でも、得点が最終的に1増えても、合格とは言えないよ。"
+        figure:
+          asset: blocks_iterate_blocking
+          alt: "長い待機案の星1の台本。星を取ると「演出中を1にする」で入力を止め、音を最後まで鳴らして「0.75秒待つ」。そのあとでやっと「得点を1ずつ変える」。この三つが赤い枠で囲まれています。"
+          caption: "長い待機案の星1（赤い枠：演出中を1に・0.75秒待つ・その後の得点）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -163,6 +167,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_iterate_blocking:
+    kind: image
+    file: figures/blocks/iterate-blocking.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_iterate:
     kind: image
     file: figures/iterate.svg
