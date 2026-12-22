@@ -121,6 +121,10 @@ scenes:
         styles: [moko]
         anchor: practice-03
         text: "依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。"
+        figure:
+          asset: blocks_project_folder_right
+          alt: "基準版のプレイヤーの、右向き矢印キーが押されたときの台本。もし演出中が0かつ状態がプレイ中なら、x座標を5ずつ変える。この「x座標を5ずつ変える」が赤い枠で囲まれています。"
+          caption: "変えてよいのは右移動の「x座標を5ずつ変える」だけ（赤い枠）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -193,6 +197,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_project_folder_right:
+    kind: image
+    file: figures/blocks/project-folder-right.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_project_folder:
     kind: image
     file: figures/project-folder.svg

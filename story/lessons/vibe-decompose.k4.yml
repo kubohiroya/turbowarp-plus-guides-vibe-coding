@@ -114,6 +114,10 @@ scenes:
         styles: [moko]
         anchor: practice-04
         text: "base.sb3と中間版timer-only.sb3を比べよう。追加するのはステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだね。"
+        figure:
+          asset: blocks_decompose_timer_only
+          alt: "timer-only.sb3 のステージの台本。上の緑の旗の台本では「残り時間を20にする」と「タイマー開始を送る」、下の「タイマー開始を受け取ったとき」の台本では帽子が赤い枠で囲まれています。下の台本は1秒ごとに残り時間を1減らします。"
+          caption: "timer-only で増えたステージの処理（赤い枠：残り時間を20に・タイマー開始を送る・受け取る台本）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -129,6 +133,10 @@ scenes:
         styles: [pura]
         anchor: practice-05b
         text: "一方、誤例timer-bad-end.sb3は状態による移動・加点の制御まで外しているよ。クリア後も動いてしまうから、時間だけの小変更とは言えない。"
+        figure:
+          asset: blocks_decompose_bad_end
+          alt: "timer-bad-end.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0なら x座標を5ずつ変える」の「もし」が赤い枠で囲まれています。正常版にある「状態＝プレイ中」の条件がありません。"
+          caption: "誤例の移動の条件は「演出中＝0」だけ（赤い枠）。状態を見ていない"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -166,6 +174,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_decompose_timer_only:
+    kind: image
+    file: figures/blocks/decompose-timer-only.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_decompose_bad_end:
+    kind: image
+    file: figures/blocks/decompose-bad-end.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_decompose:
     kind: image
     file: figures/decompose.svg

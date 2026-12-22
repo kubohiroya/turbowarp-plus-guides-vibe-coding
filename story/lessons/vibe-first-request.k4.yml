@@ -122,11 +122,19 @@ scenes:
         styles: [pura]
         anchor: practice-05
         text: "Bの右のx座標の変化は8？ 左・上下などほかの動きやルールもAと比較し、コードの変化と照らし合わせよう。"
+        figure:
+          asset: blocks_first_request_b
+          alt: "練習作品Bのプレイヤーの台本。上は右向き矢印キーの台本で「x座標を8ずつ変える」が赤い枠で囲まれています。下の左向き矢印キーの台本は-5のままです。"
+          caption: "Bで変わったのは右の台本の「x座標を8ずつ変える」だけ（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-06
         text: "今度は別の固定変更案Cを開くよ。右だけ変わったか、それ以外の変更もあるかを見て、記録するね。"
+        figure:
+          asset: blocks_first_request_c
+          alt: "固定変更案Cのプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。頼んでいない左の変更も入っています。"
+          caption: "Cは左の移動も変わっている（赤い枠：8と-8）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -174,6 +182,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_first_request_b:
+    kind: image
+    file: figures/blocks/first-request-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_first_request_c:
+    kind: image
+    file: figures/blocks/first-request-c.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_first_request:
     kind: image
     file: figures/first-request.svg

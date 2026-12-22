@@ -103,6 +103,10 @@ scenes:
         styles: [pura]
         anchor: practice-02
         text: "timer.sb3とtimer-bad-end.sb3、timer-bad-reset.sb3のブロックを見比べよう。終了時の処理に加えて、移動と加点がプレイ中だけ許されるか、開始時に初期化するかを確認しよう。"
+        figure:
+          asset: blocks_spec_play_only
+          alt: "timer.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0かつ状態＝プレイ中なら x座標を5ずつ変える」の「状態＝プレイ中」が赤い枠で囲まれています。"
+          caption: "正常版は「状態＝プレイ中」のときだけ動く（赤い枠）。timer-bad-end.sb3 と見比べる"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -118,6 +122,10 @@ scenes:
         styles: [moko]
         anchor: practice-05
         text: "緑の旗で再開始して20秒、0点、5個に戻るか調べよう。timer-bad-reset.sb3でも得点してから再開始してみてね。予想と実測を区別して、違いのあった項目に印をつけてね。固定例だけ見た場合は実測は未実施だよ。"
+        figure:
+          asset: blocks_spec_reset
+          alt: "timer.sb3 のステージの緑の旗の台本。はじめの「得点を0にする」と「残り時間を20にする」が赤い枠で囲まれています。その後、時間切れか全部取るまで1秒ごとに残り時間を減らします。"
+          caption: "緑の旗で得点を0、残り時間を20に戻す（赤い枠）。timer-bad-reset.sb3 には得点を0にするブロックがない"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -160,6 +168,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_spec_play_only:
+    kind: image
+    file: figures/blocks/spec-play-only.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_spec_reset:
+    kind: image
+    file: figures/blocks/spec-reset.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_spec:
     kind: image
     file: figures/spec.svg

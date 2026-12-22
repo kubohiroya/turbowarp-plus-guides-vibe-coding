@@ -182,6 +182,10 @@ scenes:
       - pura
       anchor: debug-practice-02
       text: 次は得点変数を操作しているスクリプトを見よう。1回の取得で何回加点処理が走るか考え、正常版のコードと比較するよ。
+      figure:
+        asset: blocks_debug_double
+        alt: "二重加点版の星1の台本。ずっと繰り返す中の「もし」で、取得済みを1にした後に「得点を1ずつ変える」が二回続き、その二つが赤い枠で囲まれています。正常版では一回だけです。"
+        caption: "二重加点版の星1。得点を変えるブロックが二つ（赤い枠）"
       waitFor: advance
   - Moko.say:
       styles:
@@ -284,6 +288,13 @@ textStyles:
     size: 115
     align: center
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_debug_double:
+    kind: image
+    file: figures/blocks/debug-double.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_debug:
     kind: image
     file: figures/debug.svg

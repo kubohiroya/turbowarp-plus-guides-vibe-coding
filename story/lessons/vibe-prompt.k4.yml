@@ -121,6 +121,10 @@ scenes:
         styles: [moko]
         anchor: practice-05
         text: "Aの敵や衝突はお願いした変更に含まれていない。Bにも得点ルールなどの余分な変更がないか、差分と動作を確認しよう。"
+        figure:
+          asset: blocks_prompt_enemy
+          alt: "enemy.sb3 のプレイヤーに増えた緑の旗の台本。ずっと、もし状態がプレイ中かつ敵に触れたなら、x座標-210、y座標0へ行く。「敵に触れた」と「-210、0へ行く」が赤い枠で囲まれています。"
+          caption: "案Aで増えた衝突の台本（赤い枠：敵に触れたか・開始位置へ戻る）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -163,6 +167,13 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_prompt_enemy:
+    kind: image
+    file: figures/blocks/prompt-enemy.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_vibe_prompt:
     kind: image
     file: figures/prompt.svg
