@@ -100,7 +100,8 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-01
-        text: "講座とは別のタブで練習作品一覧のbase.sb3を開いて緑の旗を押そう。まず基準版で星の数、移動、1個取ったときの得点、クリア条件を記録してね。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。講座とは別のタブで練習作品一覧のbase.sb3を開いて緑の旗を押そう。まず基準版で星の数、移動、1個取ったときの得点、クリア条件を記録してね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

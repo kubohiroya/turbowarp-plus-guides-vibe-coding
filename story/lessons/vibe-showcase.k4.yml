@@ -118,7 +118,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "別タブで基準作品か、ここまでの自分の作品の複製を開こう。まず変更する機能を一つ決める。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。別タブで基準作品か、ここまでの自分の作品の複製を開こう。まず変更する機能を一つ決める。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

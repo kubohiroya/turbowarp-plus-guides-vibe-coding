@@ -116,7 +116,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "別タブのA、B、Cの教材を用意しよう。実際の履歴を使える環境なら、複製したリポジトリでBとCが同じAを起点とすることを確かめる。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。別タブのA、B、Cの教材を用意しよう。実際の履歴を使える環境なら、複製したリポジトリでBとCが同じAを起点とすることを確かめる。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

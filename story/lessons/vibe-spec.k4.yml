@@ -97,7 +97,8 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-01
-        text: "講座とは別のタブで練習作品一覧からtimer.sb3を開こう。仕様に沿って最初の20秒、終了前の1秒、0秒、その後、再開始を予想して表に書こう。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。講座とは別のタブで練習作品一覧からtimer.sb3を開こう。仕様に沿って最初の20秒、終了前の1秒、0秒、その後、再開始を予想して表に書こう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

@@ -117,7 +117,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできるよ。認証なしなら模擬PRと固定CIを使おう。実際の送信やCI実行とは別だね。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできるよ。認証なしなら模擬PRと固定CIを使おう。実際の送信やCI実行とは別だね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

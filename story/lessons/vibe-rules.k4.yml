@@ -91,7 +91,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "練習作品一覧からsource-folders.zipを展開し、baseフォルダを使い捨てコピーにしよう。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが入っているよ。作品を編集するなら別タブで停止・保存してね。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。練習作品一覧からsource-folders.zipを展開し、baseフォルダを使い捨てコピーにしよう。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが入っているよ。作品を編集するなら別タブで停止・保存してね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

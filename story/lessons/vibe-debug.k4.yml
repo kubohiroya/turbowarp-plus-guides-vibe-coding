@@ -175,7 +175,8 @@ scenes:
       styles:
       - moko
       anchor: debug-practice-01
-      text: 別タブの二重加点版で開始得点を確認し、星を1個取得。実測値と期待値を書き、同じ条件でもう一度試そう。
+      point: {block: set, input: VALUE}
+      text: "ここにある星の数を5にするブロックは見本だよ。別タブの二重加点版で開始得点を確認し、星を1個取得。実測値と期待値を書き、同じ条件でもう一度試そう。"
       waitFor: advance
   - Pura.say:
       styles:

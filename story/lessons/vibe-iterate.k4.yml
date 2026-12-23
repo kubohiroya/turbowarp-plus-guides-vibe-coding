@@ -90,7 +90,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "右移動8歩のspeed-8と二つの固定変更案を教材とは別に開こう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼もう。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。右移動8歩のspeed-8と二つの固定変更案を教材とは別に開こう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼もう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

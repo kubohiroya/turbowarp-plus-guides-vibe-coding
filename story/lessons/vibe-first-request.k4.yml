@@ -101,7 +101,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "別に開いた練習作品Aを使おう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見てね。開始位置を揃え、右矢印を1回押して前後のx座標を記録しよう。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。別に開いた練習作品Aを使おう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見てね。開始位置を揃え、右矢印を1回押して前後のx座標を記録しよう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

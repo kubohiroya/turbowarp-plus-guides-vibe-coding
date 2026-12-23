@@ -99,7 +99,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "教材とは別に、星集め練習作品のA（5個）とB（6個）を開こう。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は別に展開したhistory-intro.zipの使い捨てフォルダで試そう。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。教材とは別に、星集め練習作品のA（5個）とB（6個）を開こう。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は別に展開したhistory-intro.zipの使い捨てフォルダで試そう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]

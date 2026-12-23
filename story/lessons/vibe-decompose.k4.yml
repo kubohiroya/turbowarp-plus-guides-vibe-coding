@@ -98,7 +98,8 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-01
-        text: "手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
