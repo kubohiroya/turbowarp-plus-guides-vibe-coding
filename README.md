@@ -72,3 +72,9 @@ OPFSの検証で `VIBE_TEST_SB3_DOWNLOAD_FALLBACK=1` を指定すると、保存
 
 ## ライセンス・参考
 [NOTICE.md](NOTICE.md)を参照。プラとモコ、App、DSLビルダーの共通実装は既存Git講座由来。外部AIガイドの原文転載なし。
+
+### 用語索引の更新
+
+各単元の会話を対象に、`story/terms.tsv` の各行を ID、見出し語、ひらがなの読み、定義の順にタブで区切ります。見出し語は台本の表記に合わせます。長い一致を優先し、Web版の最初の出現に説明を添えます。`npm run build` で再生成し、`npm run check:glossary` で全語・全単元・会話と台本のリンク先を検査します。
+
+生成・検査の正本は [Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git) です。版は `glossary.lock.json` に固定しています。更新時のみ、レビュー済みの版を隣にチェックアウトし、`node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` で取り込み、再生成・検査します。
