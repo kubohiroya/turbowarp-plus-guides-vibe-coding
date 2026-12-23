@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {drawingSize} from './cast-art.ts';
 import assert from 'node:assert/strict';
+import {installPopout} from '@kubohiroya/turbowarp-plus-guides-template/src/popout.mjs';
 import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
@@ -121,14 +122,20 @@ export async function buildDslLessons() {
         stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
         stage.currentCostume = stage.costumes.length - 1;
         Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
-        const spriteFiles = new Set<string>();
+        const spriteFiles = new Map<string, {name: string; prefix: string}>();
+        const guides = new Map<string, {name: string; prefix: string}>();
         for (const lesson of job.lessons) {
             const filename = lesson.manifest.sprite;
-            if (spriteFiles.has(filename)) continue;
-            spriteFiles.add(filename);
+            if (spriteFiles.has(filename)) {
+                guides.set(lesson.entry.id, spriteFiles.get(filename)!);
+                continue;
+            }
             const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
             let sprite = JSON.parse(strFromU8(archive['sprite.json']));
             if (job.combined) sprite = isolatePractice(sprite, lesson.entry.id + ':');
+            const binding = {name: sprite.name, prefix: job.combined ? lesson.entry.id + ':' : ''};
+            spriteFiles.set(filename, binding);
+            guides.set(lesson.entry.id, binding);
             sprite.visible = false;
             for (const [file, data] of Object.entries(archive)) if (file !== 'sprite.json') files[file] = data;
             project.targets.push(sprite);
@@ -164,6 +171,7 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
+        installPopout(builtProject, job.lessons, guides);
         builtProject.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4.application.startup = 'story';
         bindRuntime(builtProject, playback);
         built['project.json'] = strToU8(JSON.stringify(builtProject));

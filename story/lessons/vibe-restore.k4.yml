@@ -172,7 +172,8 @@ scenes:
       styles:
       - pura
       anchor: restore-practice-01
-      text: 講座のタブはそのまま、別タブでhistory-restore.zipを展開した練習フォルダを開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
+      point: {block: set, input: VALUE}
+      text: "ここにある星の数を5にするブロックは見本だよ。講座のタブはそのまま、別タブでhistory-restore.zipを展開した練習フォルダを開こう。実行停止・保存済み・未コミット変更なしを確認するよ。"
       waitFor: advance
   - Pura.say:
       styles:

@@ -174,7 +174,8 @@ scenes:
       styles:
       - pura
       anchor: review-diff-practice-01
-      text: 会話のタブは残して、別タブで練習作品を開こう。固定例は模擬AI応答で、AIへの送信はないよ。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てね。
+      point: {block: set, input: VALUE}
+      text: "ここにある星の数を5にするブロックは見本だよ。会話のタブは残して、別タブで練習作品を開こう。固定例は模擬AI応答で、AIへの送信はないよ。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てね。"
       waitFor: advance
   - Moko.say:
       styles:

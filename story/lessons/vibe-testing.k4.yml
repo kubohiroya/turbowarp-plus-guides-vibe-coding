@@ -178,7 +178,8 @@ scenes:
       styles:
       - pura
       anchor: testing-practice-01
-      text: 別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。
+      point: {block: set, input: VALUE}
+      text: "ここにある星の数を5にするブロックは見本だよ。別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。"
       waitFor: advance
   - Moko.say:
       styles:

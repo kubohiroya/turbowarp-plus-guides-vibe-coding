@@ -110,7 +110,8 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-01
-        text: "教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
+        point: {block: set, input: VALUE}
+        text: "ここにある星の数を5にするブロックは見本だよ。教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

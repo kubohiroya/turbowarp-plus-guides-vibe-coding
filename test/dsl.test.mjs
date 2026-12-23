@@ -48,6 +48,8 @@ test('all 16 SB3s reference the pinned runtime and retain editable source, start
    const {plusPresentation}=JSON.parse(options.slice(options.indexOf('{'),options.lastIndexOf('}')+1));
    assert.equal(plusPresentation.layout,'chat',item.filename);
    assert.equal(plusPresentation.history,true);
+   assert.equal(plusPresentation.guideAutoPopout,true);
+   assert.ok(Object.keys(plusPresentation.guidePractices).length);
    assert.deepEqual(plusPresentation.speakers.map(s=>s.target),['Pura','Moko']);
    const {sourceDocuments}=p.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
    assert.equal(sourceDocuments.entryPath,path.basename(item.source));
