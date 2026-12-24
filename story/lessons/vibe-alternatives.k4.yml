@@ -77,8 +77,8 @@ scenes:
           - "。"
         figure:
           asset: figure_vibe_alternatives
-          alt: "いくつかの作り方を試そう：共通の作品 A、ブランチ B：案1、ブランチ C：案2"
-          caption: "いくつかの作り方を試そう"
+          alt: "基準版Aは星5個・20秒。Bは星だけを6個に、Cは時間だけを15秒に変え、同じAから別々に試す。"
+          caption: "同じAから、別々に一つずつ変える"
         waitFor: advance
     - Moko.say:
         styles: [moko]
