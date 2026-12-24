@@ -6,7 +6,7 @@ Copyright 2026 Hiroya Kubo
 
 SB3は公式の [Kamishibai App 4.0.113](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.113) を基に生成します。Appの同梱物の告知とライセンスは元の配布物に従います。Guideの実装はPlus Editorが読み込む [独立パッケージ](https://github.com/kubohiroya/turbowarp-plus-editor-guide) が持ちます。
 
-図解目次の共通テンプレート、スタイルと表示処理（`scripts/diagram-index-view.mjs`、`scripts/diagram-index.css`、`scripts/diagram-index.js`）は [入門講座](https://github.com/kubohiroya/turbowarp-plus-guides-intro) のMPL-2.0のコードを使います。
+図解目次の共通テンプレート、スタイルと表示処理（`scripts/diagram-index-view.mjs`、`scripts/diagram-index.css`、`scripts/diagram-index.js`）は [入門講座](https://github.com/kubohiroya/turbowarp-plus-guides-editor) のMPL-2.0のコードを使います。
 
 会話版の練習スプライトと星のSVGは、このリポジトリの生成スクリプトから生成します。プラ・モコは既存の同梱画像を使用し、各素材の出典記録を保持します。会話版の画面・状態管理・案内は独立したEditor Guideパッケージが担当し、AppベースSB3は従来の紙芝居版と指定されたスターターに使用します。
 
