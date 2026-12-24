@@ -148,6 +148,10 @@ scenes:
         styles: [pura]
         anchor: practice-07
         text: "私ならB。というだけでは根拠にならないね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」など、自分の観察を書こう。"
+        figure:
+          asset: result_vibe_alternatives_practice_07
+          alt: "左はBを開始した画面で、星が六つ、残り時間20。右はCを開始した画面で、星が五つ、残り時間15。"
+          caption: "見比べた結果：Bは星6個・20秒、Cは星5個・15秒"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -200,6 +204,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_alternatives_practice_07:
+    kind: image
+    file: figures/results/vibe-alternatives-practice-07.svg
+    delivery: embedded
   figure_vibe_alternatives:
     kind: image
     file: figures/alternatives.svg

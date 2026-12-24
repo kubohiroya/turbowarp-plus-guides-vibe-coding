@@ -108,6 +108,10 @@ scenes:
         styles: [moko]
         anchor: practice-02
         text: "Aの予想値は5歩。左・上下の移動、星の個数、時間のルールも確かめてメモするよ。"
+        figure:
+          asset: result_vibe_first_request_practice_02
+          alt: "左は開始直後で、プレイヤーのx座標は-210。右は右矢印を1回押した後で、-205。"
+          caption: "Aで右矢印を1回：x座標は-210から-205へ、5進む"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,6 +145,10 @@ scenes:
         styles: [pura]
         anchor: practice-07
         text: "AIがどの案を良いと言っても、意図しない変更が残っていたら採用しない。BとCの結果を根拠と一緒に説明しよう。"
+        figure:
+          asset: result_vibe_first_request_practice_07
+          alt: "開始位置-210から左矢印を1回押した後のx座標。Bは-215で、変更前と同じ5歩。Cは-218で、頼んでいない8歩になっている。"
+          caption: "左矢印を1回押した結果：Bは5のまま、Cは8に変わっている"
         waitFor: advance
     - goto: more
   more:
@@ -183,6 +191,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_first_request_practice_07:
+    kind: image
+    file: figures/results/vibe-first-request-practice-07.svg
+    delivery: embedded
+  result_vibe_first_request_practice_02:
+    kind: image
+    file: figures/results/vibe-first-request-practice-02.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_first_request_b:
     kind: image

@@ -136,6 +136,10 @@ scenes:
         styles: [moko]
         anchor: practice-05
         text: "Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。"
+        figure:
+          asset: result_vibe_project_folder_practice_05
+          alt: "左は開始位置-210から右矢印を1回押した後で、x座標は-202。右は続けて左矢印を1回押した後で、-207。星はどちらも五つ。"
+          caption: "反映後のB：右は8歩、左は5歩、星は5個のまま"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -156,6 +160,10 @@ scenes:
         styles: [moko]
         anchor: practice-09
         text: "Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。"
+        figure:
+          asset: result_vibe_project_folder_practice_09
+          alt: "左は再読み込みの前で、星が五つ。右は再読み込みして開始した後で、星が六つ、星の目標数は6。"
+          caption: "再読み込みの前と後：星が5個から6個になる"
         waitFor: advance
     - goto: more
   more:
@@ -198,6 +206,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_project_folder_practice_09:
+    kind: image
+    file: figures/results/vibe-project-folder-practice-09.svg
+    delivery: embedded
+  result_vibe_project_folder_practice_05:
+    kind: image
+    file: figures/results/vibe-project-folder-practice-05.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_project_folder_right:
     kind: image

@@ -32,6 +32,15 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 - `npm run build:diagrams` で4分類×15単元のGIFと静止画を作成します。講座トップと会話目次、Plus Editorの「解説」で同じ図解を使います。詳しくは[図解の更新手順](story/diagrams.md)を参照してください。
 - 実操作イベントが未提供のため、会話の進行と練習完了を分離。講座と実習は別タブにし、作品の再読込・復元で案内を消さない。
 
+### 操作した後の図
+
+操作の結果を言う台詞には、結果を写したSVGの図を付けます。操作する場所は、とびだすガイドで指します。図は手描きせず、下の道具で実際に操作して作ります。
+
+- `npm run figures:screens -- 単元ID`：定義は `scripts/screen-figures.mjs`。配布ZIPの練習フォルダを実際の Plus Editor で開き、会話の順に操作して、画面を写します（先に `npm i --no-save playwright`）。
+- `npm run figures:play -- 単元ID`：定義は `scripts/play-figures.mjs`。`docs/exercises/*.sb3` を開いてキーを押し、ステージと変数を写します（先に `npm run build:fixtures`）。
+- `text`・`expect` に書いた結果が実際と違えば、図を作らずに止まります。
+- 初回は台本に `figure` と `assets` も書き込みます。その後に `npm run build` をします。
+
 ## 学習環境
 [実AI導入ガイド（公開版）](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/real-ai.html) では、準備済み練習コピーまたはProject Folder Starterの既存形式を使って、EditorとCodex/Claude Codeを同じフォルダにつなぐ。各単元で実AI用の具体手順とアカウント不要の固定資料を選べる。AIには許可済みの変更と検査を委ね、学習者はEditorで差分・実行結果を確認する。
 

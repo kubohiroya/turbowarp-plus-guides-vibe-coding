@@ -121,6 +121,10 @@ scenes:
         styles: [pura]
         anchor: practice-05
         text: "Bは星6個・目標数6かな？ 間隔60、移動、星1個につき得点1もAと比べて、違いを記録してね。"
+        figure:
+          asset: result_vibe_intro_practice_05
+          alt: "左はAで、星が五つ、星の目標数は5。右はBで、星が六つ、星の目標数は6。"
+          caption: "AとBを開始した画面：星は5個から6個に増えている"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -131,6 +135,10 @@ scenes:
         styles: [pura]
         anchor: practice-07
         text: "Git 履歴のAの「⋯」から「この版を開く」で閲覧するだけなら、現在の編集対象Bは変えない。使い捨てコピーで復元も試してみよう。"
+        figure:
+          asset: result_vibe_intro_practice_07
+          alt: "履歴の A の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」がある。"
+          caption: "A の右端の「⋯」を押すと出るメニュー：見るだけなら「この版を開く」"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -141,11 +149,19 @@ scenes:
         styles: [pura]
         anchor: practice-08
         text: "未保存・未コミットの変更がないか確認しよう。「この版に戻す…」を選び、対象と差分を確認して、自分で「復元してコミット」を押してね。"
+        figure:
+          asset: result_vibe_intro_practice_08
+          alt: "「この版に戻す…」の画面。変更されるファイルの一覧があり、「復元してコミット」が赤い枠で囲まれている。"
+          caption: "「この版に戻す…」の確認：変わるファイルを読んでから「復元してコミット」"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-09
         text: "「作品を再読込」で再読み込みして動かしたら星は5個かな？ 履歴にはBも残っているか、リモートは変わっていないかを見て記録するよ。"
+        figure:
+          asset: result_vibe_intro_practice_09
+          alt: "履歴のいちばん上に復元のコミットがあり、その下に B: 星を6個に変更、A: 基準の5個 が残っている。"
+          caption: "復元後の履歴：B も A も残り、上に新しいコミットが増える"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -198,6 +214,22 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_intro_practice_09:
+    kind: image
+    file: figures/results/vibe-intro-practice-09.svg
+    delivery: embedded
+  result_vibe_intro_practice_08:
+    kind: image
+    file: figures/results/vibe-intro-practice-08.svg
+    delivery: embedded
+  result_vibe_intro_practice_07:
+    kind: image
+    file: figures/results/vibe-intro-practice-07.svg
+    delivery: embedded
+  result_vibe_intro_practice_05:
+    kind: image
+    file: figures/results/vibe-intro-practice-05.svg
+    delivery: embedded
   figure_vibe_intro:
     kind: image
     file: figures/intro.svg
