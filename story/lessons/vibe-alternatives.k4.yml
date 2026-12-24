@@ -36,7 +36,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "私は制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。迷ったら、両方作って比べればいいんだよね。"
+        text: "ぼくは制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。迷ったら、両方作って比べればいいんだよね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -77,8 +77,8 @@ scenes:
           - "。"
         figure:
           asset: figure_vibe_alternatives
-          alt: "いくつかの作り方を試そう：共通の作品 A、ブランチ B：案1、ブランチ C：案2"
-          caption: "いくつかの作り方を試そう"
+          alt: "基準版Aは星5個・20秒。Bは星だけを6個に、Cは時間だけを15秒に変え、同じAから別々に試す。"
+          caption: "同じAから、別々に一つずつ変える"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -148,6 +148,10 @@ scenes:
         styles: [pura]
         anchor: practice-07
         text: "私ならB。というだけでは根拠にならないね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」など、自分の観察を書こう。"
+        figure:
+          asset: result_vibe_alternatives_practice_07
+          alt: "左はBを開始した画面で、星が六つ、残り時間20。右はCを開始した画面で、星が五つ、残り時間15。"
+          caption: "見比べた結果：Bは星6個・20秒、Cは星5個・15秒"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -200,6 +204,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_alternatives_practice_07:
+    kind: image
+    file: figures/results/vibe-alternatives-practice-07.svg
+    delivery: embedded
   figure_vibe_alternatives:
     kind: image
     file: figures/alternatives.svg

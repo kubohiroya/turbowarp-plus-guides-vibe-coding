@@ -121,11 +121,19 @@ scenes:
         styles: [moko]
         anchor: practice-06
         text: "「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」と再指示しよう。"
+        figure:
+          asset: result_vibe_iterate_practice_06
+          alt: "左は星に触れた直後、右はすぐに右矢印を押した後。二つの画面でプレイヤーのx座標は同じで、得点は0のまま。"
+          caption: "長い待機案：星に触れた直後は、矢印を押しても動かず、得点もまだ0"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-07
         text: "実際の症状、期待、変えない条件が入っているね。正常版を次の案としてもう一度試し、結果を記録しよう。"
+        figure:
+          asset: result_vibe_iterate_practice_07
+          alt: "左は星を一つ取った直後で、得点は1。右はすぐに右矢印を1回押した後で、x座標が8増えている。得点は1のまま。"
+          caption: "正常版：星を取ると得点は1。直後の右矢印でも8進む"
         waitFor: advance
     - goto: more
   more:
@@ -168,6 +176,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_iterate_practice_07:
+    kind: image
+    file: figures/results/vibe-iterate-practice-07.svg
+    delivery: embedded
+  result_vibe_iterate_practice_06:
+    kind: image
+    file: figures/results/vibe-iterate-practice-06.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_iterate_blocking:
     kind: image

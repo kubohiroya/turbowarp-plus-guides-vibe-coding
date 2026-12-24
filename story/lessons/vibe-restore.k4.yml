@@ -186,6 +186,10 @@ scenes:
       - moko
       anchor: restore-practice-02
       text: まずGit履歴でBを選び「この版を開く」で正常な動作を見る。今のCや履歴が変わらないかも確認するね。
+      figure:
+        asset: result_vibe_restore_restore_practice_02
+        alt: "履歴は上から C: 二重加点の不具合、B: 正常な時間制限、A: 基準。B の「⋯」のメニューで「この版を開く」が赤い枠で囲まれている。"
+        caption: "B の「⋯」→「この版を開く」：見るだけなので、今の C は変わらない"
       waitFor: advance
   - Pura.say:
       styles:
@@ -198,18 +202,30 @@ scenes:
       - moko
       anchor: restore-practice-04
       text: 対象と差分を見て、いったんキャンセルしてみよう。内容と履歴は変わらないはずだね。
+      figure:
+        asset: result_vibe_restore_restore_practice_04
+        alt: "「この版に戻す…」の画面。変更されるファイルの一覧があり、「キャンセル」が赤い枠で囲まれている。"
+        caption: "確認の画面：まずは「キャンセル」で閉じ、何も変わらないことを確かめる"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: restore-practice-05
       text: 正常版Bが対象か再確認し、「復元してコミット」を押そう。未保存やエラーが見つかったらそこで中止するよ。
+      figure:
+        asset: result_vibe_restore_restore_practice_05
+        alt: "履歴のいちばん上に復元のコミット R があり、その下に C: 二重加点の不具合、B: 正常な時間制限、A: 基準 が残っている。"
+        caption: "「復元してコミット」の後：C・B は残り、その上に R が増える"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: restore-practice-06
       text: 「作品を再読込」で再読み込みし、星1個で得点1に戻ったか確認。Rの内容はB、親はC、BとCも履歴に残っているか記録しよう。
+      figure:
+        asset: result_vibe_restore_restore_practice_06
+        alt: "星を一つ取った後の画面。得点は1、残りの星は四つ。"
+        caption: "戻した後に試した結果：星1個で得点1"
       waitFor: advance
   - Pura.say:
       styles:
@@ -295,6 +311,22 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_vibe_restore_restore_practice_05:
+    kind: image
+    file: figures/results/vibe-restore-restore-practice-05.svg
+    delivery: embedded
+  result_vibe_restore_restore_practice_04:
+    kind: image
+    file: figures/results/vibe-restore-restore-practice-04.svg
+    delivery: embedded
+  result_vibe_restore_restore_practice_02:
+    kind: image
+    file: figures/results/vibe-restore-restore-practice-02.svg
+    delivery: embedded
+  result_vibe_restore_restore_practice_06:
+    kind: image
+    file: figures/results/vibe-restore-restore-practice-06.svg
+    delivery: embedded
   figure_vibe_restore:
     kind: image
     file: figures/restore.svg

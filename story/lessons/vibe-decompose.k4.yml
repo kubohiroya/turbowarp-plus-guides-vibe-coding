@@ -124,11 +124,19 @@ scenes:
         styles: [pura]
         anchor: practice-05
         text: "timer-only.sb3で緑の旗を押し、星を残して20から0秒まで減ることを確認。もう少し待っても0のまま。0秒でもまだプレイ中で、移動と得点は続くよ。"
+        figure:
+          asset: result_vibe_decompose_practice_05
+          alt: "左は残り時間が0になった直後で、状態はプレイ中、得点は0。右はその後で星を一つ取り、残り時間0のまま、得点が1になっている。"
+          caption: "timer-only.sb3：0秒になっても「プレイ中」で、得点も増える"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-05a
         text: "次に星を全部集めよう。base.sb3と同じようにクリアになり、矢印キーを押しても動かない。時間以外に変更がないことも確認できたね。"
+        figure:
+          asset: result_vibe_decompose_practice_05a
+          alt: "左は星を全部集めた直後で、状態はクリア、得点は5。右は続けて右矢印を3回押した後で、x座標は変わらない。"
+          caption: "全部集めると「クリア」。その後は矢印キーで動かない"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -175,6 +183,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_decompose_practice_05a:
+    kind: image
+    file: figures/results/vibe-decompose-practice-05a.svg
+    delivery: embedded
+  result_vibe_decompose_practice_05:
+    kind: image
+    file: figures/results/vibe-decompose-practice-05.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_decompose_timer_only:
     kind: image

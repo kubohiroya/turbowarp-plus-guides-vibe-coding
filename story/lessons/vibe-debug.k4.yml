@@ -193,6 +193,10 @@ scenes:
       - moko
       anchor: debug-practice-03
       text: 「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」と指示を作ったよ。
+      figure:
+        asset: result_vibe_debug_debug_practice_03
+        alt: "左は開始直後で、得点0、星は五つ。右は星を一つ取った後で、星は四つなのに得点は2。"
+        caption: "二重加点版：星1個で、0点から2点になる"
       waitFor: advance
   - Pura.say:
       styles:
@@ -211,6 +215,10 @@ scenes:
       - pura
       anchor: debug-practice-06
       text: 修正版で同じ手順をもう一度。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてね。
+      figure:
+        asset: result_vibe_debug_debug_practice_06
+        alt: "左は星を一つ取った後で、得点1、星は四つ。右は二つ目を取った後で、得点2、星は三つ。"
+        caption: "修正版で同じ手順：星1個で1点。2個目で2点"
       waitFor: advance
   - Moko.say:
       styles:
@@ -289,6 +297,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_vibe_debug_debug_practice_06:
+    kind: image
+    file: figures/results/vibe-debug-debug-practice-06.svg
+    delivery: embedded
+  result_vibe_debug_debug_practice_03:
+    kind: image
+    file: figures/results/vibe-debug-debug-practice-03.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_debug_double:
     kind: image

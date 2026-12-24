@@ -148,11 +148,19 @@ scenes:
         styles: [moko]
         anchor: practice-06
         text: "提案のSB3を別タブで開こう。緑の旗で結果表示が隠れるか、移動と得点が正常かを確認。星を残して時間切れまで待つとTIME UPが出るね。"
+        figure:
+          asset: result_vibe_pr_review_practice_06
+          alt: "左は開始直後で、結果の表示はなく、残り時間20。右は星を残して0秒になった後で、TIME UP の表示が出ている。"
+          caption: "緑の旗の直後は結果が隠れ、0秒で TIME UP が出る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-07
         text: "TIME UPの直後に再び緑の旗を押そう。20秒・0点・プレイ中に戻り、古いTIME UPが消える？　続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめてね。"
+        figure:
+          asset: result_vibe_pr_review_practice_07
+          alt: "左は TIME UP の直後に緑の旗を押した画面で、20秒、0点、プレイ中に戻り、結果の表示は消えている。右は星を五つ集めた後で、CLEAR の表示が出ている。"
+          caption: "TIME UP の後の再開始：古い表示が消え、次は CLEAR が出る"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -215,6 +223,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_pr_review_practice_07:
+    kind: image
+    file: figures/results/vibe-pr-review-practice-07.svg
+    delivery: embedded
+  result_vibe_pr_review_practice_06:
+    kind: image
+    file: figures/results/vibe-pr-review-practice-06.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_pr_review_overchange:
     kind: image

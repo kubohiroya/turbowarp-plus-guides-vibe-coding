@@ -186,6 +186,10 @@ scenes:
       - moko
       anchor: testing-practice-02
       text: まず、版の名前、操作、期待値、実測値、合否を書く表を作ろう。正常版を開始したら、得点0、時間20秒になるはず。
+      figure:
+        asset: result_vibe_testing_testing_practice_02
+        alt: "timer.sb3 を開始した直後。得点は0、残り時間は20、星は五つ。"
+        caption: "正常版を開始した画面：得点0、時間20秒。これを実測値の欄に書く"
       waitFor: advance
   - Pura.say:
       styles:
@@ -210,6 +214,10 @@ scenes:
       - moko
       anchor: testing-practice-06
       text: 「2回目に前回の得点が残った。期待0点」と、期待と実測、再現手順を添えて修正を頼めるね。
+      figure:
+        asset: result_vibe_testing_testing_practice_06
+        alt: "左は1回目で星を一つ取った後、得点1。右は緑の旗で2回目を始めた直後で、期待は0点なのに得点は1のまま。"
+        caption: "初期化忘れ版：2回目を始めても、前回の得点1が残る"
       waitFor: advance
   - Pura.say:
       styles:
@@ -288,6 +296,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_vibe_testing_testing_practice_06:
+    kind: image
+    file: figures/results/vibe-testing-testing-practice-06.svg
+    delivery: embedded
+  result_vibe_testing_testing_practice_02:
+    kind: image
+    file: figures/results/vibe-testing-testing-practice-02.svg
+    delivery: embedded
   figure_vibe_testing:
     kind: image
     file: figures/testing.svg

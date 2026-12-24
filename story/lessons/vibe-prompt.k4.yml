@@ -131,6 +131,10 @@ scenes:
         styles: [pura]
         anchor: practice-06
         text: "sound.sb3を緑の旗で開始し、星を1個取って音・拡大・1点増加を観察し、星の数や移動とクリア条件も確かめよう。実行できない項目は未実施と記録して、成功扱いにしないでね。"
+        figure:
+          asset: result_vibe_prompt_practice_06
+          alt: "左は星を取った瞬間で、取った星が大きくなっている。右は少し後で、その星は消え、残りの星は四つ、得点は1。"
+          caption: "星を1個取った瞬間と、その後：星が大きくなって消え、得点は1"
         waitFor: advance
     - goto: more
   more:
@@ -168,6 +172,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_prompt_practice_06:
+    kind: image
+    file: figures/results/vibe-prompt-practice-06.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_prompt_enemy:
     kind: image

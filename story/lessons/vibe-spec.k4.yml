@@ -113,11 +113,19 @@ scenes:
         styles: [moko]
         anchor: practice-03
         text: "緑の旗で開始して表示が20秒・0点か確かめ、時間内に星1個を取ると1点になるか観察するよ。星を全部取る前に時間切れを待ってね。"
+        figure:
+          asset: result_vibe_spec_practice_03
+          alt: "左は開始直後で、残り時間20、得点0、星は五つ。右は時間内に星を一つ取った後で、得点1、星は四つ。"
+          caption: "timer.sb3：開始は20秒・0点。時間内に星を1個取ると1点"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-04
         text: "星を残したまま0秒まで待って、矢印キーで移動して星を取りに行く操作を試そう。timer-bad-end.sb3でも同じ条件で試すよ。残り時間は0のまま、得点も増えないかな。"
+        figure:
+          asset: result_vibe_spec_practice_04
+          alt: "左は timer.sb3 で、残り時間0、プレイヤーは-210のまま、得点0。右は timer-bad-end.sb3 で、残り時間0なのにプレイヤーが右へ進み、星が消えて得点が増えている。"
+          caption: "0秒の後に右矢印を20回：正しい版は動かず、bad-end版は動いて加点される"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -169,6 +177,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_vibe_spec_practice_04:
+    kind: image
+    file: figures/results/vibe-spec-practice-04.svg
+    delivery: embedded
+  result_vibe_spec_practice_03:
+    kind: image
+    file: figures/results/vibe-spec-practice-03.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_spec_play_only:
     kind: image
