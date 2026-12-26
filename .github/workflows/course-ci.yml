@@ -23,6 +23,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run prepare:app
       - run: npm run build
+      - name: Check variable and list display in practice projects
+        run: npm run check:variable-panel
       - run: npm test
       - run: npm run check:web
       - name: Check headings after following expanded chapter links
