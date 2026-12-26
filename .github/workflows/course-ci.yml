@@ -25,6 +25,8 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run check:web
+      - name: Check headings after following expanded chapter links
+        run: node test/browser/chapter-scroll.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: course-docs
