@@ -398,14 +398,14 @@ DS-930との対応関係は、教材に含まれる実習が開発上の原則�
 
 以下の参照リンクはDS-930第1.0版を基準とする。版の更新時には本文・ページ対応を再確認すること。
 
-[agent]: https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent
+[agent]: https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#agent
 [common]: https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/main/exercises/real-ai-guide.json
 [course]: https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/
 [ds]: https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf
 [env]: https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/talk-lessons/environment.html
 [eval]: https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/blob/main/exercises/evaluation.md
 [exercises]: https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/exercises/index.html
-[features]: https://kubohiroya.github.io/turbowarp-plus-editor/features/git/
+[features]: https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/
 [git]: https://kubohiroya.github.io/turbowarp-plus-guides-git/
 [i22]: https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/22
 [i24]: https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/24

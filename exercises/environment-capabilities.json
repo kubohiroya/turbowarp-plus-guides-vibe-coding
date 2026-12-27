@@ -107,11 +107,11 @@
   "references": [
     {
       "label": "Plus Editor公式ガイド：作品フォルダ・ローカルGit・PR比較・接続",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/git/"
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/"
     },
     {
       "label": "Plus Editor公式ガイド：GitHubによる作品開発・AI連携",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/"
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/"
     },
     {
       "label": "Project Folder Starter：展開・初期化・公開の区別",
