@@ -229,3 +229,20 @@ test('DS-930 versioned references, teacher notes and unit questions: all 15 and 
  for(const file of ['exercises/ds930-references.json','scripts/ds930-references.mjs','docs/'+d.teacherNotes])assert.equal(build.sources[file],await sha(path.join(root,file)),file);
  assert.equal(build.files['../'+d.teacherNotes],await sha(path.join(root,'docs',d.teacherNotes)));
 });
+
+test('each lesson opens the current Git guide and GitHub agent section directly',async()=>{
+  const guide='https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/';
+  for(const {entry} of lessons){
+    const {sections}=await json(path.join(out,entry.file));
+    const urls=sections.flatMap(section=>section.steps.flatMap(step=>(step.links??[]).map(link=>link.url)));
+    for(const target of ['git/','github/#agent']){
+      assert.ok(urls.includes(guide+target),entry.id+' '+target);
+    }
+    assert.ok(!urls.some(url=>url.includes('/turbowarp-plus-editor/features/')),entry.id);
+  }
+  for(const file of ['exercises/environment-capabilities.json','exercises/real-ai-guide.json','docs/ds930-teacher-notes.md','README.md']){
+    const source=await readFile(path.join(root,file),'utf8');
+    assert.ok(source.includes(guide),file);
+    assert.ok(!source.includes('/turbowarp-plus-editor/features/'),file);
+  }
+});

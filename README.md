@@ -49,7 +49,7 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 認証なし：固定対話・独立SB3・模擬差分・模擬PRで全単元を学習。実AIを利用していないことを明記。
 実環境：許可済みフォルダを保存・停止してから外部AIに限定編集を依頼し、反映・差分・実行・検査を確認。展開ソースに同梱された AGENTS.md / CLAUDE.md と固定版 sb3-toolchain の検査手順を読み、認められた範囲だけを変更する。OPFSはブラウザの保存領域、AIを起動するだけではアクセス権は付与されない。実GitHubの操作・送信・公開・マージには個別承認が必要。利用年齢・学校の規則・料金・個人情報にも配慮する。
 
-過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。履歴ZIPには架空のローカル記録者を設定済み。もし未設定の作業コピーで「記録者名とメールアドレス」が求められたら、練習用の名前と example.invalid のメールアドレスをリポジトリ内だけに設定する（GitHubログイン不要）。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
+過去版復元は[Editorの現行機能ガイド](https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#local-git)に従い通常起動で既定ON、特別な有効化URLは使用しない。対応版を使う。履歴ZIPには架空のローカル記録者を設定済み。もし未設定の作業コピーで「記録者名とメールアドレス」が求められたら、練習用の名前と example.invalid のメールアドレスをリポジトリ内だけに設定する（GitHubログイン不要）。復元は別の練習作品でファイル範囲を確認し新しいローカルコミットを作る操作。閲覧・分岐とは別であり、非対応環境では観察のみ。詳細は[Git講座](https://github.com/kubohiroya/turbowarp-plus-guides-git)へ。
 
 ## 参考文献：デジタル庁 DS-930
 

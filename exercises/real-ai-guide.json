@@ -66,11 +66,11 @@
     },
     {
       "label": "Plus Editor：Gitと作品フォルダ",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/git/"
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/"
     },
     {
       "label": "Plus Editor：エージェントへの委任",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/github/#agent"
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#agent"
     },
     {
       "label": "プラとモコのGit講座",
@@ -78,7 +78,7 @@
     },
     {
       "label": "Plus Editor：メニューと画面",
-      "url": "https://kubohiroya.github.io/turbowarp-plus-editor/features/screen/"
+      "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/screen/"
     }
   ]
 }
