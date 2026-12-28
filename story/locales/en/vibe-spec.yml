@@ -1,0 +1,119 @@
+# 「作りたいものを設計しよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: 作りたいものを設計しよう
+    en: Design what you want to make
+  - ja: 状態と境界条件を仕様に表現し、期待する動作をテストにして評価できます。
+    en: Write states and boundary conditions into a specification, turn the behavior you expect into tests, and judge the results.
+figures:
+  figures/spec.svg:
+    - ja: 作りたいものを設計しよう
+      en: Design what you want to make
+    - ja: 開始前
+      en: Before the start
+    - ja: プレイ中：残り時間を減らす
+      en: 'Playing: the time left goes down'
+    - ja: 終了：残り0秒
+      en: 'Ended: 0 seconds left'
+lines:
+  motivation-01:
+    ja: 20秒の制限時間をつけてみたら、時間切れの後でも星が取れて得点が増える例があったんだ。チャイムが鳴った後のテストに答えを書き足すみたいで、ずるいよね。
+    en: I added a 20-second time limit, but there's an example where you can still get stars and score after time is up. That's like writing answers on a test after the bell. Not fair!
+  motivation-02:
+    ja: 「制限時間をつけて」だけじゃ、時間切れ後にどうするかが決まっていなかったのかな。
+    en: Maybe just "add a time limit" didn't settle what happens after time runs out.
+  motivation-03:
+    ja: 残り1秒で星を取ったとき、0秒以降に星を取ろうとしたとき、それぞれ何が起きるべきか予想してみて。
+    en: What should happen if you get a star with 1 second left? And if you try to get one after 0 seconds? Make a prediction for each.
+  feature-01:
+    ja: はじめていない状態、遊んでいる状態、終了した状態を、別の状態として考えよう。
+    en:
+      - 'Think of '
+      - span:
+          text: not started yet
+          style: keyword
+      - ', '
+      - span:
+          text: playing
+          style: keyword
+      - ' and '
+      - span:
+          text: ended
+          style: keyword
+      - ' as separate states.'
+    figure:
+      alt:
+        ja: 作りたいものを設計しよう：開始前、プレイ中：残り時間を減らす、終了：残り0秒
+        en: 'Design what you want to make. Before the start. Playing: the time left goes down. Ended: 0 seconds left'
+      caption:
+        ja: 作りたいものを設計しよう
+        en: Design what you want to make
+  feature-02:
+    ja: 開始の合図で残り20秒と得点0、星5個。遊んでいる間だけ制限時間を減らすね。
+    en: At the start signal there are 20 seconds left, a score of 0, and 5 stars. The time limit only goes down while you're playing.
+  feature-03:
+    ja: 残り0秒に達したら終了に切り替える。数字は0より小さくしない。
+    en: When the time left reaches 0, change to ended. The number never goes below 0.
+  feature-04:
+    ja: 終了してからは入力で動かず、星の取得では得点が増えない。もう一度開始したら20秒、0点、星5個に戻す。
+    en: After it ends, input doesn't move you, and touching a star doesn't add points. When you start again, it goes back to 20 seconds, 0 points and 5 stars.
+  feature-05:
+    ja: こうやって状態と状態を変える条件、それぞれの動作を決めるのが設計だよ。状態設計講座も参考にしよう。
+    en: Deciding the states, what changes one into another, and what each one does, like this, is design. The state design course can help too.
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。講座とは別のタブで練習作品一覧からtimer.sb3を開こう。仕様に沿って最初の20秒、終了前の1秒、0秒、その後、再開始を予想して表に書こう。
+    en: The block here that sets the number of stars to 5 is just a sample. In a separate tab, open timer.sb3 from the list of practice projects. Following the specification, predict the first 20 seconds, 1 second before the end, 0 seconds, after that, and starting again. Write it in a table.
+  practice-02:
+    ja: timer.sb3とtimer-bad-end.sb3、timer-bad-reset.sb3のブロックを見比べよう。終了時の処理に加えて、移動と加点がプレイ中だけ許されるか、開始時に初期化するかを確認しよう。
+    en: Compare the blocks of timer.sb3, timer-bad-end.sb3 and timer-bad-reset.sb3. Besides what happens at the end, check whether moving and scoring are allowed only while playing, and whether everything is reset at the start.
+    figure:
+      alt:
+        ja: timer.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0かつ状態＝プレイ中なら x座標を5ずつ変える」の「状態＝プレイ中」が赤い枠で囲まれています。
+        en: The right arrow script of the player in timer.sb3. In "if busy = 0 and state = playing then change x by 5", the "state = playing" part has a red frame.
+      caption:
+        ja: 正常版は「状態＝プレイ中」のときだけ動く（赤い枠）。timer-bad-end.sb3 と見比べる
+        en: The good version moves only when "state = playing" (red frame). Compare it with timer-bad-end.sb3
+  practice-03:
+    ja: 緑の旗で開始して表示が20秒・0点か確かめ、時間内に星1個を取ると1点になるか観察するよ。星を全部取る前に時間切れを待ってね。
+    en: I'll start with the green flag, check that it shows 20 seconds and 0 points, and see whether getting one star in time gives 1 point. Then wait for time to run out before you've collected them all.
+    figure:
+      alt:
+        ja: 左は開始直後で、残り時間20、得点0、星は五つ。右は時間内に星を一つ取った後で、得点1、星は四つ。
+        en: On the left, just after starting, the time left is 20, the score is 0 and there are five stars. On the right, after getting one star in time, the score is 1 and there are four stars.
+      caption:
+        ja: timer.sb3：開始は20秒・0点。時間内に星を1個取ると1点
+        en: 'timer.sb3: it starts with 20 seconds and 0 points. Getting one star in time gives 1 point'
+  practice-04:
+    ja: 星を残したまま0秒まで待って、矢印キーで移動して星を取りに行く操作を試そう。timer-bad-end.sb3でも同じ条件で試すよ。残り時間は0のまま、得点も増えないかな。
+    en: Wait until 0 seconds with stars left, then use the arrow keys to go and get one. Try timer-bad-end.sb3 under the same conditions. Does the time left stay at 0, and does the score stay the same?
+    figure:
+      alt:
+        ja: 左は timer.sb3 で、残り時間0、プレイヤーは-210のまま、得点0。右は timer-bad-end.sb3 で、残り時間0なのにプレイヤーが右へ進み、星が消えて得点が増えている。
+        en: On the left is timer.sb3, with 0 seconds left, the player still at -210 and a score of 0. On the right is timer-bad-end.sb3, with 0 seconds left, but the player has moved right, a star is gone and the score has gone up.
+      caption:
+        ja: 0秒の後に右矢印を20回：正しい版は動かず、bad-end版は動いて加点される
+        en: 'Pressing the right arrow 20 times after 0 seconds: the correct version doesn''t move, but the bad-end version moves and scores'
+  practice-05:
+    ja: 緑の旗で再開始して20秒、0点、5個に戻るか調べよう。timer-bad-reset.sb3でも得点してから再開始してみてね。予想と実測を区別して、違いのあった項目に印をつけてね。固定例だけ見た場合は実測は未実施だよ。
+    en: Start again with the green flag, and see whether it goes back to 20 seconds, 0 points and 5 stars. In timer-bad-reset.sb3 too, score first and then start again. Keep predictions and measurements apart, and mark where they differ. If you only looked at the fixed examples, you haven't measured anything.
+    figure:
+      alt:
+        ja: timer.sb3 のステージの緑の旗の台本。はじめの「得点を0にする」と「残り時間を20にする」が赤い枠で囲まれています。その後、時間切れか全部取るまで1秒ごとに残り時間を減らします。
+        en: The green flag script of the stage in timer.sb3. "set score to 0" and "set time left to 20" near the top have red frames. After that it lowers the time left every second until time is up or every star is collected.
+      caption:
+        ja: 緑の旗で得点を0、残り時間を20に戻す（赤い枠）。timer-bad-reset.sb3 には得点を0にするブロックがない
+        en: The green flag sets the score back to 0 and the time left to 20 (red frames). timer-bad-reset.sb3 has no block that sets the score to 0
+  practice-06:
+    ja: 実AIを使う人は共通の実AI導入ガイドと各単元の実AI手順へ。baseの練習コピーだけに仕様を渡し、変更後はさっきの表の条件で動きを確かめよう。
+    en: If you use a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit. Give the specification only to a practice copy of base, and after the change, check the behavior against the conditions in your table.
+  more-01:
+    ja: 誤例は残りが0になっても得点が増えた。どの完成条件に合わないか説明できる？
+    en: In the bad example, the score went up even after the time left was 0. Can you explain which condition it breaks?
+  more-02:
+    ja: 終わったら入力と加点を止める条件。タイマーだけ止まっても完成条件を満たしていないね。
+    en: The one that stops input and scoring at the end. If only the timer stops, it doesn't meet the conditions.
+  more-03:
+    ja: 次に難易度を選べるようにするなら、いつ選ぶか、何秒にするか、再開始時にどうするかを同じ方法で書こう。
+    en: If you'd like to be able to choose a difficulty next, write down in the same way when you choose it, how many seconds each one has, and what happens when you start again.
+  more-04:
+    ja: AIに設計まで任せる前に、自分が望む状態と境目を考えて、確かめ方を書いておけば、採用するか判断できるね。
+    en: Before leaving the design to an AI, think about the states and boundaries you want, and write down how to check them. Then you can decide whether to accept the result.

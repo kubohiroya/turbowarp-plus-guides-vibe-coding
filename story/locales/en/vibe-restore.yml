@@ -1,0 +1,132 @@
+# 「失敗しても元に戻せる」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: 失敗しても元に戻せる
+    en: You can go back if it fails
+  - ja: 閲覧・分岐・復元・コミットの違いを説明し、履歴を守って安全に過去版へ戻す。
+    en: Explain the difference between viewing, branching, restoring and committing, and go back to an earlier version safely without losing the history.
+  - ja: 履歴付き練習フォルダ（第11単元）
+    en: Practice folder with a history (Unit 11)
+figures:
+  figures/restore.svg:
+    - ja: 失敗しても元に戻せる
+      en: You can go back if it fails
+    - ja: 履歴：A → B → C
+      en: 'History: A → B → C'
+    - ja: 復元コミット R：内容は B
+      en: 'Restore commit R: the contents of B'
+    - ja: 新しい履歴：A → B → C → R
+      en: 'New history: A → B → C → R'
+lines:
+  restore-motivation-01:
+    ja: AIにたくさんの機能をまとめて頼んだら、不具合だらけになった。前の正常な作品に戻したいよ。
+    en: I asked the AI for lots of features at once, and now it's full of bugs. I want to go back to the version that worked.
+  restore-motivation-02:
+    ja: 履歴には基準A、正常B、不具合Cの三つの版が残っているね。どれを開こうか？ 三つ並ぶと、三兄弟みたい。
+    en: 'The history has three versions: A, the base, B, which works, and C, which has the bug. Which one shall we open? Lined up like that, they look like three brothers.'
+  restore-motivation-03:
+    ja: Bを選んだとき、今のCは消えるのかな。
+    en: If I choose B, does the C I have now disappear?
+  restore-motivation-04:
+    ja: まず予想してみよう。Bを見るだけの場合と、Bの内容に戻す場合は、履歴がどう違うだろう？
+    en: Predict it first. How would the history differ between just looking at B and going back to the contents of B?
+  restore-feature-01:
+    ja: 「この版を開く」で過去版を閲覧しても、今の作品や履歴を書き換えないよ。
+    en: If you look at an earlier version with "Open This Version", your current project and the history aren't rewritten.
+  restore-feature-02:
+    ja: 別のブランチを作るなら、別の道筋で試すことができる。今回の目的は今のブランチを正常な作品にすることだね。
+    en: If I make another branch, I can try things on a separate path. But this time I want to get the current branch back to a working project.
+  restore-feature-03:
+    ja: 復元では今の記録Cの次に、Bの作品内容を持つ新しいコミットRを作る。Cの親や過去の履歴を書き換えないんだ。
+    en: Restoring makes a new commit R after the current record C, with the project contents of B. It doesn't rewrite C's parent or the earlier history.
+  restore-feature-04:
+    ja: 図にすると、A、B、C、Rだね。Rの中身はBと同じでも、別の記録だから親はCなんだ。
+    en:
+      - 'As a picture, it''s A, B, C, R. '
+      - span:
+          text: The contents of R are the same as B
+          style: keyword
+      - ', but it''s a separate record, so '
+      - span:
+          text: its parent is C
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 失敗しても元に戻せる：履歴：A → B → C、復元コミット R：内容は B、新しい履歴：A → B → C → R
+        en: 'You can go back if it fails. History: A → B → C. Restore commit R: the contents of B. New history: A → B → C → R'
+      caption:
+        ja: 失敗しても元に戻せる
+        en: You can go back if it fails
+  restore-feature-05:
+    ja: 復元は公開とは違う。リモートへ送ったり、別ブランチを変更したりしないよ。
+    en: Restoring isn't the same as publishing. It doesn't send anything to a remote or change another branch.
+  restore-practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。講座のタブはそのまま、別タブでhistory-restore.zipを展開した練習フォルダを開こう。実行停止・保存済み・未コミット変更なしを確認するよ。
+    en: The block here that sets the number of stars to 5 is just a sample. Leave the lesson tab open, and in another tab open the practice folder you unzipped from history-restore.zip. I'll check that it's stopped, that it's saved, and that there are no uncommitted changes.
+  restore-practice-01-author:
+    ja: 配布した履歴には練習フォルダだけの架空のGit記録者が設定してあるよ。未設定なら実技ページの準備手順を確認しよう。ログインは不要だよ。
+    en: The history we hand out has a made-up Git author, just for the practice folder. If it isn't set, check the preparation steps on the practice page. You don't need to log in.
+  restore-practice-02:
+    ja: まずGit履歴でBを選び「この版を開く」で正常な動作を見る。今のCや履歴が変わらないかも確認するね。
+    en: First, choose B in the Git history and use "Open This Version" to see it working. I'll also check that the current C and the history haven't changed.
+    figure:
+      alt:
+        ja: '履歴は上から C: 二重加点の不具合、B: 正常な時間制限、A: 基準。B の「⋯」のメニューで「この版を開く」が赤い枠で囲まれている。'
+        en: 'From the top, the history shows "C: Bug that scores twice", "B: Working time limit" and "A: Base". In the menu of the "⋯" next to B, "Open This Version" has a red frame.'
+      caption:
+        ja: B の「⋯」→「この版を開く」：見るだけなので、今の C は変わらない
+        en: 'The "⋯" next to B → "Open This Version": it''s just for looking, so the current C doesn''t change'
+  restore-practice-03:
+    ja: 次はCを現在としたまま、Bの「この版に戻す…」を選ぶよ。対応版なら通常起動で使える。機能がなければ図解で確認して、実操作は未実施にするね。
+    en: Next, with C still current, I'll choose "Restore This Version…" for B. In a supported version, it's there when you start normally. If you don't have it, check it in the pictures, and record that you didn't really do it.
+  restore-practice-04:
+    ja: 対象と差分を見て、いったんキャンセルしてみよう。内容と履歴は変わらないはずだね。
+    en: Look at the target and the differences, and cancel once. The contents and the history shouldn't have changed.
+    figure:
+      alt:
+        ja: 「この版に戻す…」の画面。変更されるファイルの一覧があり、「キャンセル」が赤い枠で囲まれている。
+        en: The "Restore This Version…" window. It lists the files that will change, and "Cancel" has a red frame.
+      caption:
+        ja: 確認の画面：まずは「キャンセル」で閉じ、何も変わらないことを確かめる
+        en: 'The confirmation window: first close it with "Cancel" and make sure that nothing changes'
+  restore-practice-05:
+    ja: 正常版Bが対象か再確認し、「復元してコミット」を押そう。未保存やエラーが見つかったらそこで中止するよ。
+    en: Check again that the target is B, the version that works, and press "Restore and Record". If you find unsaved work or an error, stop there.
+    figure:
+      alt:
+        ja: '履歴のいちばん上に復元のコミット R があり、その下に C: 二重加点の不具合、B: 正常な時間制限、A: 基準 が残っている。'
+        en: 'At the top of the history is the restore commit R. Below it, "C: Bug that scores twice", "B: Working time limit" and "A: Base" are still there.'
+      caption:
+        ja: 「復元してコミット」の後：C・B は残り、その上に R が増える
+        en: 'After "Restore and Record": C and B are still there, with R added on top'
+  restore-practice-06:
+    ja: 「作品を再読込」で再読み込みし、星1個で得点1に戻ったか確認。Rの内容はB、親はC、BとCも履歴に残っているか記録しよう。
+    en: Reload with "Reload Project", and check that one star gives 1 point again. Record that the contents of R are B, that its parent is C, and that B and C are still in the history.
+    figure:
+      alt:
+        ja: 星を一つ取った後の画面。得点は1、残りの星は四つ。
+        en: The screen after getting one star. The score is 1, and there are four stars left.
+      caption:
+        ja: 戻した後に試した結果：星1個で得点1
+        en: 'The result of trying it after going back: one star gives 1 point'
+  restore-practice-07:
+    ja: リモートの変化も確認してね。実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順を見よう。会話だけでは復元済みにならない。復元操作は人が判断して行うよ。
+    en: Check whether the remote changed, too. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit. The conversation alone doesn't restore anything. A person decides on the restore and does it.
+  restore-more-01:
+    ja: AIに「resetして」とだけ頼むと、意図しない破壊的操作で履歴や作業を失うかもしれない。
+    en: If you just tell an AI "reset it", you could lose your history or your work through a destructive action you didn't intend.
+  restore-more-02:
+    ja: 今回の復元は作品の内容を戻しただけだから、秘密情報が過去の履歴から消えるわけでもないんだね。
+    en: This restore only put the project contents back, so it doesn't remove secrets from the earlier history either.
+  restore-more-03:
+    ja: 次は1つの変更ごとにテストし、正常な記録を残してから新しい修正を試すよ。
+    en: Next time I'll test each change, keep a record of a working version, and only then try a new fix.
+  restore-more-04:
+    ja: もし復元途中で未保存の作業を見つけたら、どうする？
+    en: What if you find unsaved work in the middle of restoring?
+  restore-more-05:
+    ja: 操作を止めて、その作業を守る方法を確認する。無理に上書きしないよ。
+    en: Stop, and find out how to protect that work. Don't force an overwrite.
+  restore-more-06:
+    ja: 失敗しても、安全に戻してまた試せる。履歴を持つことが試行錯誤を支えてくれるね！
+    en: Even if you fail, you can go back safely and try again. Having a history is what lets you learn by trying!

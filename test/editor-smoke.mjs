@@ -6,12 +6,15 @@ import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {unzipSync, strFromU8} from 'fflate';
 import {parse} from 'yaml';
+import {localeArgument} from '../scripts/locale.mjs';
 
 const host = 'https://kubohiroya.github.io/turbowarp-plus-editor/';
-const work = new URL('../docs/work/', import.meta.url);
+// --locale=en plays docs/en/work in the English editor.
+const locale = localeArgument(process.argv);
+const work = new URL(`../docs/${locale ? locale + '/' : ''}work/`, import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('dsl-build-manifest.json', work)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const report = new URL('../editor-test-results/', import.meta.url);
+const report = new URL(`../editor-test-results/${locale ? locale + '/' : ''}`, import.meta.url);
 await mkdir(report, {recursive: true});
 const browser = await chromium.launch({headless: true,
   ...(process.env.VIBE_CHROMIUM_EXECUTABLE ? {executablePath: process.env.VIBE_CHROMIUM_EXECUTABLE} : {}),
@@ -22,7 +25,7 @@ const results = [];
 try {
   // First cover each individual lesson and the combined edition, independently.
   for (const item of manifest.artifacts) {
-    const context = await browser.newContext({viewport: {width: 1440, height: 900}, locale: 'ja-JP', ignoreHTTPSErrors: process.env.VIBE_TEST_IGNORE_HTTPS_ERRORS === '1'});
+    const context = await browser.newContext({viewport: {width: 1440, height: 900}, locale: locale ?? 'ja-JP', ignoreHTTPSErrors: process.env.VIBE_TEST_IGNORE_HTTPS_ERRORS === '1'});
     const page = await context.newPage();
     const diagnostics = [];
     page.on('pageerror', e => diagnostics.push('pageerror: ' + e.message));
@@ -47,7 +50,7 @@ try {
       await route.fulfill({status: 200, contentType: 'application/octet-stream', body: file});
     });
     const url = new URL('editor.html', host);
-    url.search = new URLSearchParams({lang: 'ja', autoplay: '1', screen: 'editor', project_url: artifactUrl}).toString();
+    url.search = new URLSearchParams({lang: locale ?? 'ja', autoplay: '1', screen: 'editor', project_url: artifactUrl}).toString();
     const bubble = '.plus-tutorial-chat:not([hidden]) [role="log"]';
     const waitForSpeech = async (expected, timeout = 30000) => {
       await page.waitForFunction(({selector, text}) => {

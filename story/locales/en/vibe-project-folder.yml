@@ -1,0 +1,131 @@
+# 「バイブコーディング：AIと作品を共有しよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: バイブコーディング：AIと作品を共有しよう
+    en: 'Vibe coding: Share your project with an AI'
+  - ja: SB3・作品フォルダ・Editorの未保存編集・AIアクセスの違いを理解し、保存と停止、外部変更確認、競合保護、必要な再読み込みの順序を説明する。
+    en: 'Tell apart an SB3, a project folder, unsaved edits in the Editor and what the AI can access. Explain the order: save and stop, check for external changes, protect against conflicts, and reload when needed.'
+  - ja: 環境別能力表・検証範囲
+    en: What each environment can do, and what was checked
+  - ja: 展開ソース一式（第4単元）
+    en: Unpacked sources (Unit 4)
+figures:
+  figures/project-folder.svg:
+    - ja: バイブコーディング：AIと作品を共有しよう
+      en: 'Vibe coding: Share your project with an AI'
+    - ja: SB3：作品を1ファイルにまとめる
+      en: 'SB3: the project in one file'
+    - ja: 作品フォルダ：内容をファイルに分ける
+      en: 'Project folder: split into files'
+lines:
+  motivation-01:
+    ja: AIと作品を作るなら、僕もAIも同時に直したほうが早いのかな？
+    en: If I'm making a project with an AI, wouldn't it be quicker if we both edited it at the same time?
+  motivation-02:
+    ja: おやつの最後の一個を二人で取り合うみたいだね。もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？
+    en: That's like two people reaching for the last cookie. If you and the AI saved the same script with different contents, which one do you think would be left?
+  motivation-03:
+    ja: まだ保存していなかった僕の編集が失われたら困るな。どうやって渡せばいいんだろう。
+    en: I'd hate to lose edits I hadn't saved yet. How should I hand the project over?
+  motivation-04:
+    ja: 作品をどこに置いているかから考えよう。
+    en: Let's start with where your project is kept.
+  feature-01:
+    ja: SB3は作品をひとまとめにしたファイル。作品フォルダは、内容をいくつかのファイルに分けた形式なんだ。
+    en:
+      - 'An '
+      - span:
+          text: SB3
+          style: keyword
+      - ' is a file with the whole project packed into one. A '
+      - span:
+          text: project folder
+          style: keyword
+      - ' has the contents split into several files.'
+    figure:
+      alt:
+        ja: バイブコーディング：AIと作品を共有しよう：SB3：作品を1ファイルにまとめる、作品フォルダ：内容をファイルに分ける
+        en: 'Vibe coding: Share your project with an AI. SB3: the project in one file. Project folder: split into files'
+      caption:
+        ja: AIと作品を共有しよう
+        en: Share your project with an AI
+  feature-02:
+    ja: project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があるよ。
+    en: project.source.json has the project data, assets has the images and sounds, and sb3-source.json has the information for exporting an SB3.
+  feature-03:
+    ja: Editorでブロックを動かしても、保存する前は未保存の編集なんだね。外のフォルダに保存した内容とは違うことがある。
+    en: So even if I move blocks in the Editor, those are unsaved edits until I save. They can differ from what's in the folder outside.
+  feature-04:
+    ja: ブラウザ内のOPFSは、ブラウザが管理する保存領域。ローカルフォルダやcloneしたGitリポジトリとは同じ場所じゃないよ。
+    en: OPFS, inside the browser, is storage that the browser manages. It isn't the same place as a local folder or a cloned Git repository.
+  feature-05:
+    ja: AIを開くだけで、その領域を読めると思っていたよ。
+    en: I thought an AI could read it as soon as I opened the AI.
+  feature-06:
+    ja: 使いたいAIや環境の利用条件、実際に許可されたアクセス先を確認してね。作品フォルダの場所や権限を勝手に広げない。
+    en: Check the terms of the AI and the environment you want to use, and what you've actually allowed it to access. Don't widen the project folder's location or its permissions without asking.
+  feature-07:
+    ja: パスワードや秘密は渡さない。それに公開やGitHubの更新まで許可する必要はないよね。
+    en: I won't hand over passwords or secrets. And there's no need to allow publishing or updating GitHub as well, right?
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。
+    en: The block here that sets the number of stars to 5 is just a sample. Open the lesson and the practice project separately. Copy base from source-folders.zip. Look at the table of what each environment can do, and choose the fixed materials or a real AI. For a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit.
+  practice-02:
+    ja: 練習作品を停止して、編集を保存する。未保存やコミットしていない変更を確認し、AIとの同時書き込みを避けよう。
+    en: I'll stop the practice project and save my edits. I'll check for unsaved or uncommitted changes, so the AI and I don't write at the same time.
+  practice-03:
+    ja: 依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。
+    en: 'The request is: "Change only the block for moving right, from 5 to 8. Don''t change anything else. Explain what you changed. Don''t sync, publish or merge." You can also try it this time with the fixed change B, speed-8.'
+    figure:
+      alt:
+        ja: 基準版のプレイヤーの、右向き矢印キーが押されたときの台本。もし演出中が0かつ状態がプレイ中なら、x座標を5ずつ変える。この「x座標を5ずつ変える」が赤い枠で囲まれています。
+        en: The right arrow script of the player in the base version. If busy is 0 and state is playing, it changes x by 5. This "change x by 5" has a red frame.
+      caption:
+        ja: 変えてよいのは右移動の「x座標を5ずつ変える」だけ（赤い枠）
+        en: The only thing that may change is "change x by 5" for moving right (red frame)
+  practice-04:
+    ja: 外からの変更を試すなら、停止・保存済みのAへspeed-8のproject.source.jsonだけをコピー。書き込み終了後、変更反映や「外部変更を確認」を観察しよう。
+    en: To try a change from outside, copy only project.source.json from speed-8 into A, which is stopped and saved. After it's written, watch how the change comes in, or use "Check for External Changes".
+  practice-05:
+    ja: Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。
+    en: In B, sometimes only moving right is updated to 8 steps. Without reloading everything, check that right moves 8, the other directions 5, and there are still 5 stars.
+    figure:
+      alt:
+        ja: 左は開始位置-210から右矢印を1回押した後で、x座標は-202。右は続けて左矢印を1回押した後で、-207。星はどちらも五つ。
+        en: On the left, after pressing the right arrow once from the starting position of -210, the x position is -202. On the right, after then pressing the left arrow once, it is -207. There are five stars in both.
+      caption:
+        ja: 反映後のB：右は8歩、左は5歩、星は5個のまま
+        en: 'B after the change came in: right moves 8 steps, left moves 5, and there are still 5 stars'
+  practice-06:
+    ja: Cは競合の練習専用コピーだよ。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーする。何が失われそうかな？
+    en: C is a copy just for practicing conflicts. I change B's 8 steps to the right to 9 in the Editor, don't save, and copy only project.source.json from six-stars in from outside. What do you think I could lose?
+  practice-07:
+    ja: 外部変更の通知から「比較して選ぶ…」が利用できれば、両方を見よう。Editorの未保存の9歩を残したまま、ここで止めるよ。上書きや破棄はしない。
+    en: If the notice about external changes offers "Compare and Choose…", let's look at both. Keep your unsaved 9 steps in the Editor, and stop here. Don't overwrite or discard anything.
+  practice-08:
+    ja: DではCと別の、停止・保存済みの新しいbaseコピーを使う。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になるよ。
+    en: For D, I use a new copy of base, separate from C, that's stopped and saved. When I copy in only project.source.json from six-stars, a star sprite is added, so the whole project has to be reloaded.
+  practice-09:
+    ja: Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。
+    en: In D, use "Reload Whole Project" and check that the stars go from 5 to 6. Don't close this lesson tab. If you only used the fixed materials, record that you didn't do it on a real machine.
+    figure:
+      alt:
+        ja: 左は再読み込みの前で、星が五つ。右は再読み込みして開始した後で、星が六つ、星の目標数は6。
+        en: On the left, before reloading, there are five stars. On the right, after reloading and starting, there are six stars and the star goal is 6.
+      caption:
+        ja: 再読み込みの前と後：星が5個から6個になる
+        en: 'Before and after reloading: the stars go from 5 to 6'
+  more-01:
+    ja: 同じ作品を同時に直さず、どちらがいつ変更するか決めると安心だね。
+    en: It's safer to agree on who changes what and when, instead of fixing the same project at the same time.
+  more-02:
+    ja: 問題。Editorで未保存の編集がある状態で、AIがフォルダを書き換えたらすぐ上書きしていい？
+    en: Question. There are unsaved edits in the Editor, and the AI rewrites the folder. Is it OK to overwrite straight away?
+  more-03:
+    ja: だめだね。未保存編集を保護して差分を比べる。保存・停止・対象の確認ができるまで外での変更を行わない。
+    en: No. Protect the unsaved edits and compare the differences. Don't make changes from outside until you've saved, stopped and checked the target.
+  more-04:
+    ja: OPFSが外部AIから直接読めるとも決めつけないでね。対応した連携か、許可された練習コピーか、固定資料を使おう。
+    en: And don't assume an outside AI can read OPFS directly. Use a supported connection, a practice copy you've allowed, or the fixed materials.
+  more-05:
+    ja: 今回のB、C、Dでは何が起きたか、どの操作が実際にできて、どれを資料で確かめたかを分けて記録しよう。
+    en: Let's write down what happened in B, C and D, keeping apart what we really did and what we checked in the materials.

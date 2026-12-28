@@ -1,0 +1,396 @@
+# 講座トップ・会話ガイド・環境表・実AI導入ガイドの英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: ：
+    en: ': '
+  - ja: 実AIで実習する（Codex / Claude Code）
+    en: Practice with a real AI (Codex / Claude Code)
+  - ja: '{open}共通の実AI導入ガイド（別タブ）{close}を先に確認してください。実AIを利用できない場合は、上の固定資料で学べます。'
+    en: First read the {open}shared real-AI setup guide (in another tab){close}. If you can't use a real AI, you can learn with the fixed materials above.
+  - ja: 開始作品：
+    en: 'Starting project: '
+  - ja: AIに送る内容は上の「指示の例」を参照してください。
+    en: For what to send to the AI, see "Example request" above.
+  - ja: 実AIとEditorの操作
+    en: Using the real AI and the Editor
+  - ja: 確認すること
+    en: What to check
+  - ja: 困ったとき：
+    en: 'If you''re stuck: '
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 　目安：
+    en: '  Time: '
+  - ja: Plus Editorで講座を開く
+    en: Open the course in Plus Editor
+  - ja: この教材を別の形で利用する
+    en: Other ways to use this material
+  - ja: 作品を保存（SB3）
+    en: Save the project (SB3)
+  - ja: 会話ガイド
+    en: Conversation guide
+  - ja: DSL台本
+    en: DSL script
+  - ja: 講座と練習作品は別のタブで開いてください。会話を進めても実技は完了しません。
+    en: 'Open the course and the practice projects in separate tabs. Going through the conversation doesn''t complete the practice. '
+  - ja: 練習用作品一覧（別タブ）
+    en: Practice projects (another tab)
+  - ja: 環境別能力表（別タブ）
+    en: What each environment can do (another tab)
+  - ja: 実習（認証不要の固定資料・基本手順）
+    en: Practice (fixed materials with no sign-in, basic steps)
+  - ja: 実AIで実習する
+    en: Practice with a real AI
+  - ja: 共通の実AI導入ガイド
+    en: Shared real-AI setup guide
+  - ja: DS-930：参照箇所と問い
+    en: 'DS-930: sections to read and questions'
+  - ja: 開始条件：
+    en: 'Before you start: '
+  - ja: 到達目標：
+    en: 'Goal: '
+  - ja: 指示の例（固定例・実AIは任意）
+    en: Example request (a fixed example; a real AI is optional)
+  - ja: 期待する結果
+    en: Expected result
+  - ja: 操作・観察
+    en: Do and observe
+  - ja: 確認条件
+    en: What to check
+  - ja: 自分で確かめる課題
+    en: Check it yourself
+  - ja: 代替：
+    en: 'Alternative: '
+  - ja: この単元の図解をまとめて見る
+    en: See all the diagrams for this unit
+  - ja: 会話を読む（台本から生成）
+    en: Read the conversation (generated from the script)
+  - ja: 単元間の移動
+    en: Move between units
+  - ja: ← 前の単元
+    en: ← Previous unit
+  - ja: 図解目次に戻る
+    en: Back to the diagram index
+  - ja: 次の単元 →
+    en: Next unit →
+  - ja: 振り返り・確認票 →
+    en: Review and record sheet →
+  - ja: 星集めゲームを題材に、AIへの指示、試行錯誤、仕様、レビュー、復元、テストを学びます。AI・GitHubのアカウントなしでも固定例と独立作品で学習できます。実AIや送信は許可済みの環境でのみ行います。
+    en: With a star-collecting game as the example, you learn about requests to an AI, trial and error, specifications, reviews, restoring and testing. You can learn from fixed examples and separate projects without an AI or GitHub account. Use a real AI or send anything only in an environment where it's allowed.
+  - ja: ステージをクリックして会話を進めます。Spaceキーで一時停止と再生を切り替え、左右キーで発話、上下キーで場面を移動できます。「解説」から、この単元の4種類の図解を見比べられます。Plus Editorで復元を試すときは、別のタブで練習用の作品を開いてください。
+    en: Click the stage to go through the conversation. Space pauses and resumes, the left and right arrow keys move by line, and the up and down arrow keys move by scene. From "Diagrams" you can compare the four kinds of diagram for the unit. When you try restoring in Plus Editor, open the practice project in another tab.
+  - ja: DS-930の問い
+    en: DS-930 questions
+  - ja: 全15単元の通し版を開く
+    en: Open all 15 units as one project
+  - ja: 通し版SB3
+    en: All units in one SB3
+  - ja: '{title}（横にスクロール可能）'
+    en: '{title} (scrolls sideways)'
+  - ja: 環境と権限
+    en: Environments and permissions
+  - ja: 環境別能力表・GitHub操作別の条件・検証範囲を見る
+    en: See what each environment can do, the conditions for each GitHub operation, and what was checked
+  - ja: 確認日：
+    en: 'Checked on: '
+  - ja: 講座目次
+    en: Course contents
+  - ja: 単元一覧
+    en: Units
+  - ja: 練習作品
+    en: Practice projects
+  - ja: 作品の保存・編集環境
+    en: Where you save and edit projects
+  - ja: 環境ごとの対応と確認状況
+    en: Support and check status by environment
+  - ja: 環境
+    en: Environment
+  - ja: 利用条件
+    en: What you need
+  - ja: 作品の保存・操作
+    en: Saving and using projects
+  - ja: 外部AI・CLI連携
+    en: Working with outside AIs and CLIs
+  - ja: 今回の確認状況
+    en: What was checked this time
+  - ja: GitHub接続と操作ごとの権限
+    en: Connecting to GitHub, and the permission each operation needs
+  - ja: 対象リポジトリへの接続なし／あり
+    en: With and without a connection to the target repository
+  - ja: 操作
+    en: Operation
+  - ja: 接続なし
+    en: Without a connection
+  - ja: 接続あり・必要な許可
+    en: With a connection, and the permission needed
+  - ja: 安全に使うための条件
+    en: Conditions for using it safely
+  - ja: 検証範囲と未確認事項
+    en: What was checked, and what wasn't
+  - ja: 参照した機能ガイド・実測記録
+    en: Feature guides and measurement records used
+  - ja: 講座トップ
+    en: Course home
+  - ja: 各単元の実AI手順
+    en: Real-AI steps for each unit
+  - ja: 環境別能力表
+    en: What each environment can do
+  - ja: どちらか一方を選ぶ
+    en: Choose one of these
+  - ja: 公式導入資料の確認日：{date}。導入・認証・許可の表示は製品や版に従ってください。
+    en: 'Official setup documents checked on: {date}. The screens for installing, signing in and permissions depend on the product and version.'
+  - ja: '{name} の公式導入ガイド'
+    en: Official setup guide for {name}
+  - ja: ：起動 {command}、作業ルール {rule}
+    en: ': start with {command}, work rules in {rule}'
+  - ja: 既存の機能ガイド
+    en: Existing feature guides
+  - ja: 単元別の実AI手順
+    en: Real-AI steps by unit
+  - ja: 文字の目次
+    en: Text contents
+  - ja: 実AI導入ガイド
+    en: Real-AI setup guide
+  - ja: 学習記録・試用評価票（Markdown）
+    en: Learning record and trial evaluation sheet (Markdown)
+  - ja: 使い方
+    en: How to use this course
+  - ja: 講座トップに戻る
+    en: Back to the course home
+  - ja: 全15単元の会話・実習・図解
+    en: Conversations, practice and diagrams for all 15 units
+  - ja: 学習記録・試用評価票
+    en: Learning record and trial evaluation sheet
+  - ja: プラ（講座）
+    en: Pura (course)
+  - ja: モコ（講座）
+    en: Moko (course)
+  - ja: 講座：星の個数のコード例（実習は別作品）
+    en: 'Course: sample code for the number of stars (practice uses separate projects)'
+  - ja: 星
+    en: star
+  - ja: 星の個数（例）
+    en: number of stars (example)
+  - ja: 環境別能力表：作品・AI・GitHubを安全につなぐ
+    en: 'What each environment can do: connect projects, AIs and GitHub safely'
+  - ja: 教材は認証なしでも全15単元を学べます。製品の対応仕様と、今回実際に確かめた操作は別です。外部AIの起動は作品へのアクセス許可ではなく、GitHubへの接続は送信の承認ではありません。
+    en: You can study all 15 units without signing in to anything. What a product supports and what we really checked this time are different things. Starting an outside AI doesn't give it access to your project, and connecting to GitHub isn't approval to send anything.
+  - ja: 教材Pages・固定資料
+    en: Course Pages and fixed materials
+  - ja: 閲覧できるブラウザー。AI・GitHubアカウント不要。
+    en: A browser that can show them. No AI or GitHub account needed.
+  - ja: 独立SB3をダウンロード・対応Editorで実行。固定対話・差分・模擬PR・図解。
+    en: Download the separate SB3s and run them in a supported Editor. Fixed conversations, differences, a mock PR and diagrams.
+  - ja: 展開した練習コピーを別ツールに渡す場合のみ。資料の閲覧だけでは実AIも実Gitも動かない。
+    en: Only when you hand an unzipped practice copy to another tool. Just reading the materials runs no real AI and no real Git.
+  - ja: 確認済：全15単元の固定資料、生成物とVM試験。実AI利用・送信の証拠ではない。
+    en: 'Checked: the fixed materials of all 15 units, the generated files and VM tests. This isn''t evidence of using a real AI or sending anything.'
+  - ja: Web・端末の作品フォルダ
+    en: 'Web: a project folder on your device'
+  - ja: File System Access対応のChrome/Edge等。端末のフォルダ選択・読み書き許可が必要。Safari/Firefoxは公式ガイド上この経路を選べない。
+    en: Chrome, Edge and others that support File System Access. You need to choose a folder on the device and allow reading and writing. According to the official guide, Safari and Firefox can't take this route.
+  - ja: SB3-toolchain v1形式の作品フォルダを開く・保存。通常の.gitディレクトリがあれば、対応EditorのローカルGitを利用。
+    en: Open and save project folders in the SB3-toolchain v1 format. If there's an ordinary .git directory, a supported Editor uses local Git.
+  - ja: 保存・停止後、明示許可した使い捨てフォルダを外部CLI／AIと共有。外部変更を確認し、部分反映／全体再読込／未保存競合の保護を行う。
+    en: After saving and stopping, share a disposable folder you've explicitly allowed with an outside CLI or AI. Check for external changes; changes may load in part, need a full reload, or be held back to protect unsaved edits.
+  - ja: 確認済：Linux上のChromiumで実ディレクトリハンドルを利用し外部変更・再読込・復元・競合保護を検証。Windows/macOS/Edgeの物理端末は未確認。
+    en: 'Checked: external changes, reloading, restoring and conflict protection with a real directory handle in Chromium on Linux. Not checked: physical devices with Windows, macOS or Edge.'
+  - ja: Web・ブラウザー内の作品フォルダ（OPFS）
+    en: 'Web: a project folder in the browser (OPFS)'
+  - ja: ブラウザーが管理する保存領域。同一ブラウザープロファイル・同一origin（scheme、host、port）内。Chrome/Edgeでも選択可、端末フォルダ不可のSafari/Firefoxではこちらを使用。
+    en: Storage managed by the browser, within the same browser profile and the same origin (scheme, host and port). You can choose it in Chrome and Edge, too. Use this in Safari and Firefox, which can't use folders on the device.
+  - ja: 保存後、「ファイル」→「別の場所から開く」→「ブラウザーに保存したフォルダを開く…」。一覧で作品名を押して詳細を展開し、「開く」または「ZIPで書き出す」を選ぶ。SB3は作品を開き、「Save a Copy of the Project…」（作品のコピーを保存）で「SB3 file」を選んで保存する。
+    en: After saving, choose "File" → "Open from Another Location" → "Open Folder Saved in This Browser…". Press the project name in the list to show the details, and choose "Open" or "Export ZIP". For an SB3, open the project, choose "Save a Copy of the Project…", and save it as "SB3 file".
+  - ja: 通常の外部CLI／AIはOPFSを直接読むことができない。ZIPを明示出力し、別の練習フォルダへ展開して許可する。OPFSはサイトデータの消去等で失われ得るのでバックアップする。
+    en: An ordinary outside CLI or AI can't read OPFS directly. Export a ZIP yourself, unzip it into a separate practice folder, and allow access to that. OPFS can be lost, for example when site data is cleared, so keep a backup.
+  - ja: 確認済：Linux上のChromiumで保存・同一origin再オープン・実ZIP出力（展開後CLI check成功）・別contextとの分離。SB3は保存先選択APIのない場合のダウンロード経路で出力し、CLI import/check成功。ネイティブ保存先選択ダイアログとSafari/Firefoxの物理端末は未確認。
+    en: 'Checked: saving, opening again on the same origin, real ZIP output (the CLI check passed after unzipping) and separation from another context, in Chromium on Linux. The SB3 was exported through the download route used when there''s no API for choosing where to save, and CLI import and check passed. Not checked: the native save dialog, and physical devices with Safari or Firefox.'
+  - ja: Web・ローカル補助プロセス連携
+    en: 'Web: with a local helper process'
+  - ja: 対応する補助プロセスとそのURLで開いたEditor。通常配信サイトのOPFSとは保存領域が異なる。
+    en: A supported helper process, and the Editor opened at its URL. Its storage is separate from the OPFS of the ordinary site.
+  - ja: 公式ガイドでは、対応環境のファイルタブに「VSCodeで編集」が提供される。ローカル連携がなければ無効。
+    en: According to the official guide, "Edit in VSCode" is offered on the file tab in supported environments. Without the local helper, it's disabled.
+  - ja: 「VSCodeで編集」は許可した作業コピーを開く経路。取り込むか破棄するかを人が選び、必要なら元の作品へ保存。AIサービス起動とは別。
+    en: '"Edit in VSCode" is a route that opens the working copy you allowed. A person chooses whether to take in or discard the changes, and saves them to the original project if needed. It''s separate from starting an AI service.'
+  - ja: 仕様照合のみ：補助プロセスの実際の接続・許可・編集は未確認。
+    en: 'Compared with the specification only. Not checked: actually connecting to, allowing and editing with the helper process.'
+  - ja: 対応するDesktop本体・同梱Editorを使用。配布版のビルド情報・操作の利用可否を確認。
+    en: Use a supported Desktop app and the Editor that comes with it. Check the build information of your version and which operations are available.
+  - ja: 対応版で端末の作品フォルダを開く・保存し、ローカルGitを利用。
+    en: In a supported version, open and save project folders on the device, and use local Git.
+  - ja: 端末上の許可済み練習フォルダを外部CLI／AIと共有。GitHub接続方式は対応ビルドのGitHub App、fine-grained PAT、Git credential helper等に依存。
+    en: 'Share an allowed practice folder on the device with an outside CLI or AI. How it connects to GitHub depends on the build: a GitHub App, a fine-grained PAT, a Git credential helper and so on.'
+  - ja: 仕様照合のみ：Desktop本体・Windows/macOSの物理端末・認証方式は未確認。
+    en: 'Compared with the specification only. Not checked: the Desktop app itself, physical Windows and macOS devices, and ways to sign in.'
+  - ja: 端末のCLI・コーディングAI
+    en: A CLI or coding AI on your device
+  - ja: 展開した練習フォルダ、必要なNode.js/Git/固定版sb3-toolchain。AIの実サービス利用は別途アカウント・規約・費用・アクセス許可を確認。
+    en: An unzipped practice folder, and the Node.js, Git and fixed version of sb3-toolchain it needs. To use a real AI service, check the account, terms, costs and access permissions separately.
+  - ja: SB3の展開・検査・再生成、通常のcloneやローカルGitに対応。外部ツールでの作業はEditorのGitHub接続を必須としない。
+    en: Unpacks, checks and rebuilds SB3s, and works with ordinary clones and local Git. Working in an outside tool doesn't require the Editor to be connected to GitHub.
+  - ja: AGENTS.md / CLAUDE.mdの許可範囲でproject.source.json等を変更。check/buildの結果・差分・実行結果を確認。CLIのGit認証やGitHubへの送信は別承認。
+    en: Changes project.source.json and other files within what AGENTS.md / CLAUDE.md allow. Check the results of check and build, the differences and how it runs. Signing in to Git from the CLI and sending to GitHub need separate approval.
+  - ja: 確認済：Linux/Node.jsの固定版検査・再生成、ローカルGitと実AIエージェントで限定編集。個別AIサービスの認証・許可UI・料金は未確認。
+    en: 'Checked: checking and rebuilding with the fixed version on Linux with Node.js, and limited edits with local Git and a real AI agent. Not checked: the sign-in, permission screens and prices of individual AI services.'
+  - ja: ローカルGit・差分・履歴・復元
+    en: 'Local Git: differences, history and restoring'
+  - ja: 対応Editorの通常の.git付き作品フォルダ、またはローカルGitで実施可能。ローカル記録者・明示承認を確認。
+    en: You can do this with a project folder that has an ordinary .git in a supported Editor, or with local Git. Check the local author, and approve it explicitly.
+  - ja: GitHub接続は不要。リモートを変更する操作とは別。
+    en: No GitHub connection needed. It's separate from operations that change a remote.
+  - ja: 確認済：専用fixtureで履歴復元、取消、未保存・未コミット拒否、対象外の保持。
+    en: 'Checked, with a dedicated fixture: restoring from the history, canceling, refusing when there are unsaved or uncommitted changes, and leaving everything else as it was.'
+  - ja: 公開リポジトリのPR一覧・差分閲覧
+    en: Viewing the PR list and differences of a public repository
+  - ja: 対象公開リポジトリを選んでEditorの「マージ」→「PR一覧」→「変更ファイル」。GitHubのFiles changed/Checksや公開APIでも閲覧可能。公開APIの制限・通信状態に依存。
+    en: In the Editor, choose the public repository, then "Merge" → "Pull requests" → "Files changed". You can also view them in Files changed and Checks on GitHub, or with the public API. This depends on the limits of the public API and on your connection.
+  - ja: 閲覧のための書込許可は不要。CI状態は取得できる場合だけ確認。比較枠の「確認済み」は端末のブラウザー内の進捗印であり、GitHubへのレビュー送信ではない。
+    en: You don't need write permission to view. Check the CI state only when it can be read. "Reviewed" in the comparison view is a progress mark kept in the browser on your device. It doesn't send a review to GitHub.
+  - ja: 確認済：既存公開練習PRを未接続の公開Editorで一覧取得し、project.source.jsonのブロック差分表示まで確認。公開APIでも実差分・CI結果を取得。GitHubへのレビュー送信は未実施。
+    en: 'Checked: listing an existing public practice PR in the public Editor without a connection, up to showing the block differences of project.source.json. The real differences and CI results were also read through the public API. Not done: sending a review to GitHub.'
+  - ja: 非公開PR・比較したPR版の起動
+    en: Private PRs, and starting the PR version being compared
+  - ja: 非公開PRは閲覧不可。公開PRのSB3を利用できる場合は、GitHubのChecks等で取得できる成果物を別タブで開く。
+    en: You can't view private PRs. If a public PR has an SB3 you can use, open the artifact you get from Checks on GitHub in another tab.
+  - ja: 対象リポジトリの読取権限を得た接続が必要。比較したPR版の起動は接続・対応作品フォルダ・安全な作業状態を確かめる。
+    en: You need a connection with read permission for the repository. Before starting the PR version being compared, check the connection, that the project folder is supported, and that your work is in a safe state.
+  - ja: 仕様照合のみ：認証付き非公開PR、比較版の起動は未確認。
+    en: 'Compared with the specification only. Not checked: private PRs with sign-in, and starting the version being compared.'
+  - ja: リモート取得・fetch・pull
+    en: 'Getting a remote: fetch and pull'
+  - ja: Editorの対象リポジトリ未接続では同期不可。許可された通常のclone等を外部Gitで準備する経路は別。
+    en: The Editor can't sync without a connection to the repository. Preparing an ordinary clone with outside Git, where that's allowed, is a separate route.
+  - ja: 接続先を設定したWeb版または対応Desktopの必要な読取権限。pullの前に保存・停止と作業状態を確認し、必要なら作品を再読込。
+    en: The read permission needed, in a Web version with a connection set up or a supported Desktop. Before a pull, check that the project is saved and stopped, check the state of your work, and reload the project if needed.
+  - ja: 仕様照合のみ：認証付きの取得・fetch・pullは未確認。
+    en: 'Compared with the specification only. Not checked: getting, fetching and pulling with sign-in.'
+  - ja: push・PR作成・レビュー送信
+    en: Pushing, creating a PR and sending a review
+  - ja: Editorで送信不可。固定資料・読取・ローカルレビューで代替。CLI/GitHubの送信にはそのツール側の別の認証・承認が必要。
+    en: The Editor can't send. Use the fixed materials, reading, and local reviews instead. Sending with a CLI or on GitHub needs separate sign-in and approval in that tool.
+  - ja: 書込可能な接続（push許可・対象リポジトリ権限等）を確認。レビュー送信には送信許可と接続先のレビューAPI・権限も必要。送信前に差分・対象・内容を人が確認。
+    en: Check that the connection can write (push permission, permission for the repository and so on). Sending a review also needs permission to send, and the review API and permission at the other end. Before sending, a person checks the differences, the target and the contents.
+  - ja: 未実施：外部の認証・送信、実PR作成・レビュー・CIの新規実行。
+    en: 'Not done: signing in and sending outside, and creating a real PR, a review or a new CI run.'
+  - ja: マージ・タグ・公開・リリース
+    en: Merging, tagging, publishing and releasing
+  - ja: Editorでリモート操作不可。ローカルで採否判断を記録する。
+    en: Remote operations aren't possible in the Editor. Record your decision to accept or not locally.
+  - ja: 対象ブランチ・権限・必要な検査とレビューを確認。EditorのPRマージはスカッシュ。マージ、公開、リリースはそれぞれ人の個別承認が必要。
+    en: Check the target branch, the permissions, and the checks and reviews needed. The Editor merges PRs by squashing. Merging, publishing and releasing each need separate approval from a person.
+  - ja: 未実施：リモートへのマージ・公開・リリース。
+    en: 'Not done: merging, publishing or releasing to a remote.'
+  - ja: 使い捨ての練習コピーを使用し、保存・停止・未コミット変更の確認後に外部編集する。競合は勝手に解決しない。利用年齢、学校の規則、サービス規約、費用、秘密情報に配慮する。
+    en: Use a disposable practice copy, and edit it from outside only after saving, stopping and checking for uncommitted changes. Don't settle conflicts without asking. Take care with age limits, school rules, terms of service, costs and secrets.
+  - ja: 通常の作品フォルダ／cloneを使う。Editorの公式ガイドでは git worktree で追加した作業ツリー、submodule、symlink は非対応。ブラウザーから実行権限の変更を確認することもできない。CLIだけで可能な操作をEditorの対応と混同しない。
+    en: Use an ordinary project folder or clone. According to the official guide of the Editor, working trees added with git worktree, submodules and symlinks aren't supported. You can't check changes to execute permission from a browser either. Don't mistake something only the CLI can do for something the Editor supports.
+  - ja: 認証の要否は配信がPagesかどうかだけでは決まらない。対象リポジトリへの接続、Web版の接続先設定、Desktopの同梱版、GitHub側と操作ごとの権限を確認。ローカルのコミット記録者はGitHubログインではない。
+    en: Whether you need to sign in doesn't depend only on whether it's served from Pages. Check the connection to the repository, the connection set up in the Web version, the version that comes with Desktop, and the permission on GitHub and for each operation. The local commit author isn't a GitHub login.
+  - ja: Project Folder Starterの初期化（init）とGitHubへのリポジトリ作成・push（publish）は別コマンド。publishは既定で非公開リポジトリを作るが、ghの認証や権限、明示承認が必要。練習に送信・公開は不要。
+    en: In Project Folder Starter, setting up (init) and creating and pushing a GitHub repository (publish) are separate commands. publish creates a private repository by default, but it needs gh to be signed in, permission, and explicit approval. The practice needs no sending or publishing.
+  - ja: 実測範囲はLinux上のヘッドレスChromiumとローカルNode.js/Git、Scratch VMを用いた使い捨てコピー。VMの接触・時計・音声は制御入力であり物理操作・実音の検査ではない。他OS・ブラウザー・Desktop、個別AI認証、アクセス許可／拒否、GitHubの書込・レビュー送信、学習者の試用は未実施。実際に操作できなければ固定資料を使い、模擬・実施・未実施を分けて記録する。
+    en: 'We measured only on Linux, with headless Chromium, local Node.js and Git, and disposable copies in the Scratch VM. Touching, the clock and sound in the VM were controlled input, not checks of physical use or real sound. Not done: other operating systems, browsers and Desktop, signing in to individual AIs, allowing or refusing access, writing or sending reviews to GitHub, and trials with learners. If you can''t really do something, use the fixed materials, and record mock, done and not done separately.'
+  - ja: Plus Editor公式ガイド：作品フォルダ・ローカルGit・PR比較・接続
+    en: 'Plus Editor official guide: project folders, local Git, comparing PRs and connecting'
+  - ja: Plus Editor公式ガイド：GitHubによる作品開発・AI連携
+    en: 'Plus Editor official guide: making projects with GitHub, and working with AI'
+  - ja: Project Folder Starter：展開・初期化・公開の区別
+    en: 'Project Folder Starter: the difference between unpacking, setting up and publishing'
+  - ja: sb3-toolchain：検査・再生成
+    en: 'sb3-toolchain: checking and rebuilding'
+  - ja: 講座#21の認証不要検証記録
+    en: 'Check record without sign-in, course #21 (in Japanese)'
+  - ja: '公開練習PR #1（閲覧のみ）'
+    en: 'Public practice PR #1 (view only, in Japanese)'
+  - ja: 実AIで実習する ― Codex / Claude Code
+    en: 'Practice with a real AI: Codex / Claude Code'
+  - ja: Plus EditorとAIが同じ端末上の作品フォルダを使います。人がEditorで作品の動作を確かめ、AIには指定した変更や検査を任せます。GitHubに送信しなくても実習できます。利用できないときは各単元の固定資料で学べます。
+    en: Plus Editor and the AI use the same project folder on one device. A person checks how the project behaves in the Editor, and leaves the named changes and checks to the AI. You can practice without sending anything to GitHub. If you can't use one, learn with the fixed materials of each unit.
+  - ja: CLAUDE.md（同梱のAGENTS.mdを参照）
+    en: CLAUDE.md (points to the AGENTS.md that comes with it)
+  - ja: 1. 練習フォルダを用意する
+    en: 1. Prepare a practice folder
+  - ja: 練習作品一覧のsource-folders.zipをダウンロードして展開し、単元が指定する作品名のフォルダ（最初はbase）を別名の使い捨てコピーにする。履歴を使う単元では指定の履歴ZIPを別に展開する。
+    en: Download source-folders.zip from the list of practice projects and unzip it. Copy the folder with the project name given in the unit (base at first) to a disposable copy with another name. For units that use a history, unzip the history ZIP given there separately.
+  - ja: コピーの直下にproject.source.json、sb3-source.json、assets、AGENTS.md、CLAUDE.mdがあることを確認する。ZIP全体の展開先ではなく、個別作品のフォルダを選ぶ。
+    en: Check that project.source.json, sb3-source.json, assets, AGENTS.md and CLAUDE.md are directly inside the copy. Choose the folder of the one project, not the place where you unzipped the whole ZIP.
+  - ja: 自分のSB3から準備する場合はProject Folder StarterのREADMEに従う（例：npx @kubohiroya/turbowarp-plus-project-folder-starter@0.4.10 init ./base.sb3 --dir my-vibe-practice）。実習では準備済みコピーで十分。initはローカル作品フォルダを作る操作で、生成されたルール・検査版を利用する。publish（リモート作成・送信）は別の操作で、前半では不要。Gitの記録者が必要なときは練習コピー内だけで設定する。
+    en: 'To start from your own SB3, follow the README of Project Folder Starter (for example: npx @kubohiroya/turbowarp-plus-project-folder-starter@0.4.10 init ./base.sb3 --dir my-vibe-practice). For the practice, the prepared copy is enough. init makes a local project folder, and you use the rules and the checking version it creates. publish, which creates a remote and sends to it, is a separate operation and isn''t needed in the first half. If you need a Git author, set it only inside the practice copy.'
+  - ja: 講座を開いたタブは残し、別のPlus Editorタブの「ファイル」→「別の場所から開く」→「フォルダを開く…」でコピーを開く。開始状態を試し、実行を停止して「プロジェクトを保存」する。
+    en: Leave the course tab open. In another Plus Editor tab, open the copy with "File" → "Open from Another Location" → "Open Folder…". Try the starting state, stop the project, and choose "Save Project".
+  - ja: 2. AIを起動して同じフォルダを指定する
+    en: 2. Start the AI and give it the same folder
+  - ja: 上の公式導入ガイドに従い、利用が許可された端末にどちらか一方を導入する。初回の認証は自分の端末で行う。年齢・学校の規則・料金や情報の送信条件を確認し、教材にパスワードやトークンを入力しない。
+    en: Following the official setup guides above, install one of them on a device where you're allowed to use it. Sign in the first time on your own device. Check the age limit, school rules, prices and what information is sent, and never type a password or token into the course.
+  - ja: ターミナルで練習コピーを作業先にする。たとえばフォルダの実際の絶対パスを引用符で囲んで cd "作品フォルダの絶対パス" と入力し、Codexなら codex、Claude Codeなら claude を起動する。既に使っているローカル対応アプリなら同じフォルダを選択する。
+    en: In a terminal, make the practice copy the place you work in. For example, put the real absolute path of the folder in quotes and type cd "absolute path of the project folder", then start codex for Codex or claude for Claude Code. If you already use a local app that supports this, choose the same folder.
+  - ja: AIに「作業中のフォルダと作業ルールを確認してください。まだファイルは変更しないでください」と伝える。表示された場所がEditorで開いたコピーと一致し、同梱ルールを参照したか確認する。必要な範囲だけアクセスを許可し、別フォルダや秘密へのアクセスは許可しない。サービスを開くだけではフォルダの権限は付かない。 Editorの「AI エージェント」メニューは外部サービスを開く入口であり、ローカルCLIの作業先を設定する機能ではない。
+    en: Tell the AI, "Check the folder you're working in and the work rules. Don't change any files yet." Check that the place shown matches the copy you opened in the Editor, and that it read the rules that come with it. Allow access only as far as needed, and don't allow access to other folders or secrets. Just opening the service doesn't give it permission for the folder. The "AI agents" menu of the Editor is a way to open outside services. It doesn't set where a local CLI works.
+  - ja: 3. 指示して、変更を取り込む
+    en: 3. Make a request and take in the change
+  - ja: Editorで保存・停止済み、未保存の編集がないことをAIに伝え、単元の「指示の例」を送る。書込を許可するのは指定した練習コピーだけ。素材の追加・削除は人がEditorで行って保存し、必要な変更をAIに依頼する。
+    en: Tell the AI that the project is saved and stopped in the Editor and has no unsaved edits, and send the "Example request" of the unit. Allow writing only to the named practice copy. A person adds and removes assets in the Editor and saves, and then asks the AI for the changes needed.
+  - ja: AIが実際にファイルを編集したか、どのファイルを変えたか、何を確認したかを尋ねる。AGENTS.mdに沿った固定版sb3-toolchainのcheckや必要なbuildはAIに任せる。実行や初回パッケージ取得等の承認は必要な範囲で個別に行う。AIの回答だけでは変更や検査の成功を意味しない。
+    en: Ask whether the AI really edited files, which files it changed, and what it checked. Leave check with the fixed version of sb3-toolchain, following AGENTS.md, and build if needed, to the AI. Approve running commands, getting a package the first time and so on one by one, only as needed. The AI's answer alone doesn't mean that a change or a check succeeded.
+  - ja: AIの書き込みが終わってからEditorの「外部変更あり」通知を確認する。必要なら「ファイル」→「外部変更を確認」。数値などは部分反映される場合があり、構造変更では「作品全体を再読み込み」を選ぶ。
+    en: When the AI has finished writing, look for the "External changes detected." notice in the Editor. If needed, choose "File" → "Check for External Changes". Values and the like may load in part. For changes to the structure, choose "Reload Whole Project".
+  - ja: Git対応のコピーなら差分・履歴をEditorで確認し、そうでなければ変更前の別コピーとブロックを比較する。緑の旗で実行し、単元の期待条件を確かめる。検査の成功だけで採用を決めない。
+    en: If the copy has Git, look at the differences and history in the Editor. If not, compare the blocks with a separate copy from before the change. Run it with the green flag, and check the conditions the unit expects. Don't decide to accept it just because the check passed.
+  - ja: 期待通りでなければ症状・手順・維持する条件を伝え直す。再編集前に保存・停止する。変更を記録・送信する操作は別途確認し、commit・push・PR送信・マージ・公開を無断で行わない。
+    en: If it isn't what you expected, ask again with the symptom, the steps and what must stay the same. Save and stop before the next edit. Check separately before recording or sending a change, and never commit, push, send a PR, merge or publish without permission.
+  - ja: 4. うまくいかないとき
+    en: 4. When it doesn't work
+  - ja: AIが別の場所を開いた、編集しない、または許可がない：変更せず止め、正しいコピーと権限を確認する。AIの認証ができなければ固定対話へ切り替える。
+    en: 'The AI opened another place, doesn''t edit, or has no permission: stop without changing anything, and check the right copy and its permissions. If you can''t sign in to the AI, switch to the fixed conversation.'
+  - ja: 未保存編集との競合通知：未保存内容を破棄せず、比較できる場合は比較する。両者の編集を同時に続けず、人が安全な再開方法を選ぶ。
+    en: 'A notice about a conflict with unsaved edits: don''t discard the unsaved contents. Compare them if you can. Don''t keep editing on both sides at once; a person chooses a safe way to continue.'
+  - ja: 変更が反映されない：書き込みが完了したかと作業先を確認し、外部変更を確認する。再読込や再生成が必要な場合は対応機能と版を確認し、できない操作を無理に行わない。
+    en: 'The change doesn''t show up: check that writing has finished and where the AI is working, and check for external changes. If you need to reload or rebuild, check the supported features and the version, and don''t force an operation that isn''t possible.'
+  - ja: OPFS（ブラウザー内保存）の作品は通常の外部AIから直接読めない。環境別能力表の手順でZIPを書き出して端末上へ展開し、別のコピーをAIで編集して、対応Editorで開くか検査済みSB3を読み込む。対応する端末フォルダが開けないときは固定資料へ。
+    en: 'An ordinary outside AI can''t read a project in OPFS (saved in the browser) directly. Follow the steps in the table of what each environment can do: export a ZIP and unzip it on the device, let the AI edit a separate copy, and open it in a supported Editor or load a checked SB3. If you can''t open a folder on the device, use the fixed materials.'
+  - ja: 模擬資料で確かめたこと、実AIで編集できたこと、実施できなかったことを分けて記録する。認証付きAIや物理端末での確認は別途検証する。
+    en: Record separately what you checked with the mock materials, what you edited with a real AI, and what you couldn't do. Checks with an AI that needs sign-in, or on a physical device, are done separately.
+  - ja: Project Folder Starter（日本語）
+    en: Project Folder Starter
+  - ja: Plus Editor：Gitと作品フォルダ
+    en: 'Plus Editor: Git and project folders'
+  - ja: Plus Editor：エージェントへの委任
+    en: 'Plus Editor: Leaving work to an agent'
+  - ja: プラとモコのGit講座
+    en: Git course with Pura and Moko (in Japanese)
+  - ja: Plus Editor：メニューと画面
+    en: 'Plus Editor: Menus and screens'
+  - ja: AI案と手作業の違い、採用の前に動作を確かめる理由を説明する。
+    en: Explain how an AI proposal differs from working by hand, and why you check the behavior before accepting it.
+  - ja: 目的・対象・値・変えない条件・確認方法を含む指示を書き、差分の採否を決める。
+    en: Write a request with the purpose, target, values, what must not change and how to check it, and decide whether to accept the differences.
+  - ja: 症状・期待・フィードバックを分け、音・得点・移動の観察結果を次の指示に反映する。
+    en: Separate the symptom, what you expect and your feedback, and use what you observed about the sound, score and movement in the next request.
+  - ja: 作品フォルダと未保存編集を区別し、保存・停止・外部変更確認・再読み込みの順を説明する。
+    en: 'Tell a project folder from unsaved edits, and explain the order: save, stop, check for external changes, reload.'
+  - ja: 曖昧な要求を完成条件まで具体化し、星取得時の音・拡大・得点と既存条件を検査する。
+    en: Make a vague request specific down to when it's done, and check the sound, growing and score when a star is collected as well as the existing conditions.
+  - ja: 状態と境界条件を表にして、仕様に対応する検査を定義する。
+    en: Put the states and boundary conditions in a table, and define checks that match the specification.
+  - ja: 大きな要求を小さなIssueへ分け、依存と一つずつの合格条件を書く。
+    en: Split a big request into small Issues, and write their dependencies and a passing condition for each one.
+  - ja: 作業範囲・権限・検査・人の承認・秘密保護のルールをまとめる。
+    en: Write up rules for the scope of work, permissions, checks, human approval and keeping secrets.
+  - ja: 差分の事実・採否の理由・修正要求を分けてレビューする。
+    en: Review with the facts in the differences, the reasons for accepting or not, and the request for a fix kept apart.
+  - ja: 正常系・境界・回帰と構造検査の違いを示し、未検査の項目を区別する。
+    en: Show how normal, boundary and regression tests differ from a structure check, and mark what hasn't been checked.
+  - ja: 閲覧・分岐・復元・コミットの違いを説明し、人の確認を経て練習版を扱う。
+    en: Explain the difference between viewing, branching, restoring and committing, and handle the practice version after a person has checked.
+  - ja: 再現・期待・原因仮説・最小修正・再テストを一連の記録にする。
+    en: Keep the reproduction, the expected result, the suspected cause, the smallest fix and the retest as one record.
+  - ja: 同じ基準版から案を分け、観察と基準から採用または保留を判断する。
+    en: Split plans off from the same base version, and decide to accept one or wait, from what you observe and your criteria.
+  - ja: IssueとPRの対応、CI・差分・実行結果の証拠から採否を説明する。
+    en: Explain why you accept a change or not from how the PR matches the Issue and from the evidence of the CI, the differences and running it.
+  - ja: 作品・仕様・変更・テスト・判断・公開許可を発表メモにまとめる。
+    en: Put the project, specification, changes, tests, decisions and permission to publish into presentation notes.
+  - ja: https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.ja.md
+    en: https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/README.md

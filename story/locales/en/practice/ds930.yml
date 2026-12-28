@@ -1,0 +1,138 @@
+# DS-930 の参照箇所と問いの英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 本文 p.{a}
+    en: p. {a}
+  - ja: 本文 pp.{a}–{b}
+    en: pp. {a}–{b}
+  - ja: '{id} 第{edition}版（{published}公開）'
+    en: '{id}, edition {edition} (published {published})'
+  - ja: 参考文献：デジタル庁 {title}（DS-930）
+    en: 'Reference: Digital Agency of Japan, {title} (DS-930, in Japanese)'
+  - ja: '{version}。ページ番号は指針の本文番号です（PDFの通算ページは本文番号＋{offset}）。'
+    en: '{version}. The page numbers are those printed in the guidebook (the PDF page is the printed page + {offset}).'
+  - ja: デジタル庁の公表ページ（別タブ）
+    en: Announcement by the Digital Agency (in Japanese, another tab)
+  - ja: ガイドブック本文（PDF・別タブ）
+    en: The guidebook (PDF in Japanese, another tab)
+  - ja: 全15単元の教員向け補足資料（Markdown）
+    en: Extra notes for teachers, all 15 units (Markdown, in Japanese)
+  - ja: 全15単元の参照箇所と実習後の問い
+    en: Sections to read and questions after practice, all 15 units
+  - ja: DS-930とのつながり・問い
+    en: Links to DS-930, and a question
+  - ja: 実習後に考える問い：
+    en: 'A question to think about after the practice: '
+  - ja: 第{section}節（{pages}）
+    en: Section {section} ({pages})
+  - ja: ：
+    en: ': '
+  - ja: '{open}{version}・参照資料{close}。固定資料でも考えられます。'
+    en: '{open}{version}, reference{close}. You can think about it with the fixed materials, too.'
+  - ja: DS-930：この単元の参照箇所と問い
+    en: 'DS-930: sections to read and a question for this unit'
+  - ja: AI駆動開発実践ガイドブック
+    en: Practical Guidebook for AI-Driven Development
+  - ja: 政府情報システム向けの参考文書から、初学者にも役立つ開発の考え方を取り上げます。政府固有の手続きや特定のAI製品は実習の必須条件ではありません。固定資料でも問いに取り組めます。学習効果は未測定です。
+    en: From a reference document for government information systems, we take up ideas about development that also help beginners. Procedures specific to the government, or a particular AI product, aren't required for the practice. You can work on the questions with the fixed materials, too. The effect on learning hasn't been measured.
+  - ja: AIと人間の役割・基本方針
+    en: The roles of AI and people; basic policy
+  - ja: 検証して完成を判断する
+    en: Checking, and deciding that it's done
+  - ja: AIが星を6個にしたと報告しました。星の数だけでなく、どの条件を自分で確かめれば採用を判断できますか？
+    en: The AI reports that it made the stars 6. Besides the number of stars, which conditions should you check yourself before you can decide to accept it?
+  - ja: 具体的な指示・変更範囲・完了条件
+    en: Specific instructions, scope of change and conditions for done
+  - ja: 変更前の振る舞いを記録する
+    en: Recording the behavior before a change
+  - ja: 右移動だけを5歩から8歩へ変える指示で、何を変えないと伝え、どんな測定で確かめますか？
+    en: When you ask to change only moving right from 5 steps to 8, what do you say must not change, and what do you measure to check it?
+  - ja: 検証・行き詰まったときの停止
+    en: Checking, and stopping when you get stuck
+  - ja: 症状・期待結果を伝えて再指示する
+    en: Asking again with the symptom and the expected result
+  - ja: 星を取ると音は鳴りますが、その直後の矢印入力に反応しません。観察した事実と期待する動作をどう伝え直しますか？
+    en: A sound plays when you get a star, but the arrow keys don't respond right after. How do you tell the AI again what you observed and what you expect?
+  - ja: 正本・作業コピー・共有する環境
+    en: The original, the working copy and the shared environment
+  - ja: 読み取り・書き込み・実行の範囲
+    en: The scope of reading, writing and running
+  - ja: Editorで右移動を9歩にした未保存の編集があるとき、外部変更を取り込む前に何を確認し、なぜ作業を止めますか？
+    en: When the Editor has an unsaved edit that makes right 9 steps, what do you check before taking in an outside change, and why do you stop working?
+  - ja: 曖昧な指示を具体的な条件にする
+    en: Turning vague instructions into specific conditions
+  - ja: 要求の曖昧さ・受入基準
+    en: Vague requirements; acceptance criteria
+  - ja: 「いい感じに」を星取得時の演出だけに絞るには、対象・動作・変えない仕様・完成条件をどう書けばよいですか？
+    en: To narrow "make it nice" down to the effect when a star is collected, how would you write the target, the action, what must not change and when it's done?
+  - ja: 完了条件と確認方法
+    en: Conditions for done, and how to check them
+  - ja: 受入条件・実装前のテスト計画
+    en: Acceptance conditions; a test plan before implementation
+  - ja: 人間が期待結果を確定する
+    en: People settle the expected results
+  - ja: 残り1秒・0秒・再開始のとき、移動、得点、残り時間はそれぞれどうなれば正しいですか？ 実装の前に条件を決めましょう。
+    en: With 1 second left, at 0 seconds and after a restart, what should the movement, the score and the time left each be? Decide the conditions before implementing.
+  - ja: 調査・計画・検証
+    en: Research, planning and checking
+  - ja: 影響範囲と小さな変更計画
+    en: What a change affects; planning small changes
+  - ja: 今回のIssueは時間表示だけです。0秒でも星を取れることは欠陥ですか？ 維持するクリア条件と次のIssueを区別しましょう。
+    en: This Issue is only about showing the time. Is it a defect that you can get stars even at 0 seconds? Keep the clear condition you're preserving apart from the next Issue.
+  - ja: AIとの共通ルール
+    en: Shared rules with an AI
+  - ja: 最小権限と技術的な制限
+    en: Least privilege and technical limits
+  - ja: 「指定フォルダ以外は変更しない」という約束を書くことと、実際にアクセスを制限することはどう違いますか？
+    en: What's the difference between writing the promise "don't change anything outside the named folder" and really limiting access?
+  - ja: 生成コードのレビュー観点
+    en: What to look at when reviewing generated code
+  - ja: 仕様との照合・指摘の根拠
+    en: Comparing with the specification; evidence for comments
+  - ja: 星が6個になっていても、間隔が60から50に、移動距離も変わっていたら採用しますか？ 差分の根拠と修正要求を考えましょう。
+    en: Even if there are 6 stars, would you accept it if the spacing went from 60 to 50 and the movement changed too? Think about the evidence in the differences and your request for a fix.
+  - ja: 機能の正しさと境界条件
+    en: Correct features and boundary conditions
+  - ja: 期待値と独立した検証
+    en: Expected values and independent checks
+  - ja: テストを先に考える
+    en: Thinking of the tests first
+  - ja: 正常版を一度遊べただけでは、何がまだ分かりませんか？ 初期化忘れ・二重加点・終了条件抜けを見分けるテストを考えましょう。
+    en: If you've only played the correct version once, what don't you know yet? Think of tests that can tell a forgotten reset, double scoring and a missing end condition.
+  - ja: 版と変更の管理
+    en: Managing versions and changes
+  - ja: 切戻しの方法・変更記録
+    en: How to go back; records of changes
+  - ja: 正常版Bを閲覧するだけの操作と、Cの後に新しい記録RとしてBの内容を復元する操作は何が違いますか？ なぜ履歴を残しますか？
+    en: How does just viewing the working version B differ from restoring the contents of B as a new record R after C? Why keep the history?
+  - ja: 正しさ・保守性のレビュー
+    en: Reviewing correctness and maintainability
+  - ja: 再現・原因調査・合意・最小修正
+    en: Reproducing, finding the cause, agreeing, and the smallest fix
+  - ja: 不具合の検証
+    en: Verifying a defect
+  - ja: 星1個で2点になるとき、どんな再現手順とブロックの証拠から原因を調べ、修正後に何を再確認しますか？
+    en: When one star gives 2 points, what steps to reproduce and what evidence in the blocks do you use to find the cause, and what do you check again after the fix?
+  - ja: 複数案の得失を整理する
+    en: Sorting out the pros and cons of several plans
+  - ja: 設計案の比較と判断の記録
+    en: Comparing designs and recording decisions
+  - ja: 星6個・20秒の案と星5個・15秒の案を公平に比べるには、どの開始状態・操作・評価条件をそろえ、何を根拠に選びますか？
+    en: To compare the plan with 6 stars and 20 seconds fairly with the one with 5 stars and 15 seconds, which starting state, controls and criteria do you keep the same, and what do you base your choice on?
+  - ja: レビュー観点と採否
+    en: What to review, and accepting or not
+  - ja: ブランチ保護と自動チェック
+    en: Branch protection and automatic checks
+  - ja: 人間による受入れ判断
+    en: The decision to accept is made by people
+  - ja: 模擬CIが成功していても、右移動が8歩に変わる、または再開始時に古い終了表示が残るなら、どんな修正要求と再検査を提案しますか？
+    en: Even if the mock CI passes, what fix and what new checks do you ask for if moving right has become 8 steps, or if an old end display stays after a restart?
+  - ja: AIの利用と判断の記録
+    en: Recording how AI was used and what was decided
+  - ja: 本人が説明できること
+    en: What you can explain yourself
+  - ja: 利用者への配慮・著作権とライセンス
+    en: Care for users; copyright and licenses
+  - ja: 変更点と引継ぎの説明
+    en: Explaining changes and handing over
+  - ja: 何をAIに任せ、何を自分で確かめましたか？ 採用理由、素材の出典、未確認の条件も発表メモに含めましょう。
+    en: What did you leave to the AI, and what did you check yourself? Put the reasons for accepting changes, the sources of the assets and the conditions you didn't check in your presentation notes, too.

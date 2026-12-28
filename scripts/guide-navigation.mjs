@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {addGuideNavigation as applyNavigation} from '@kubohiroya/turbowarp-plus-guides-template/src/guide-navigation.mjs';
 
-export function addGuideNavigation(root, course) {
-    return applyNavigation(root, course, {includeScripts: true, realAI: true});
+export function addGuideNavigation(root, course, locale) {
+    return applyNavigation(root, course, {includeScripts: true, realAI: true, locale});
 }

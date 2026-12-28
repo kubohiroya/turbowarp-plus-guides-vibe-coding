@@ -1,0 +1,122 @@
+# 「大きな仕事を小さく分けよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: 大きな仕事を小さく分けよう
+    en: Split a big job into small ones
+  - ja: 大きな要求を依存関係のある小さなIssueと確認条件へ分け、変更ごとに検証できます。
+    en: Split a big request into small Issues with dependencies and conditions to check, and verify each change.
+figures:
+  figures/decompose.svg:
+    - ja: 大きな仕事を小さく分けよう
+      en: Split a big job into small ones
+    - ja: 時間の表示と減少
+      en: Show the time and count it down
+    - ja: 0秒で終了へ切り替える
+      en: Switch to ended at 0 seconds
+    - ja: 難易度、終了画面を別々に追加
+      en: Add difficulty and end screen separately
+lines:
+  motivation-01:
+    ja: AIに「制限時間と難易度と終了画面をまとめてつくって」とお願いしてみたよ。
+    en: I asked the AI, "Make a time limit, difficulty levels and an end screen, all together."
+  motivation-02:
+    ja: おもちゃ箱をひっくり返したみたい！ 固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？
+    en: It's like tipping out a whole toy box! In the fixed example of a big change, the timer, movement, score, difficulty and display all changed at once. Which change lets you move after time is up?
+  motivation-03:
+    ja: 何が原因か追うのが難しい。先に小さな変更を確かめてから次に進むには、どう分ければいい？
+    en: It's hard to trace the cause. How should I split it so that I can check a small change first and then go on?
+  feature-01:
+    ja: 作業を管理する小さな課題をIssueと呼ぶよ。今やる理由と対象、完成の確認条件を書くんだ。
+    en: A small task used to manage work is called an Issue. In it, you write why to do it now, what it covers, and how to check that it's done.
+  feature-02:
+    ja: まず残り時間を表示してプレイ中に減らし、0でカウントを止める。次に時間切れで終了状態に切り替える。最後に難易度と終了画面を別々に追加する。
+    en:
+      - 'First, '
+      - span:
+          text: show the time left
+          style: keyword
+      - ', count it down while playing, and stop counting at 0. Next, '
+      - span:
+          text: switch to the ended state
+          style: keyword
+      - ' when time runs out. Finally, add the difficulty and the end screen '
+      - span:
+          text: separately
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 大きな仕事を小さく分けよう：時間の表示と減少、0秒で終了へ切り替える、難易度、終了画面を別々に追加
+        en: Split a big job into small ones. Show the time and count it down. Switch to ended at 0 seconds. Add difficulty and end screen separately
+      caption:
+        ja: 大きな仕事を小さく分けよう
+        en: Split a big job into small ones
+  feature-03:
+    ja: 次の課題が先の課題を必要とするときは依存関係があるよ。難易度は時間、終了画面は終了状態を使うものね。
+    en: When the next task needs an earlier one, there's a dependency. The difficulty uses the time, and the end screen uses the ended state.
+  feature-04:
+    ja: 変更を試して問題なければ採用し、記録して次に進む。履歴を残す方法はGit講座で詳しく学べるよ。
+    en: Try each change. If there's no problem, accept it, record it, and go on. The Git course covers keeping a history in detail.
+  feature-05:
+    ja: ついでに素材を変えるような無関係な掃除は、今回のIssueには入れないようにするね。
+    en: And unrelated tidying up, like changing the assets while we're at it, doesn't go into this Issue.
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。
+    en: The block here that sets the number of stars to 5 is just a sample. On your own notes, write the four requests, and connect them with arrows starting from what's needed first. Write one condition for "done" for each task as well.
+  practice-02:
+    ja: じゃあ最初のIssue。「残り20秒を表示し、プレイ中は減らして0で止める」。時間切れでの終了状態や追加の入力停止は次の課題。既存のクリア判定・移動・得点・素材を維持だね。
+    en: 'So here''s the first Issue: "Show 20 seconds left, count down while playing, and stop at 0." The ended state and stopping input when time is up come in the next task. Keep the existing clear check, movement, score and assets.'
+  practice-03:
+    ja: この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まり0未満にならないこと、既存のクリア判定・操作が変化しないことの確認結果を示して」。
+    en: Write the request for just this one. "Show the scripts you changed, and your results from checking that it starts at 20 seconds, never goes below 0, and that the existing clear check and controls don't change."
+  practice-04:
+    ja: base.sb3と中間版timer-only.sb3を比べよう。追加するのはステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだね。
+    en: Compare base.sb3 with timer-only.sb3, the version in between. The only addition is showing and counting the time on the stage. The blocks of the player and the stars are the same.
+    figure:
+      alt:
+        ja: timer-only.sb3 のステージの台本。上の緑の旗の台本では「残り時間を20にする」と「タイマー開始を送る」、下の「タイマー開始を受け取ったとき」の台本では帽子が赤い枠で囲まれています。下の台本は1秒ごとに残り時間を1減らします。
+        en: The scripts of the stage in timer-only.sb3. In the green flag script at the top, "set time left to 20" and "broadcast start timer" have red frames, and so does the hat of the "when I receive start timer" script below. The lower script lowers the time left by 1 every second.
+      caption:
+        ja: timer-only で増えたステージの処理（赤い枠：残り時間を20に・タイマー開始を送る・受け取る台本）
+        en: 'What timer-only adds to the stage (red frames: set time left to 20, broadcast start timer, and the script that receives it)'
+  practice-05:
+    ja: timer-only.sb3で緑の旗を押し、星を残して20から0秒まで減ることを確認。もう少し待っても0のまま。0秒でもまだプレイ中で、移動と得点は続くよ。
+    en: Click the green flag in timer-only.sb3, leave some stars, and check that it goes from 20 down to 0. Wait a little longer, and it stays at 0. Even at 0 seconds you're still playing, and you can keep moving and scoring.
+    figure:
+      alt:
+        ja: 左は残り時間が0になった直後で、状態はプレイ中、得点は0。右はその後で星を一つ取り、残り時間0のまま、得点が1になっている。
+        en: On the left, just after the time left reaches 0, the state is playing and the score is 0. On the right, after then getting one star, the time left is still 0 and the score is 1.
+      caption:
+        ja: timer-only.sb3：0秒になっても「プレイ中」で、得点も増える
+        en: 'timer-only.sb3: even at 0 seconds the state is "playing", and the score goes up'
+  practice-05a:
+    ja: 次に星を全部集めよう。base.sb3と同じようにクリアになり、矢印キーを押しても動かない。時間以外に変更がないことも確認できたね。
+    en: Next, collect all the stars. It clears just like base.sb3, and the arrow keys don't move you any more. That shows nothing changed except the time.
+    figure:
+      alt:
+        ja: 左は星を全部集めた直後で、状態はクリア、得点は5。右は続けて右矢印を3回押した後で、x座標は変わらない。
+        en: On the left, just after collecting all the stars, the state is cleared and the score is 5. On the right, after then pressing the right arrow three times, the x position hasn't changed.
+      caption:
+        ja: 全部集めると「クリア」。その後は矢印キーで動かない
+        en: Collect them all and the game is "cleared". After that, the arrow keys don't move you
+  practice-05b:
+    ja: 一方、誤例timer-bad-end.sb3は状態による移動・加点の制御まで外しているよ。クリア後も動いてしまうから、時間だけの小変更とは言えない。
+    en: The bad example, timer-bad-end.sb3, also removes the check of the state for moving and scoring. You can still move after clearing, so you can't call it a small change to the time only.
+    figure:
+      alt:
+        ja: timer-bad-end.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0なら x座標を5ずつ変える」の「もし」が赤い枠で囲まれています。正常版にある「状態＝プレイ中」の条件がありません。
+        en: The right arrow script of the player in timer-bad-end.sb3. The "if" in "if busy = 0 then change x by 5" has a red frame. The "state = playing" condition of the good version is missing.
+      caption:
+        ja: 誤例の移動の条件は「演出中＝0」だけ（赤い枠）。状態を見ていない
+        en: In the bad example, the only condition for moving is "busy = 0" (red frame). It doesn't look at the state
+  practice-06:
+    ja: 実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順へ。最初のIssueだけを頼もう。実行できなければ固定の観察例を使い、実測欄は未実施にしてね。
+    en: With a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit. Ask for only the first Issue. If you can't run it, use the fixed observations, and mark the measurements as not done.
+  more-01:
+    ja: Issueはたくさん書けばよいのかな？　先に実行できる独立な変更と、順番が必要な変更を考えてみよう。
+    en: Is it better to write lots of Issues? Think about which changes can be done independently first, and which need an order.
+  more-02:
+    ja: 数は重要じゃない。例えば終了画面の表示は終了状態が必要。説明文の誤字を直すだけなら本体と独立して扱えるね。
+    en: The number isn't important. For example, showing an end screen needs the ended state. But just fixing a typo in the description can be handled apart from the game itself.
+  more-03:
+    ja: この順で試して、各課題の結果を記録しよう。小さな変更でも、動作を確かめずに完了にしないのが大切だね。
+    en: Let's try them in this order and record the result of each task. Even for a small change, it's important not to call it done without checking how it behaves.

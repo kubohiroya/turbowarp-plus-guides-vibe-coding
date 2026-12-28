@@ -1,0 +1,108 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-iterate.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 動かして、もっとよくしよう
+    en: Run it and make it better
+  - ja: 8〜12分
+    en: 8–12 minutes
+  - ja: 試行、観察、根拠のあるフィードバックを繰り返す。音の発生・得点1回・移動継続を比較し、症状と期待動作を明示して再指示する。
+    en: Repeat trying, observing, and giving feedback with evidence. Compare the sound, the single point and whether you can keep moving, then ask again with the symptom and the behavior you expect.
+  - ja: 教材とは別に右矢印8歩の基準版、右8歩を維持して短い効果音を入れた正常版、右8歩の設定を維持しているが効果音と待機で入力が止まる過長待機版を開く。練習用SB3の配布名：基準=speed-8.sb3、正常=sound-speed-8.sb3、過長待機=sound-blocking-speed-8.sb3。
+    en: 'Apart from the lesson, open the base version with 8 steps to the right; the good version, with a short sound added and still 8 steps to the right; and the version that waits too long, which still has 8 steps to the right but where the sound and the wait stop your input. Names of the practice SB3s: base = speed-8.sb3, good = sound-speed-8.sb3, waits too long = sound-blocking-speed-8.sb3.'
+  - ja: 星を取ると短い音を鳴らしてください。音の再生中も矢印入力で移動でき、星1個につき得点は1度だけ増えるようにしてください。右移動8歩・星5個と他の既存仕様は変えないでください。
+    en: Play a short sound when a star is collected. Arrow keys must still move the player while the sound plays, and the score must go up only once per star. Don't change the 8 steps to the right, the 5 stars or any other existing behavior.
+  - ja: 正常版は取得時に音、スコアは1加算、音の再生中も右矢印に反応して8歩移動。過長待機版は得点加算が約1秒遅れ、取得直後の入力が止まる（待機後は右8歩）ため要再修正。再指示例：「星を取ってすぐ矢印を押すと移動が止まることを確認しました。音を開始した後も入力処理を続け、スコア加算は1度にしてください。右8歩・星数・時間は変えないでください。」
+    en: 'In the good version, the sound plays when you get a star, the score goes up by 1, and the right arrow still moves 8 steps while the sound plays. In the version that waits too long, the point comes about 1 second late and input right after a star stops (after the wait, right is 8 steps), so it needs fixing. Example of asking again: "I found that pressing an arrow right after getting a star doesn''t move the player. Keep handling input after the sound starts, and add to the score only once. Don''t change the 8 steps to the right, the number of stars or the time."'
+  - ja: 基準版で右矢印1回の移動が8歩であることを確認し、星1個取得直後の入力がどうなるべきか、音の有無・得点変化・位置変化を予想する。
+    en: In the base version, check that one press of the right arrow is 8 steps. Predict what input right after getting a star should do, and what happens to the sound, the score and the position.
+  - ja: 正常版と過長待機版を同条件で起動し、星1個を取得した直後に右矢印を1回押し、位置変化を比べる。過長待機版は待機後にも右矢印を押して8歩であることを確認。
+    en: Start the good version and the one that waits too long under the same conditions. Right after getting one star, press the right arrow once and compare the change in position. In the version that waits too long, also press the right arrow after the wait and check that it's 8 steps.
+  - ja: 音の有無、得点が1回だけ増えたか・そのタイミング、右矢印で位置が8歩ずれたかを別々の欄に記録して比較する。
+    en: 'Record in separate columns, and compare: whether there was a sound, whether the score went up only once and when, and whether the right arrow moved you 8 steps.'
+  - ja: 停止が発生する条件を観察事実として記録し、期待動作と再指示を作る。
+    en: Record the conditions that cause the stop as facts you observed, and write the behavior you expect and your new request.
+  - ja: 別の位置や連続取得でも同じ確認を繰り返す。採用判断は観察結果に基づく。
+    en: Repeat the same checks from other positions and when getting stars one after another. Base your decision on what you observe.
+  - ja: 二案の演出、得点、入力継続の差と、右8歩の既存仕様を維持していることを観察・説明できる。
+    en: You can observe and explain how the two versions differ in effect, score and continued input, and that they keep the existing 8 steps to the right.
+  - ja: 再指示に観察した症状、期待する動作、変えない条件が含まれる。
+    en: Your new request has the symptom you observed, the behavior you expect and what must not change.
+  - ja: 少なくとも1回の試行と再試行の記録を分け、模擬資料利用なら実測していないと示す。
+    en: You recorded at least one try and one retry separately, and if you used the mock materials, you say that you didn't measure.
+  - ja: 音声の出ない環境やAIなしの場合は固定対話、差分、イベントの観察記録を比較して再指示を書く。聞こえなかった音を鳴ったとは判定しない。
+    en: In a place with no sound or without an AI, compare the fixed conversation, the differences and the observation records of the events, and write your new request. Don't decide that a sound you didn't hear was played.
+  - ja: source-folders.zipのspeed-8（右矢印8歩・星5個）から新しい使い捨てコピーを作る。比較用のsound-speed-8.sb3とsound-blocking-speed-8.sb3は変更しない。共通ガイドに従い作業する。効果音は同じZIPのsound-speed-8/assets内にある短いWAVを人がEditorで追加する。
+    en: 'Make a new disposable copy of speed-8 (8 steps with the right arrow, 5 stars) from source-folders.zip. Don''t change sound-speed-8.sb3 and sound-blocking-speed-8.sb3, which are for comparing. Work by following the shared guide. A person adds the sound effect in the Editor: the short WAV in sound-speed-8/assets in the same ZIP.'
+  - ja: Plus Editorでspeed-8の作業コピーを開き、基準の右8歩と取得時の得点1を確認する。各星スプライトの「音」タブで、sound-speed-8/assets内のWAVファイルを人がアップロードし、音の名前を「星の音」にする。追加・削除をAIに任せない。停止・保存して作業コピーに素材が反映されていることを確かめる。
+    en: 'Open the working copy of speed-8 in Plus Editor, and check the base behavior: 8 steps to the right and 1 point per star. In the "Sounds" tab of each star sprite, a person uploads the WAV file from sound-speed-8/assets and names the sound "star sound". Don''t leave adding or removing it to the AI. Stop and save, and check that the assets are in the working copy.'
+  - ja: CodexまたはClaude Codeに同じ保存済みのコピーを指定してルールを確認させる。この単元の「指示の例」を送り、Editorで追加済みの「星の音」を使うこと、素材を追加・削除しないことを伝える。
+    en: Give the same saved copy to Codex or Claude Code and have it check the rules. Send the "Example request" of this unit, and tell it to use the "star sound" already added in the Editor and not to add or remove assets.
+  - ja: 書き込み完了後、変更箇所と許可した検査の結果を確認し、Editorの外部変更通知または「外部変更を確認」から取り込む。必要なら全体を再読込する。
+    en: When it has finished writing, check what it changed and the results of the checks you allowed, and take the change in from the notice about external changes in the Editor or with "Check for External Changes". Reload the whole project if needed.
+  - ja: 同じ条件で星1個を取り、音が鳴るか、得点が直後に1増えるか、取得直後の右矢印1回で8歩進めるかを測定して記録する。音の再生中の待機や入力停止がないか、別の位置や連続取得でも確かめる。
+    en: 'Under the same conditions, get one star, and measure and record: does the sound play, does the score go up by 1 right away, and does one press of the right arrow straight after move you 8 steps? Check from other positions and with stars one after another that there''s no waiting or stopped input while the sound plays.'
+  - ja: 意図しない停止・加点の遅れなどがあったときは観察した症状、期待動作、右8歩・星5個など変えない条件をAIに伝える。作品を停止・保存してから再依頼し、書き込み完了後に同じ条件で再試行する。最初から期待通りのときは別位置で再確認する。
+    en: If there's a stop you didn't intend, a late point or something like that, tell the AI the symptom you observed, the behavior you expect, and what must not change, such as 8 steps to the right and 5 stars. Stop and save the project before asking again, and when it has finished writing, try again under the same conditions. If it was right from the start, check again from another position.
+  - ja: 固定の正常版と過長待機版は比較用に残し、再試行の判断材料にする。AIの実出力と固定作品の記録は混ぜない。
+    en: Keep the fixed good version and the one that waits too long for comparing, and use them to judge your retries. Don't mix records of the AI's real output with those of the fixed projects.
+  - ja: 追加した音を使用し、星1個で得点が直後に1度だけ増え、音が鳴る間も右矢印に反応する。右8歩・星5個・時間等の既存仕様を保つ。
+    en: It uses the sound you added, the score goes up right away and only once per star, and the right arrow works while the sound plays. The 8 steps to the right, 5 stars, the time and other existing behavior are kept.
+  - ja: 試行と再試行で音・得点・位置の観察を分けて記録する。再指示に実際の症状、期待条件、非変更条件を含める。
+    en: You recorded the sound, the score and the position separately for the try and the retry. Your new request has the real symptom, the conditions you expect and what must not change.
+  - ja: 聞こえない音や実施できない入力の確認は未実施とし、AIの検査報告や固定資料を実測と混同しない。
+    en: You marked a sound you couldn't hear or an input you couldn't try as not done, and didn't confuse the AI's check report or the fixed materials with measurements.
+  - ja: Editorで音を追加できない、AI連携できない、または音声の確認ができない場合は、sound-speed-8.sb3とsound-blocking-speed-8.sb3、差分と固定観察記録で再指示を考える。実AI編集・実音の検証は未実施として扱う。
+    en: If you can't add sounds in the Editor, can't work with an AI or can't check sound, think about your new request with sound-speed-8.sb3, sound-blocking-speed-8.sb3, the differences and the fixed observation records. Treat the real-AI edit and checking the real sound as not done.
+  - ja: 試行を繰り返す
+    en: Repeat your tries
+  - ja: こう動く、と予想する
+    en: Predict how it will behave
+  - ja: 実行して期待と比較する
+    en: Run it and compare with what you expect
+  - ja: 観察を再指示に入れる
+    en: Put what you saw in the next request
+  - ja: 動きを予想
+    en: Predict it
+  - ja: 実行して比較
+    en: Run and compare
+  - ja: 観察を伝える
+    en: Say what you saw
+  - ja: 待機と反応のタイミング
+    en: Waiting, and when it responds
+  - ja: 星に触れる
+    en: Touch a star
+  - ja: 音は開始するが移動は継続
+    en: The sound starts, but you keep moving
+  - ja: 長い待機が入力を止める案は不合格
+    en: 'Fail: a long wait that stops input'
+  - ja: 音と移動
+    en: Sound and moving
+  - ja: 停止は不合格
+    en: Stopping fails
+  - ja: 実行結果を観察
+    en: Observe the result
+  - ja: 取得直前のスコア・位置を記録
+    en: Note the score and position before a star
+  - ja: 取得直後のスコアと音を確認
+    en: Check the score and sound just after
+  - ja: 直後の右矢印で8歩進むか確認
+    en: See if right moves 8 steps straight after
+  - ja: 取得前を記録
+    en: Note before
+  - ja: 得点と音
+    en: Score and sound
+  - ja: 直後も8歩
+    en: Still 8 steps
+  - ja: 指示を何度も変える？
+    en: Do you ask again and again?
+  - ja: 最初の案で停止を発見
+    en: You find a stop in the first version
+  - ja: 症状と期待を伝え直す
+    en: Say the symptom and what you expect
+  - ja: 再試行して変更範囲を確認
+    en: Try again and check what changed
+  - ja: 停止を発見
+    en: Found a stop
+  - ja: 期待を伝える
+    en: Say what to expect
+  - ja: 再テスト
+    en: Test again

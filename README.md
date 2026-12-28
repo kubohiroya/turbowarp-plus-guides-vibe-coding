@@ -1,5 +1,7 @@
 # プラとモコのバイブコーディング講座
 
+[英語版](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/en/)
+
 AIと話してつくる。自分で確かめ、育てていく。
 
 星集めゲームを共通題材とした15単元の教材。短い試作から要求仕様・Git・テスト・レビューへ発展する。 [Epic #1](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/1)・[基盤 #2](https://github.com/kubohiroya/turbowarp-plus-guides-vibe-coding/issues/2)・[Git講座 #29](https://github.com/kubohiroya/turbowarp-plus-guides-git/issues/29)。
@@ -63,6 +65,19 @@ npm run check:web # トップと会話目次の表示・キーボード操作・
 ## 評価
 [学習記録・試用評価票](exercises/evaluation.md) を使用する。公開版の練習作品一覧からもダウンロードできる。
 各単元の「予想、操作または観察、結果、説明、応用」を記録し、模擬/実施/未実施を分ける。AIの自己申告、講座を読み終えることだけで合格にしない。学習者の要望・プロンプト・変更差分・テスト・採否根拠を重視。
+
+## 英語版
+
+[英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-vibe-coding/en/)
+
+英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build:en` で作ります。`docs/en/` を直接編集しません。日本語版だけなら `npm run build:ja` です。
+
+- `<単元ID>.yml`: 会話、説明図の中の文、要点の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と追加ページの名前。
+- `practice/<単元ID>.yml`: 図解目次の単元ページにある実習・課題・評価の文。`pages.yml` は共通のページ、`ds930.yml` は参考文献、`diagrams.yml` は図解、`fixtures.yml` は練習作品（スプライトと変数の名前を含む）、`figures.yml` は操作後の図。
+- `practice/AGENTS.md`・`practice/evaluation.md`: 配布する作業ルールと評価票の英語版。
+- `figures/results/`・`figures/blocks/`: 操作後の図とブロックの図。`npm run figures:blocks` などの図の生成に `--locale=en` を付けると、英語のエディターから作ります。コミットします。
+
+日本語の原文を変えたのに訳を直していないとき、また使わない訳が残っているとき、ビルドが止まります。`npm run check:locales` は、会話作品のブロック構造の一致、残った日本語、リンクを検査します。`npm run check:english` は、練習作品が名前と文のほかは日本語版と同じこと、配布するZIPとページに日本語が残っていないことを検査します。教員向けの補足 `docs/ds930-teacher-notes.md` は日本語だけです。
 
 ## 検証の範囲
 - `npm test` は生成物の構造・整合性、専用コピーのGit操作、ヘッドレスScratch VMによる実行・回帰を確認する。VM内の接触・仮想時計等を用いる試験はブラウザーの物理操作・実音声検査ではない。

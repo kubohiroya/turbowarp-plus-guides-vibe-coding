@@ -1,0 +1,134 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-pr-review.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIに仕事を任せてレビューしよう
+    en: Give the AI a job and review it
+  - ja: 15〜20分
+    en: 15–20 minutes
+  - ja: 開始mainのtimer.sb3（正常20秒版）、正常提案end-screen.sb3、無関係な右移動速度変更を含むend-screen-overchange.sb3、mock-pr.json（実際には送信していない模擬PRと模擬CI結果）を用意。
+    en: Get ready the starting main timer.sb3 (the correct 20-second version), the good proposal end-screen.sb3, end-screen-overchange.sb3 with an unrelated change of speed to the right, and mock-pr.json (a mock PR that was never really sent, with mock CI results).
+  - ja: 1Issue・1ブランチ・1PRの変更と証拠を比較し、採否判断と修正要求を書ける。
+    en: Compare the change and the evidence for one Issue, one branch and one PR, and write your decision and requests for fixes.
+  - ja: Issue：クリア／時間切れの終了画面表示を追加する。プレイ中の移動、得点、星の個数・20秒の時間は維持。終了表示はプレイ中に隠すこと。終わったらクリアはCLEAR、時間切れはTIME UPを表示すること。緑の旗で再開始すると古い表示を消し、次の結果を正しく表示すること。専用の作業ブランチで変更し、許可済みのcheck/build・変更箇所・検査コマンドと結果・未実施・既知の問題を報告する。明示許可がないcommit、push、PR送信、merge、公開はしない。
+    en: 'Issue: Add an end screen that shows cleared or time up. Keep the movement and scoring during play, the number of stars and the 20 seconds. Hide the end display during play. When the game ends, show CLEAR for a clear and TIME UP when time runs out. On a restart with the green flag, remove the old display and show the next result correctly. Make the change in a separate working branch, and report the approved check and build, what you changed, the check commands and results, what wasn''t done and known problems. Don''t commit, push, send a PR, merge or publish without explicit permission.'
+  - ja: プレイ中は結果表示が隠れ、クリアならCLEAR、時間切れならTIME UPを表示する。緑の旗で得点0・20秒・プレイ中・非表示に戻り、次の結果も正しく表示する。既存機能に過剰変更はない。レビューには採否・根拠・未確認事項が記載される。
+    en: During play the result is hidden. A clear shows CLEAR, and time running out shows TIME UP. The green flag goes back to a score of 0, 20 seconds, playing and hidden, and the next result is shown correctly too. Nothing in the existing features was changed too much. The review gives the decision, the evidence and what hasn't been checked.
+  - ja: Issueの対象・非変更条件・受入条件を読み、検査前に期待する動作を列挙する。
+    en: Read the target, what must not change and the acceptance conditions of the Issue, and list the behavior you expect before checking.
+  - ja: 正常提案・過剰変更提案の模擬PRを、開始main timer.sb3の差分と比較する。終了画面表示とは無関係な右移動5→8の変更を探す。
+    en: Compare the mock PRs of the good proposal and the one that changes too much with the starting main timer.sb3. Look for the change of the move to the right 5→8, which has nothing to do with the end screen.
+  - ja: 模擬CIの合否・検査項目・未検査項目を区別する。
+    en: In the mock CI, keep apart pass or fail, what was checked and what wasn't.
+  - ja: 任意の読取実習：環境別能力表から許可された既存の公開練習PRを確認する。実差分とCI結果を読める場合は模擬資料と区別して記録する。Editorの「確認済み」はローカルの進捗印であり、レビュー送信ではない。公開API・GitHub画面・固定資料を代替として選べる。
+    en: 'Optional reading exercise: look at an existing public practice PR allowed in the table of what each environment can do. If you can read the real differences and CI results, record them apart from the mock materials. "Reviewed" in the Editor is a local progress mark. It doesn''t send a review. You can choose the public API, the GitHub pages or the fixed materials instead.'
+  - ja: 開始mainと提案を別タブで開き、緑の旗を押して移動（1回ずつ押すと正常案は右5歩、過剰変更案は右8歩）と既存の得点を確認する。提案の初回プレイ中に終了画面が出ないことを確認する。
+    en: Open the starting main and the proposals in separate tabs, and click the green flag. Check the movement (for one press, 5 steps to the right in the good proposal and 8 in the one that changes too much) and the existing scoring. Check that no end screen appears during the first game in the proposal.
+  - ja: 星を残して時間切れまで待ち、0秒で終了・TIME UPが表示され、移動や加点が停止することを記録する。プレイ中の状態と比較する。
+    en: Leave some stars and wait until time runs out. Record that it ends at 0 seconds, that TIME UP appears, and that moving and scoring stop. Compare with the state during play.
+  - ja: 同じ提案で緑の旗を押し、得点0・残り20秒・プレイ中・結果表示が非表示になることを確認する。次は時間内に5個の星を集め、CLEARに変わることを確認する（クリアできなかった試行では未実施と記録）。
+    en: In the same proposal, click the green flag, and check a score of 0, 20 seconds left, playing, and that the result is hidden. Then collect 5 stars in time, and check that it changes to CLEAR (if you couldn't clear it, record that as not done).
+  - ja: クリア後も緑の旗で再開始し、表示が隠れることを確認してから、今度は時間切れまで待ちTIME UPに変わることを確認する。どちらの結果も以前のプレイの表示が残っていないことを記録する。
+    en: After clearing, start again with the green flag too, check that the display is hidden, and this time wait until time runs out and check that it changes to TIME UP. Record that neither result leaves the display from the earlier game.
+  - ja: 各提案に採用候補・修正要求・保留と根拠、再検証すべき項目を記述する。
+    en: For each proposal, write whether it's a candidate to accept, needs a fix or has to wait, with your evidence and what to verify again.
+  - ja: 更新差分を再確認する手順を説明する。実送信・マージは権限と明示承認がない限り行わない。
+    en: Explain the steps for checking updated differences again. Don't really send or merge without permission and explicit approval.
+  - ja: Issueに対して開始mainとPR差分の対応が説明できるか。
+    en: Can you explain how the differences between the starting main and the PR match the Issue?
+  - ja: 正常提案と過剰変更（無関係な速度変更）の違いを具体的に指摘し、修正要求を記述できたか。
+    en: Did you point out specifically how the good proposal differs from the one that changes too much (an unrelated change of speed), and write a request for a fix?
+  - ja: 模擬CI・実際の検査・未実施が混同されていないか。
+    en: Did you keep the mock CI, real checks and what wasn't done apart?
+  - ja: レビューがCI表示だけでなく動作や差分の証拠に基づくか。送信とマージは明示承認されたか。
+    en: Is your review based not just on the CI display but on evidence from the behavior and differences? Were sending and merging explicitly approved?
+  - ja: TIME UP後の再開始で得点0・20秒・プレイ中・結果非表示、次のクリアでCLEAR表示を確認したか（実測／模擬／未実施を区別）。
+    en: On a restart after TIME UP, did you check a score of 0, 20 seconds, playing and the hidden result, and CLEAR shown on the next clear? (Keep measured, mock and not done apart.)
+  - ja: CLEAR後の再開始で結果非表示、次の時間切れでTIME UP表示を確認したか。古い表示が残れば修正要求とする。
+    en: On a restart after CLEAR, did you check that the result is hidden, and that TIME UP is shown the next time time runs out? If an old display stays, ask for a fix.
+  - ja: アカウント不要の固定PR・CI資料で観察記録とレビュー文を作る。実際の送信・マージなしで達成できる。資料は模擬と明記。実技不能の動作は未実施として残す。
+    en: Use the fixed PR and CI materials, which need no account, to write an observation record and a review. You can do it without really sending or merging. Say clearly that the materials are mock. Leave behavior you can't try as not done.
+  - ja: ローカルレビューを標準とする。history-alternatives.zipを専用の別フォルダへ展開し、mainのtimer（正常20秒版）から開始する。必要ならProject Folder Starterの既存initでtimer.sb3から別の練習リポジトリを準備する。mainを保存して比較用に残す。固定比較用のend-screen.sb3・end-screen-overchange.sb3・mock-pr.jsonも用意する。GitHubへの接続・送信は任意。
+    en: A local review is the standard. Unzip history-alternatives.zip into a separate folder of its own, and start from the timer in main (the correct 20-second version). If you need to, make another practice repository from timer.sb3 with init of Project Folder Starter. Keep main for comparing. Also get end-screen.sb3, end-screen-overchange.sb3 and mock-pr.json ready as fixed examples. Connecting to GitHub and sending are optional.
+  - ja: Plus Editorで開始mainのtimerを開き、移動5歩・星5個・20秒・得点0で始まることを確認する。既存の指示例で対象Issueの受入条件と非変更条件を整理し、停止・保存・未コミット変更なしを確かめる。
+    en: Open the timer of the starting main in Plus Editor, and check that it starts with 5 steps of movement, 5 stars, 20 seconds and a score of 0. From the example request, sort out the acceptance conditions of the Issue and what must not change, and check that it's stopped, saved and has no uncommitted changes.
+  - ja: Editorのブランチメニューから終了画面専用の新しい作業ブランチをmainから作る（許可してAIに作成を任せてもよい）。比較用stars/timeやmainには書き込まない。切替時に必要なら作品を再読み込みする。
+    en: In the branch menu of the Editor, make a new working branch from main just for the end screen (or allow the AI to make it). Don't write to stars and time, which are for comparing, or to main. Reload the project when switching if needed.
+  - ja: 作業ブランチのEditorで「終了表示」などの専用スプライトを用意し、ペイントでCLEARとTIME UPの二つのコスチュームを人が作る。まだ表示制御のスクリプトは加えず、素材を追加した状態を保存して停止する。画像や音などの素材の追加・削除はAIに任せない。
+    en: In the Editor on the working branch, prepare a sprite just for this, such as "end display", and a person paints two costumes, CLEAR and TIME UP. Don't add scripts that control the display yet. Save the state with the assets added, and stop. Don't leave adding or removing assets such as images and sounds to the AI.
+  - ja: 共通の実AI導入ガイドに従い、同じ作業フォルダをCodexまたはClaude Codeで開く。上の指示例を送るとともに、用意済みスプライト／コスチューム名、現在の作業ブランチ、mainを維持すること、まず未送信のローカルレビューをすることを伝える。検査・報告を任せ、外部通信、commit、push、PR等を必要とする場合は別の承認を確認する。
+    en: Following the shared real-AI setup guide, open the same working folder with Codex or Claude Code. Send the example request above, and also tell it the names of the sprite and costumes you prepared, the current working branch, to leave main as it is, and that you'll do a local review first, before anything is sent. Leave checking and reporting to it, and if it needs outside connections, a commit, push, PR or the like, check for a separate approval.
+  - ja: AIの書き込み完了後にEditorの外部変更を確認・取り込む。mainと作業版のブロック差分、AIが報告した変更ファイル・check/buildの実行結果と未実施を照合する。必要ならmainの保存済み別コピーを別タブで開く。固定例との字面一致ではなくIssueの条件で判定し、本物のCIを動かしていなければローカルcheckと区別する。
+    en: When the AI has finished writing, check for the external changes in the Editor and take them in. Compare the block differences between main and the working version, the files the AI says it changed, the results of check and build, and what wasn't done. If needed, open a saved separate copy of main in another tab. Judge by the conditions of the Issue, not by whether it matches the fixed example word for word. If you haven't run a real CI, keep that apart from the local check.
+  - ja: 提案の緑の旗を押し、プレイ中の非表示と右5歩・1個1点を確認する。時間切れでTIME UP・操作停止を確認し、再開始で20秒・0点・非表示に戻るか試す。次は全星を集めCLEARを確認し、再開始してもう一度時間切れまで待ち、TIME UPへ正しく切り替わるか確かめる。
+    en: Click the green flag in the proposal, and check that the display is hidden during play, 5 steps to the right and 1 point each. Check TIME UP and that the controls stop when time runs out, and try whether a restart goes back to 20 seconds, 0 points and hidden. Next, collect all the stars and check CLEAR, restart, wait until time runs out again, and check that it changes correctly to TIME UP.
+  - ja: 差分と動作を根拠に採用候補・保留・修正要求を書く。無関係な速度変更があればその値を戻すよう指示する。古い表示が残る場合も症状を伝える。再指示の前に保存・停止し、更新差分・check・動作を再確認する。
+    en: From the differences and the behavior, write whether to accept it, leave it waiting or ask for a fix. If there's an unrelated change of speed, ask to have that value put back. If an old display stays, tell it the symptom, too. Save and stop before asking again, and check the updated differences, the check and the behavior again.
+  - ja: 任意の実PR経路：手順1の前にStarterの既存initでtimer.sb3から別の専用リポジトリを準備しておくと、AGENTS.md・CLAUDE.md・Issue/PR書式・Check projectのワークフローを再利用できる。作業ブランチを作る前にmainを保持し、別途許可がある場合だけStarterのpublishで練習用非公開リポジトリを作る。Issueの作成・コミット・push・PR作成は対象、差分、権限を確認し個別承認してAIに委任できる。ローカル準備とリモート送信は別の作業。
+    en: 'Optional route with a real PR: before step 1, prepare a separate repository from timer.sb3 with init of the Starter, and you can reuse its AGENTS.md, CLAUDE.md, Issue and PR forms and Check project workflow. Keep main as it is before making the working branch, and make a private practice repository with publish of the Starter only if that''s allowed separately. You can leave making the Issue, committing, pushing and creating the PR to the AI after checking the target, the differences and the permissions and approving each one. Local preparation and sending to a remote are separate jobs.'
+  - ja: 実PRを作成できた場合はCheck projectの結果・未検査項目を読み、Editorの「マージ」→「PR一覧」→「変更ファイル」でブロック差分を確認できる環境なら確認する。AI側がリモートへの送信権限を得たこととEditor側がPRを読めることは別で、非公開PRをEditorで見るには対応する接続・読取権限が必要。接続しない場合はローカル差分、GitHubの画面または許可された公開練習PRで確認する。Editorの確認済み印はレビュー送信ではなく、レビュー送信・マージ・リリースは個別承認。
+    en: If you could make a real PR, read the results of Check project and what it doesn't check, and if your environment allows it, look at the block differences with "Merge" → "Pull requests" → "Files changed" in the Editor. The AI having permission to send to a remote and the Editor being able to read the PR are different things. To see a private PR in the Editor, you need a supported connection and read permission. If you don't connect, check with the local differences, the GitHub pages or an allowed public practice PR. The "Reviewed" mark in the Editor doesn't send a review, and sending a review, merging and releasing each need separate approval.
+  - ja: プレイ中は結果非表示、右移動5歩、星5個、20秒、星1個で1点。時間切れ（0秒）では操作/加点が停止しTIME UP、クリア時にCLEAR。
+    en: During play the result is hidden, with 5 steps to the right, 5 stars, 20 seconds and 1 point per star. When time runs out (0 seconds), controls and scoring stop and TIME UP appears. On a clear, CLEAR appears.
+  - ja: TIME UP直後の再開始→クリア、およびCLEAR直後の再開始→時間切れを実際に試し、再開始時の20秒・0点・非表示と次の結果の正しさを確かめる。未達のクリア試行など未実施項目は区別する。
+    en: You really try a restart right after TIME UP → a clear, and a restart right after CLEAR → time up, and check the 20 seconds, 0 points and hidden display on the restart, and that the next result is right. Keep apart what wasn't done, such as a clear you couldn't reach.
+  - ja: 開始mainを保護し、終了表示以外の過剰変更がないかブロック単位に確認する。AIによる構造検査、実CI、実行テスト、模擬CIの証拠を区別し、採否と修正要求を記録する。
+    en: You protect the starting main, and check block by block that nothing but the end display was changed. You keep apart the evidence from the AI's structure check, a real CI, running tests and the mock CI, and record your decision and requests for fixes.
+  - ja: 実PRを使った場合は、対象Issue・ブランチ・差分・Check project・承認範囲と人によるレビューを確認。未作成・未送信・未マージの状態を実行済みとしない。
+    en: If you used a real PR, you check the Issue, branch, differences, Check project, what was approved and a review by a person. You don't count something not created, not sent or not merged as done.
+  - ja: 意図外の変更・競合・検査失敗では上書きやマージせず止め、差分と症状を伝え直す。必要なら新しいtimerコピーでやり直す。GitHubの認証やCIが使えなくてもローカルレビューを続けられる。AI、ローカルGit、素材準備が難しい場合はtimer.sb3・end-screen.sb3・end-screen-overchange.sb3とmock-pr.jsonまたは許可された公開練習PRの読取を使い、固定資料・実測・未実施を区別する。
+    en: If there's a change you didn't intend, a conflict or a failed check, stop without overwriting or merging, and send back the differences and the symptom. If needed, start over with a new copy of timer. Even if you can't sign in to GitHub or use the CI, you can go on with a local review. If the AI, local Git or preparing assets is hard, use timer.sb3, end-screen.sb3, end-screen-overchange.sb3 and mock-pr.json, or read an allowed public practice PR, and keep fixed materials, measured and not done apart.
+  - ja: 一つの仕事を一つの提案へ
+    en: One job, one proposal
+  - ja: Issue：クリア・時間切れ・再開始の表示条件を決める
+    en: 'Issue: when to show clear, time up, restart'
+  - ja: branch：対象範囲だけ変更
+    en: 'branch: change only what''s in scope'
+  - ja: PR：差分と検証結果をレビュー
+    en: 'PR: review the differences and the test results'
+  - ja: 表示条件
+    en: When to show it
+  - ja: 範囲を限定
+    en: Limit the scope
+  - ja: PRを読む
+    en: Read the PR
+  - ja: CI合格とレビュー
+    en: Passing the CI, and a review
+  - ja: CIが用意された検査を実行
+    en: The CI runs the checks it was given
+  - ja: 緑でも検査にない変更は残る
+    en: Green, but changes it doesn't check remain
+  - ja: 差分と動作を照合し採否判断
+    en: Compare diff and behavior, then decide
+  - ja: CIの検査
+    en: CI checks
+  - ja: 未検査の部分
+    en: Not checked
+  - ja: 差分と動作
+    en: Diff and behavior
+  - ja: 模擬PRとブロック比較
+    en: Compare the mock PRs block by block
+  - ja: mainと二案の差分：右移動5→8は目的外
+    en: 'main and two proposals: right 5→8 isn''t asked'
+  - ja: TIME UP → 再開始非表示 → CLEARを確認
+    en: TIME UP → restart, hidden → CLEAR
+  - ja: 再開始→次の結果。回帰があれば修正要求
+    en: Restart → next result. Broken? Ask for a fix
+  - ja: 速度は対象外
+    en: Speed isn't asked
+  - ja: 終了表示
+    en: End display
+  - ja: 再開始を検査
+    en: Test a restart
+  - ja: AIにマージまで任せるの？
+    en: Do you let the AI merge it, too?
+  - ja: AIの完了報告と証拠を確認
+    en: Check the AI's report and the evidence
+  - ja: 修正されれば差分と検査を再確認
+    en: If fixed, check the diff and tests again
+  - ja: 人間の明示承認がある場合だけ取り込み
+    en: Merge only with a person's explicit approval
+  - ja: 報告と証拠
+    en: Report, evidence
+  - ja: 修正後も検査
+    en: Test after a fix
+  - ja: 人の承認
+    en: Person approves

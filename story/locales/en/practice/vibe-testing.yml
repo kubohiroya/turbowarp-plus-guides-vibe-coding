@@ -1,0 +1,112 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-testing.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 動いているから大丈夫？
+    en: It works, so is it OK?
+  - ja: 12〜18分
+    en: 12–18 minutes
+  - ja: 別タブに timer.sb3（正常版）、timer-bad-reset.sb3（再スタート時に初期化忘れ）、double-score.sb3（二重加点）、timer-bad-end.sb3（0秒の終了条件抜け）を用意する。開始条件は制限時間20秒、得点0。
+    en: In other tabs, get timer.sb3 (good version), timer-bad-reset.sb3 (forgets to reset on a restart), double-score.sb3 (scores twice) and timer-bad-end.sb3 (no end condition at 0 seconds) ready. They start with a time limit of 20 seconds and a score of 0.
+  - ja: 正常系・境界値・再実行・回帰を検証し、構造検査と機能テストを区別する。
+    en: Test the normal case, boundary values, playing again and regressions, and tell a structure check from a functional test.
+  - ja: 制限時間20秒と終了時の動作を確認して。再スタートでは得点0・時間20秒、プレイ中に星を1個取ったら1点、0秒以降は加点しない。移動は元どおり。各項目の確認方法と結果を区別して報告して。
+    en: Check the time limit of 20 seconds and what happens at the end. On a restart, the score is 0 and the time is 20 seconds; getting one star while playing gives 1 point; from 0 seconds on, nothing is added. The movement is as before. Report how you checked each item and the result separately.
+  - ja: 開始／再開始で得点0・時間20秒。星1個ごとに1点。時間0で終了して加点しない。既存の移動が保たれ、異常版は不合格にできる。
+    en: At the start and on a restart, the score is 0 and the time is 20 seconds. 1 point for each star. It ends when the time is 0, and nothing is added. The existing movement is kept, and you can fail the broken versions.
+  - ja: 正常版と失敗版で同じ開始条件を作り、各操作前の期待値を表に書く。
+    en: Set up the same starting conditions in the good and failing versions, and write the expected value before each step in a table.
+  - ja: 緑の旗など作品に用意された開始操作を行い、得点0・時間20秒を確認。
+    en: Start the project with its start control, such as the green flag, and check a score of 0 and a time of 20 seconds.
+  - ja: プレイ中に星を1個取って得点差を記録し、制限時間0秒に達しても加点しないか観察。
+    en: While playing, get one star and record how much the score changed. Observe that nothing is added after the time limit reaches 0 seconds.
+  - ja: 再スタートし、得点と時間の初期値を記録。既存の移動も確認。
+    en: Restart, and record the starting values of the score and time. Check the existing movement too.
+  - ja: 初期化忘れ版・二重加点版・終了条件抜け版で同じ試験を繰り返し、期待・実測・合否・版・再現手順を残す。
+    en: Repeat the same tests on the version that forgets to reset, the one that scores twice and the one with no end condition. Keep the expected and measured values, pass or fail, the version and the steps to reproduce.
+  - ja: sb3-toolchain checkを実施できる環境では版と結果を記録。機能テストとは別の証拠として扱う。
+    en: If you can run sb3-toolchain check in your environment, record the version and the result. Treat it as evidence separate from the functional tests.
+  - ja: 正常版が所定の機能テストを満たすことを観察した。
+    en: You observed that the good version passes the functional tests.
+  - ja: 初期化忘れ版・二重加点版・終了条件抜け版の失敗を期待値と実測値で示した。
+    en: You showed with expected and measured values that the versions that forget to reset, score twice and have no end condition fail.
+  - ja: 0秒および再実行の条件をテストした。
+    en: You tested the conditions at 0 seconds and on playing again.
+  - ja: 構造検査と実行結果を区別し、未実施の項目に合格を付けていない。
+    en: You kept the structure check and the results of running it apart, and didn't mark anything not done as passed.
+  - ja: AIやCIのアカウントは不要。教材の固定例で期待値を記述し、利用可能なSB3で動作確認する。実行できない場合は記録済み観察との比較を行い、実操作・構造検査は未実施と表示する。
+    en: You don't need an AI or CI account. Write the expected values from the fixed examples in the lesson, and check the behavior with the SB3s you can use. If you can't run them, compare with the recorded observations, and mark the real operations and the structure check as not done.
+  - ja: source-folders.zipからtimerフォルダの使い捨てコピーを作る。比較用にtimer.sb3、timer-bad-reset.sb3、double-score.sb3、timer-bad-end.sb3を別々に用意する（書き換え不要）。
+    en: Make a disposable copy of the timer folder from source-folders.zip. For comparing, get timer.sb3, timer-bad-reset.sb3, double-score.sb3 and timer-bad-end.sb3 ready separately (no need to change them).
+  - ja: 共通の実AI導入ガイドに従い、別タブのPlus Editorでtimerのコピーを開き、開始時の得点・制限時間・移動を確認する。停止・保存し、同じコピーをAIで開いて同梱ルールを確認する。
+    en: Following the shared real-AI setup guide, open the copy of timer in Plus Editor in another tab, and check the score, time limit and movement at the start. Stop and save, open the same copy with the AI, and have it check the rules that come with it.
+  - ja: 単元の「指示の例」を送って、版・操作・期待値・実測値・合否を記入するテスト表と確認手順を提案させる。この単元ではコードや素材を書き換えないよう明示し、構造検査を行う場合は必要な処理だけ許可してAIに任せ、版・実行結果を聞く。
+    en: Send the "Example request" of the unit, and have the AI propose a test table with the version, steps, expected value, measured value and pass or fail, and how to check. Say clearly that code and assets must not be rewritten in this unit. If you do a structure check, allow only what's needed, leave it to the AI, and ask for the version and the result.
+  - ja: 人がPlus Editorでtimerを実行し、開始時0点・20秒、星1個で1点、時間切れ後の加点停止、再スタート時の初期化、既存の移動を確認して実測値を記録する。検査報告だけで機能テスト済みにしない。
+    en: A person runs timer in Plus Editor, checks 0 points and 20 seconds at the start, 1 point for a star, no scoring after time runs out, the reset on a restart and the existing movement, and records the measured values. Don't count it as functionally tested from the check report alone.
+  - ja: 固定の初期化忘れ版・二重加点版・終了条件抜け版をそれぞれ別タブで同じ条件で試す。区別してテスト表に記入し、AIには観察した結果を伝えて未確認項目や失敗時の再現手順を整理してもらう。
+    en: Try the fixed versions that forget to reset, score twice and have no end condition under the same conditions, each in its own tab. Write them separately in the test table, tell the AI what you observed, and have it sort out what hasn't been checked and the steps to reproduce the failures.
+  - ja: AIの結果が予想や実測と違う場合は根拠を問い直す。書き換えが行われた場合は実行や取り込みを中断して差分を確認し、未変更の練習コピーでテストを続ける。
+    en: If the AI's results differ from your prediction or measurements, ask it for the evidence. If it rewrote something, stop running and taking in changes, check the differences, and go on testing with an unchanged practice copy.
+  - ja: 正常版に対して、開始・再開始0点と20秒、1個につき1点、0秒で終了して加点しないこと、既存の移動の各条件を確認したか。
+    en: 'For the good version, did you check each condition: 0 points and 20 seconds at the start and on a restart, 1 point for each star, ending at 0 seconds with nothing added, and the existing movement?'
+  - ja: 3つの異常版について、どの条件が不合格かを期待値・実測値とともに記録したか。
+    en: For the three broken versions, did you record which conditions fail, with the expected and measured values?
+  - ja: AIが提案した手順、構造検査の報告、Editorで実測した値、未実施項目を区別したか。
+    en: Did you keep apart the steps the AI proposed, the report of the structure check, the values you measured in the Editor, and what wasn't done?
+  - ja: AIによるテスト計画作成や構造検査ができなくても、既存の4作品と固定資料で自分のテスト表を作って実行する。実行できない場合は未実施と記録する。
+    en: Even if an AI can't make a test plan or run the structure check, make your own test table with the four existing projects and the fixed materials, and run it. If you can't run it, record it as not done.
+  - ja: 同じ条件で確かめる
+    en: Check under the same conditions
+  - ja: 期待：開始時0点・20秒
+    en: 'Expected: 0 points, 20 seconds at the start'
+  - ja: 操作：星1個取得
+    en: 'Do: get one star'
+  - ja: 実測：1点なら合格
+    en: 'Measured: 1 point is a pass'
+  - ja: 0点・20秒
+    en: 0 points, 20 sec.
+  - ja: 星1個
+    en: 1 star
+  - ja: 1点なら合格
+    en: '1 point: pass'
+  - ja: 境界値のテスト
+    en: Testing boundary values
+  - ja: 残り1秒：プレイ中
+    en: '1 second left: playing'
+  - ja: 残り0秒：終了
+    en: '0 seconds left: ended'
+  - ja: 終了後：加点しない
+    en: 'After the end: no more points'
+  - ja: 残り1秒
+    en: 1 second left
+  - ja: 残り0秒
+    en: 0 seconds left
+  - ja: 加点しない
+    en: No more points
+  - ja: 再実行の確認
+    en: Check playing again
+  - ja: 1回目：終了まで遊ぶ
+    en: 'First game: play to the end'
+  - ja: 再開始：得点・時間を見る
+    en: 'Restart: look at the score and time'
+  - ja: 前の得点が残れば不合格
+    en: If the old score is there, it fails
+  - ja: 終了まで
+    en: To the end
+  - ja: 再開始
+    en: Restart
+  - ja: 前の点は失敗
+    en: 'Old score: fail'
+  - ja: CI成功だけで完成？
+    en: Is it finished if only the CI passes?
+  - ja: 構造検査が成功
+    en: The structure check passes
+  - ja: 実行すると2点増加
+    en: When you run it, you get 2 points
+  - ja: 機能テストでは失敗
+    en: The functional test fails
+  - ja: 構造は合格
+    en: 'Structure: pass'
+  - ja: 実際は2点
+    en: Really 2 points
+  - ja: 機能は失敗
+    en: 'Function: fail'

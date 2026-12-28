@@ -8,3 +8,5 @@ story/vibe-coding.k4.yml
 *.log
 
 docs/glossary.html
+docs/en/
+.tmp/

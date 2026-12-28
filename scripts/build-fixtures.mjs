@@ -8,10 +8,15 @@ import {deflateRawSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {localizeProject} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {readDs930,ds930Panel} from './ds930-references.mjs';
-const out = fileURLToPath(new URL('../docs/exercises/', import.meta.url));
+import {languageLinks,localeArgument,wording, pageLinks} from './locale.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
+// 日本語で作った作品の名前だけを訳すので、英語版もブロックの構成は同じになる。
+const locale = localeArgument(process.argv), t = await wording(root, locale, ['fixtures','ds930']);
+const out = path.join(root,'docs',locale??'','exercises/');
 const ds930 = await readDs930(root, JSON.parse(await readFile(path.join(root,'story/course.json'),'utf8')).lessons);
+if (locale) { ds930.scope = t(ds930.scope); ds930.document.title = t(ds930.document.title); }
 const md5 = b=>createHash('md5').update(b).digest('hex');
 const sha256 = b=>createHash('sha256').update(b).digest('hex');
 // ZIP local and central directory records, fixed DOS epoch and ordering.
@@ -125,12 +130,12 @@ function project(spec){const files={};const costume=(name,bytes,w,h)=>{let id=md
   targets.push(target('終了表示',b.blocks,[costume('クリア',banner('#186e56','CLEAR'),224,100),costume('終了',banner('#ad3d50','TIME UP'),224,100)],{visible:false,x:0,y:75,layerOrder:spec.stars+2}));}
  const monitors=['score','goal',...(spec.timer?['timer']:[]),'state'].map((v,i)=>({id:V[v][1],mode:'default',opcode:'data_variable',params:{VARIABLE:V[v][0]},spriteName:null,value:stage.variables[V[v][1]][1],width:0,height:0,x:5,y:5+i*29,visible:true,sliderMin:0,sliderMax:100,isDiscrete:true}));
  const project={targets,monitors,extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:'プラとモコ / バイブコーディング練習 fixture'}};
- validate(project,files,spec);files['project.json']=Buffer.from(JSON.stringify(project,null,2)+'\n');return {project,files};
+ validate(project,files,spec);files['project.json']=Buffer.from(JSON.stringify(locale?localizeProject(project,t.catalog):project,null,2)+'\n');return {project,files};
 }
 function validate(project,files,spec){assert.equal(project.targets.filter(t=>t.isStage).length,1);assert.equal(project.targets.filter(t=>/^星\d+$/.test(t.name)).length,spec.stars);const all=new Set(project.targets.map(t=>t.name));assert.equal(all.size,project.targets.length);for(const t of project.targets){for(const asset of [...t.costumes,...t.sounds]){assert.ok(files[asset.md5ext]);assert.equal(md5(files[asset.md5ext]),asset.assetId);}for(const [id,b] of Object.entries(t.blocks)){assert.equal(b.topLevel,b.parent===null,`${t.name} ${id} parent`);if(b.next){assert.ok(t.blocks[b.next]);assert.equal(t.blocks[b.next].parent,id);}for(const links of Object.values(b.inputs)){for(const ref of links.slice(1)){if(typeof ref==='string'){assert.ok(t.blocks[ref],`${t.name} ${id} ${ref}`);assert.equal(t.blocks[ref].parent,id);}}}if(b.fields.VARIABLE){const [n,v]=b.fields.VARIABLE;assert.ok(t.variables[v]?.[0]===n||project.targets[0].variables[v]?.[0]===n,`${t.name} variable ${v}`);}}}}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Learning-specific rules based on the Project Folder Starter contract; not a live GitHub repository.
-const practiceRules=Buffer.from(`# エージェント向けの作業ルール（使い捨て練習作品）
+const practiceRules=Buffer.from(await t.document('AGENTS.md',`# エージェント向けの作業ルール（使い捨て練習作品）
 
 このフォルダは TurboWarp Plus Editor と sb3-toolchain v1 の作品フォルダです。[Project Folder Starter の作業ルール](https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/ja/AGENTS.md) を、講座の安全なローカル練習に合わせています。実行できる操作を列挙しても、人の承認に代わるものではありません。
 
@@ -162,14 +167,14 @@ SB3を再生成する場合は、出力先の上書きを許可された練習�
 \`\`\`bash
 npx --yes @kubohiroya/sb3-toolchain@0.35.3 build . --output dist/practice.sb3 --yes
 \`\`\`
-`);
+`));
 // Standard source format v1 (no embedded extensions). Each folder is self-contained.
 function sourceFiles(id){
  const {files}=project({...baseSpec,...variants[id]});
  const entries=Object.keys(files).sort((a,b)=>a.localeCompare(b,'en'));
  return {'sb3-source.json':Buffer.from(JSON.stringify({formatVersion:1,project:'project.source.json',embeddedExtensions:'embedded-extensions.json',assetsDirectory:'assets',archiveEntries:entries},null,2)+'\n'),
  'embedded-extensions.json':Buffer.from('{"formatVersion":1,"extensions":[]}\n'),'project.source.json':files['project.json'],
- 'AGENTS.md':practiceRules,'CLAUDE.md':Buffer.from('@AGENTS.md\n\n練習作品の作業ルールは AGENTS.md を読み、従ってください。\n'),'.gitignore':Buffer.from('/dist/\n'),
+ 'AGENTS.md':practiceRules,'CLAUDE.md':Buffer.from('@AGENTS.md\n\n'+t('練習作品の作業ルールは AGENTS.md を読み、従ってください。')+'\n'),'.gitignore':Buffer.from('/dist/\n'),
  ...Object.fromEntries(Object.entries(files).filter(([k])=>k!=='project.json').map(([k,v])=>['assets/'+k,v]))};
 }
 async function materializeSource(dir,id){
@@ -204,17 +209,19 @@ async function makeHistory(name,steps,branches=[]){
  }finally{await rm(dir,{recursive:true,force:true});}
 }
 await mkdir(out,{recursive:true});let list=[];for(const [id,config] of Object.entries(variants)){
- const spec={...baseSpec,...config},result=project(spec),bytes=zip(result.files),filename=`${id}.sb3`;await writeFile(path.join(out,filename),bytes);list.push({id,title:spec.title,description:spec.purpose,filename,sha256:sha256(bytes),bytes:bytes.length,expected:{stars:spec.stars,positions:Array.from({length:spec.stars},(_,i)=>(i-2)*spec.spacing),spacing:spec.spacing,right:spec.right,left:spec.left,up:5,down:5,timer:spec.timer,timerOnly:spec.timerOnly,scorePerStar:spec.double?2:1,restartScore:spec.badReset?'保持（誤例）':0,postTimeoutInput:spec.timerOnly?'動く（未終了）':spec.badEnd?'動く（誤例）':'停止',postTimeoutScore:spec.timerOnly?'加点（未終了）':spec.badEnd?'加点（誤例）':'停止',effect:spec.sound,banner:spec.banner,enemy:!!spec.enemy}});
+ const spec={...baseSpec,...config},result=project(spec),bytes=zip(result.files),filename=`${id}.sb3`;await writeFile(path.join(out,filename),bytes);list.push({id,title:t(spec.title),description:t(spec.purpose),filename,sha256:sha256(bytes),bytes:bytes.length,expected:{stars:spec.stars,positions:Array.from({length:spec.stars},(_,i)=>(i-2)*spec.spacing),spacing:spec.spacing,right:spec.right,left:spec.left,up:5,down:5,timer:spec.timer,timerOnly:spec.timerOnly,scorePerStar:spec.double?2:1,restartScore:spec.badReset?t('保持（誤例）'):0,postTimeoutInput:spec.timerOnly?t('動く（未終了）'):spec.badEnd?t('動く（誤例）'):t('停止'),postTimeoutScore:spec.timerOnly?t('加点（未終了）'):spec.badEnd?t('加点（誤例）'):t('停止'),effect:spec.sound,banner:spec.banner,enemy:!!spec.enemy}});
 }
 const history=[
- await makeHistory('history-intro',[['base','A: 基準の5個'],['six-stars','B: 星を6個に変更']]),
- await makeHistory('history-restore',[['base','A: 基準'],['timer','B: 正常な時間制限'],['double-score','C: 二重加点の不具合']]),
- await makeHistory('history-alternatives',[['timer','A: 星5個・20秒']],[['stars','difficulty-stars','B: 星6個・20秒'],['time','difficulty-time','C: 星5個・15秒']]),
+ await makeHistory('history-intro',[['base',t('A: 基準の5個')],['six-stars',t('B: 星を6個に変更')]]),
+ await makeHistory('history-restore',[['base',t('A: 基準')],['timer',t('B: 正常な時間制限')],['double-score',t('C: 二重加点の不具合')]]),
+ await makeHistory('history-alternatives',[['timer',t('A: 星5個・20秒')]],[['stars','difficulty-stars',t('B: 星6個・20秒')],['time','difficulty-time',t('C: 星5個・15秒')]]),
 ];
 const allFolders=zip(Object.fromEntries(Object.keys(variants).flatMap(id=>Object.entries(sourceFiles(id)).map(([k,v])=>[id+'/'+k,v]))));await writeFile(path.join(out,'source-folders.zip'),allFolders);
-const mock={kind:'mock-record',warning:'実GitHub/CI/コーディングエージェントの結果ではない。採否判断用に固定した模擬記録。生成時の構造検査以外の実行テスト結果は保証しない。',initial:'timer.sb3',request:'終了画面だけ追加し、星の数・得点・移動・制限時間は変えない。緑の旗で再開始したら結果表示を隠し、次のクリア・時間切れを正しく表示する。',candidates:[{file:'end-screen.sb3',changes:['終了表示スプライトを追加'],simulatedCI:'pass（模擬）',tests:['クリア時のCLEAR表示','時間切れのTIME UP表示','右移動5を維持','再開時の表示を隠す','TIME UP→再開始→CLEAR','CLEAR→再開始→TIME UP']},{file:'end-screen-overchange.sb3',changes:['終了表示スプライトを追加','右矢印の移動5→8（依頼外）'],simulatedCI:'pass（模擬）',tests:['終了表示','右移動5を維持する条件は満たさない']}]};
+const mock=t.all({kind:'mock-record',warning:'実GitHub/CI/コーディングエージェントの結果ではない。採否判断用に固定した模擬記録。生成時の構造検査以外の実行テスト結果は保証しない。',initial:'timer.sb3',request:'終了画面だけ追加し、星の数・得点・移動・制限時間は変えない。緑の旗で再開始したら結果表示を隠し、次のクリア・時間切れを正しく表示する。',candidates:[{file:'end-screen.sb3',changes:['終了表示スプライトを追加'],simulatedCI:'pass（模擬）',tests:['クリア時のCLEAR表示','時間切れのTIME UP表示','右移動5を維持','再開時の表示を隠す','TIME UP→再開始→CLEAR','CLEAR→再開始→TIME UP']},{file:'end-screen-overchange.sb3',changes:['終了表示スプライトを追加','右矢印の移動5→8（依頼外）'],simulatedCI:'pass（模擬）',tests:['終了表示','右移動5を維持する条件は満たさない']}]});
 await writeFile(path.join(out,'mock-pr.json'),JSON.stringify(mock,null,2)+'\n');
-await writeFile(path.join(out,'evaluation.md'),await readFile(new URL('../exercises/evaluation.md',import.meta.url)));
-await writeFile(path.join(out,'manifest.json'),JSON.stringify({version:1,source:'scripts/build-fixtures.mjs',scope:'使い捨てのScratch 3作品。DSL教材とは別ウィンドウで開く。ここに記載する検査は生成時の構造検査のみ。実Editorの操作・プレイテスト、GitHubやAIとの連携結果は各実習・検証記録で区別する。',controls:'緑の旗で開始/再開始、矢印キーを短く1回押して移動、星に触れると加点。プレイヤーは(-210,0)。上/下キー5歩。時間処理ありの作品は途中で停止しないこと。timer-only は時間表示のみ（0秒では終了しない）。',variants:list,history,sourceFolders:{filename:'source-folders.zip',sha256:sha256(allFolders)},examplePR:'mock-pr.json',evaluation:'evaluation.md'},null,2)+'\n');
-await writeFile(path.join(out,'index.html'),`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>バイブコーディング練習作品</title><style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:1760px;margin:auto;padding:1rem;line-height:1.65}li{margin-bottom:1rem}.warn{border-left:.25rem solid #b45309;padding-left:1rem}code{overflow-wrap:anywhere}</style></head><body><h1>練習作品（独立して開く）</h1><p><a href="../">講座目次に戻る</a> · <a href="../talk-lessons/environment.html">環境別能力表</a> · <a href="../talk-lessons/real-ai.html">実AI導入ガイド</a></p><p class="warn">講座の会話を残すため、以下の作品は別のエディタータブで開いてください。AIアカウントは不要。誤例も含みます。実サービスや操作の結果を記録したものではありません。練習を飛ばした場合は実施済みにしないでください。</p><p>緑の旗で開始、矢印キーを短く1回押して移動し、星に触れると加点します。時間処理ありの作品は20秒（案Cは15秒）。timer-only は時間表示だけを追加した中間状態で、0秒でもゲームは終了しません。実作品や秘密情報をAIに渡さないでください。</p><ul>${list.map(x=>`<li><a href="${x.filename}" download>${esc(x.title)}（${x.filename}）</a><br>${esc(x.description)}<br>星${x.expected.stars}個、間隔${x.expected.spacing}、右${x.expected.right}歩・左${x.expected.left}歩、${x.expected.timer?x.expected.timer+'秒':'制限時間なし'}</li>`).join('')}</ul><h2>模擬PR/CI</h2><p><a href="mock-pr.json">終了画面の変更候補と模擬CIの記録</a>。実際のPRは作成しません。</p><h2>作品フォルダ・Git履歴の用意</h2><p><a href="source-folders.zip" download>全作品の展開ソース（作品フォルダ形式v1）</a>。展開後に各作品名のフォルダを選択します。元作品ではなく、使い捨てのコピーで作業します。</p><ul><li><a href="history-intro.zip" download>history-intro.zip</a>（A 基準の5個 → B 星6個）</li><li><a href="history-restore.zip" download>history-restore.zip</a>（A 基準 → B 時間制限 → C 二重加点）</li><li><a href="history-alternatives.zip" download>history-alternatives.zip</a>（Aを起点に stars と time ブランチ）</li></ul><p>履歴付きZIPは展開すると隠しフォルダ .git を含む独立した練習用リポジトリになります。架空の作者名とコミット、リモートなし。ローカルのコミット記録者（Fixture Author / fixture@example.invalid）を設定済みです。対応するPlus Editorで、展開フォルダを別タブで開いてGit履歴を確認します。対応環境以外は各SB3版の比較に留め、実操作は未実施と記録します。過去版の復元は必ず対象差分を確認して許可し、実作品を変更しないでください。全ZIPはネットワーク接続・自動送信を行いません。実際の操作・実行結果は、生成時の構造検査や固定観察例と区別して記録してください。</p><p><a href="evaluation.md" download>学習評価・実習記録シート（Markdown）</a></p><p><a href="manifest.json">構成・期待値・SHA-256（JSON）</a></p>${ds930Panel(ds930,'../','../talk-lessons/index.html#ds930-references')}</body></html>\n`);
+await writeFile(path.join(out,'evaluation.md'),await t.document('evaluation.md',await readFile(new URL('../exercises/evaluation.md',import.meta.url),'utf8')));
+await writeFile(path.join(out,'manifest.json'),JSON.stringify({version:1,source:'scripts/build-fixtures.mjs',scope:t('使い捨てのScratch 3作品。DSL教材とは別ウィンドウで開く。ここに記載する検査は生成時の構造検査のみ。実Editorの操作・プレイテスト、GitHubやAIとの連携結果は各実習・検証記録で区別する。'),controls:t('緑の旗で開始/再開始、矢印キーを短く1回押して移動、星に触れると加点。プレイヤーは(-210,0)。上/下キー5歩。時間処理ありの作品は途中で停止しないこと。timer-only は時間表示のみ（0秒では終了しない）。'),variants:list,history,sourceFolders:{filename:'source-folders.zip',sha256:sha256(allFolders)},examplePR:'mock-pr.json',evaluation:'evaluation.md'},null,2)+'\n');
+const indexPage=`<!doctype html><html lang="${locale??'ja'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t('バイブコーディング練習作品')}</title><style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:1760px;margin:auto;padding:1rem;line-height:1.65}li{margin-bottom:1rem}.warn{border-left:.25rem solid #b45309;padding-left:1rem}code{overflow-wrap:anywhere}</style></head><body>${languageLinks(root,locale,'exercises/index.html')}<h1>${t('練習作品（独立して開く）')}</h1><p><a href="../">${t('講座目次に戻る')}</a> · <a href="../talk-lessons/environment.html">${t('環境別能力表')}</a> · <a href="../talk-lessons/real-ai.html">${t('実AI導入ガイド')}</a></p><p class="warn">${t('講座の会話を残すため、以下の作品は別のエディタータブで開いてください。AIアカウントは不要。誤例も含みます。実サービスや操作の結果を記録したものではありません。練習を飛ばした場合は実施済みにしないでください。')}</p><p>${t('緑の旗で開始、矢印キーを短く1回押して移動し、星に触れると加点します。時間処理ありの作品は20秒（案Cは15秒）。timer-only は時間表示だけを追加した中間状態で、0秒でもゲームは終了しません。実作品や秘密情報をAIに渡さないでください。')}</p><ul>${list.map(x=>`<li><a href="${x.filename}" download>${esc(t('{title}（{file}）',{title:x.title,file:x.filename}))}</a><br>${esc(x.description)}<br>${t('星{stars}個、間隔{spacing}、右{right}歩・左{left}歩、{time}',{...x.expected,time:x.expected.timer?t('{n}秒',{n:x.expected.timer}):t('制限時間なし')})}</li>`).join('')}</ul><h2>${t('模擬PR/CI')}</h2><p><a href="mock-pr.json">${t('終了画面の変更候補と模擬CIの記録')}</a>${t('。実際のPRは作成しません。')}</p><h2>${t('作品フォルダ・Git履歴の用意')}</h2><p><a href="source-folders.zip" download>${t('全作品の展開ソース（作品フォルダ形式v1）')}</a>${t('。展開後に各作品名のフォルダを選択します。元作品ではなく、使い捨てのコピーで作業します。')}</p><ul><li><a href="history-intro.zip" download>history-intro.zip</a>${t('（A 基準の5個 → B 星6個）')}</li><li><a href="history-restore.zip" download>history-restore.zip</a>${t('（A 基準 → B 時間制限 → C 二重加点）')}</li><li><a href="history-alternatives.zip" download>history-alternatives.zip</a>${t('（Aを起点に stars と time ブランチ）')}</li></ul><p>${t('履歴付きZIPは展開すると隠しフォルダ .git を含む独立した練習用リポジトリになります。架空の作者名とコミット、リモートなし。ローカルのコミット記録者（Fixture Author / fixture@example.invalid）を設定済みです。対応するPlus Editorで、展開フォルダを別タブで開いてGit履歴を確認します。対応環境以外は各SB3版の比較に留め、実操作は未実施と記録します。過去版の復元は必ず対象差分を確認して許可し、実作品を変更しないでください。全ZIPはネットワーク接続・自動送信を行いません。実際の操作・実行結果は、生成時の構造検査や固定観察例と区別して記録してください。')}</p><p><a href="evaluation.md" download>${t('学習評価・実習記録シート（Markdown）')}</a></p><p><a href="manifest.json">${t('構成・期待値・SHA-256（JSON）')}</a></p>${ds930Panel(ds930,'../','../talk-lessons/index.html#ds930-references',t,locale?'../../':'../')}</body></html>\n`;
+await writeFile(path.join(out,'index.html'),locale?pageLinks(indexPage):indexPage);
+t.finish(['fixtures']);
 console.log(`${list.length} standalone SB3 fixtures generated and structurally checked.`);

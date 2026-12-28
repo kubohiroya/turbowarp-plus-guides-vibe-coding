@@ -1,0 +1,114 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-showcase.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIとつくった作品を発表しよう
+    en: Present a project you made with an AI
+  - ja: 20〜30分
+    en: 20–30 minutes
+  - ja: 基準作品または連続実習で作った作品の複製。固定変更案とライセンス・評価記録を用意する。
+    en: A copy of the base project, or of the project you made through the course. Get the fixed proposals and your license and assessment records ready.
+  - ja: 自分の作品について目的・仕様・実装・テスト・改善・採否を証拠と共に説明できる。公開の責任を理解する。
+    en: Explain the purpose, specification, implementation, tests, improvements and decisions for your own project, with evidence. Understand the responsibility of publishing.
+  - ja: 目的：星集めゲームの[対象機能]を改善する。完成条件：[具体的に観察可能な結果]。維持する仕様：[変えない操作とルール]。可能なら小さな変更で実装し、変更箇所、テスト方法・結果、未実施事項と素材の出典を報告してください。送信・公開は許可なく行わないでください。
+    en: 'Purpose: improve [the feature] of the star-collecting game. Done when: [a result you can observe]. Keep: [the controls and rules that must not change]. If possible, make it a small change, and report what you changed, how you tested it and the results, what wasn''t done, and where the assets come from. Don''t send or publish without permission.'
+  - ja: 仕様を満たす一つの変更を選び、テストと差分、採否・改善の理由を示した発表記録が作れる。公開は必須にしない。
+    en: You choose one change that meets the specification, and can make a presentation record with tests, differences, and reasons for accepting and improving. Publishing isn't required.
+  - ja: 作品を複製し、目的、変える機能一つ、完成条件、変えない条件を記述する。
+    en: Copy the project, and write its purpose, one feature to change, when it's done and what must not change.
+  - ja: 具体的な指示を作成し、許可済AI・固定案・自分での編集のいずれかを選ぶ。
+    en: Write a specific request, and choose an allowed AI, a fixed proposal or editing it yourself.
+  - ja: 変更前後の差分を読み、期待と実際の実行結果、失敗したケースや未実施項目を記録する。
+    en: Read the differences from before and after, and record the expected and real results, the cases that failed and what wasn't done.
+  - ja: 必要なら最小の修正と再テスト、安全な復元を行う。採用・保留の根拠を記録する。
+    en: If needed, make the smallest fix and retest, or restore safely. Record why you accept it or wait.
+  - ja: 発表メモ：目的・仕様、指示と編集方法、変更箇所、テスト結果、失敗と改善、採否の理由、AI使用範囲と素材の情報をまとめる。
+    en: 'Presentation notes: write up the purpose and specification, the request and how you edited, what changed, the test results, failures and improvements, the reasons for decisions, how far you used AI and information about the assets.'
+  - ja: 素材の帰属・ライセンス、個人情報・秘密、作者表示、共有先と公開許可を確認する。公開しないなら公開未実施と記載する。
+    en: Check the credits and licenses of the assets, personal information and secrets, how the author is shown, who you share with and permission to publish. If you don't publish, write "not published".
+  - ja: 目的、完成条件、非変更条件が記述されているか。
+    en: Are the purpose, when it's done and what must not change written down?
+  - ja: 変更前後・実行結果・未実施項目が証拠として示されているか。
+    en: Are before and after, the results of running it and what wasn't done shown as evidence?
+  - ja: 採否と改善を観察に基づいて説明できるか。
+    en: Can you explain your decisions and improvements from what you observed?
+  - ja: AI使用範囲または固定案/手動編集が明確で、素材帰属・個人情報・秘密・公開許可の確認を行ったか。未公開でも合格にできる。
+    en: Is it clear how far AI was used, or that it was a fixed proposal or edited by hand, and did you check asset credits, personal information, secrets and permission to publish? You can pass without publishing.
+  - ja: AIアカウント不要。固定案を選ぶか手動で作品を変更し、同じ記録・説明・確認を行う。実際の公開やGitHub登録は必須にしない。操作不能な項目は未実施、固定資料の評価は模擬と記録する。
+    en: You don't need an AI account. Choose a fixed proposal or change the project by hand, and make the same records, explanations and checks. Really publishing or registering on GitHub isn't required. Record what you can't do as not done, and judging fixed materials as mock.
+  - ja: source-folders.zipのbaseまたはtimerの独立コピー、あるいは自分がここまで作った保存済み作品フォルダの別コピーを用意する。比較用に変更前の作品を残し、最初から公開を目的にしない。固定案（例：six-stars.sb3、sound.sb3、end-screen.sb3）も参照できる。
+    en: Prepare a separate copy of base or timer from source-folders.zip, or another copy of the saved project folder you've made so far. Keep the project from before the change for comparing, and don't make publishing the goal from the start. You can also look at the fixed proposals (such as six-stars.sb3, sound.sb3 and end-screen.sb3).
+  - ja: 別タブのEditorでコピーを開き、現在の動作を観察する。目的・変更機能一つ・観察できる完成条件・変えない仕様を書き、変更前の状態と確認方法を記録する。
+    en: Open the copy in the Editor in another tab, and observe how it behaves now. Write the purpose, one feature to change, conditions for done that you can observe and what must stay the same, and record the state before the change and how to check it.
+  - ja: 新しい画像や音が必要なら人がEditorで用意し、素材の名前・出典・利用条件を控える。作品を保存・停止してから、共通の実AI導入ガイドに従いCodexまたはClaude Codeで同じコピーを作業先にする。
+    en: If you need new images or sounds, a person prepares them in the Editor, and notes their names, sources and conditions of use. Save and stop the project, and following the shared real-AI setup guide, make the same copy the working folder of Codex or Claude Code.
+  - ja: 上の指示例の角括弧の部分を自分の仕様で埋めて送り、AIに限定変更と承認済み検査を依頼する。変更箇所・check/build結果・未実施・素材出典を報告させる。個人情報や認証情報はAIや作品に渡さない。
+    en: Fill in the parts in square brackets in the example request above with your own specification and send it. Ask the AI for the limited change and the checks you approved. Have it report what it changed, the results of check and build, what wasn't done and the sources of assets. Don't give personal information or sign-in details to the AI or put them in the project.
+  - ja: AIの書き込みが終わったらEditorで外部変更を確認し、必要なら作品全体を再読み込みする。基準とのブロック差分を読み、緑の旗で実行して完成条件・維持する既存機能・再開始時の動作を確認。AIの検査結果と実測を分けて記録する。
+    en: When the AI has finished writing, check for the external changes in the Editor, and reload the whole project if needed. Read the block differences from the base, run it with the green flag, and check the conditions for done, the existing features to keep, and what happens on a restart. Record the AI's check results and your measurements separately.
+  - ja: 期待に反した動作や過剰変更があれば停止・保存して、再現手順・期待値・非変更条件とともに修正を再依頼する。更新を反映して同じ条件で再テストする。戻すときは第11単元の安全な復元か変更前コピーを使い、人が採否を決める。
+    en: If it doesn't do what you expect, or something changed too much, stop and save, and ask for a fix again with the steps to reproduce, the expected values and what must not change. Take in the update, and test again under the same conditions. To go back, use the safe restore from Unit 11 or the copy from before the change. A person decides whether to accept it.
+  - ja: 完成版と変更前を残し、目的／仕様、指示、変更差分、期待と実測、失敗・改善、採否、AIの利用範囲と素材出典を発表メモにまとめる。保存や必要なコミットは人が判断し、AIに委任する場合は事前承認する。発表ではEditor上の動作や保存した作品・差分を示せる。公開、送信、マージは別判断。
+    en: Keep the finished version and the one from before, and write the purpose and specification, the request, the differences, expected and measured results, failures and improvements, decisions, how far AI was used and the sources of assets in your presentation notes. A person decides on saving and any commits needed, and approves beforehand if they're left to the AI. In the presentation, you can show it running in the Editor, or the saved project and differences. Publishing, sending and merging are separate decisions.
+  - ja: 完成条件を自分の言葉で伝え、変更・非変更条件をEditorのブロックと実行結果で説明できる。
+    en: You can say in your own words when it's done, and explain what changed and what didn't with the blocks and results in the Editor.
+  - ja: 期待／実測／検査結果／未実施を区別し、失敗と修正、採否理由を根拠とともに示す。比較用の元作品を失っていない。
+    en: You keep expected, measured, check results and not done apart, and show failures, fixes and reasons for your decisions with evidence. You haven't lost the original project for comparing.
+  - ja: 使用素材の出典・許可、AIの利用範囲、個人情報、公開の可否を確認する。公開をしない場合も発表を完成できる。
+    en: You check the sources and permission of the assets used, how far AI was used, personal information, and whether to publish. You can finish the presentation even if you don't publish.
+  - ja: AIを使えないときは固定案や自分でEditorを使う手動編集を選び、同じ発表メモを作る。変更反映や競合に失敗した場合は未保存内容を破棄せず停止し、安全な別コピーから再試行する。固定資料・実際のAI利用・手動編集・未実施は区別し、公開未実施でも完成としてよい。
+    en: If you can't use an AI, choose a fixed proposal or edit it by hand in the Editor yourself, and make the same presentation notes. If taking in a change fails or there's a conflict, stop without discarding unsaved contents, and try again from a safe separate copy. Keep fixed materials, real use of AI, editing by hand and not done apart. It counts as finished even if it isn't published.
+  - ja: 自分で決めて育てる
+    en: Decide for yourself, and grow it
+  - ja: 目的と完成条件を具体化
+    en: Make the purpose and conditions specific
+  - ja: 小さな変更を比較・実行
+    en: Compare and run small changes
+  - ja: 観察から改善し採否を決める
+    en: Improve from what you see, then decide
+  - ja: 完成条件
+    en: When it's done
+  - ja: 変更を実行
+    en: Run the change
+  - ja: 採否を決める
+    en: Accept or not
+  - ja: 発表は作品と開発の証拠
+    en: A presentation shows evidence of your work
+  - ja: 仕様と依頼内容を説明
+    en: Explain the specification and the request
+  - ja: 差分・テスト・失敗と改善
+    en: Differences, tests, failures, improvements
+  - ja: 採否理由と学びを伝える
+    en: Say why you decided, and what you learned
+  - ja: 仕様と依頼
+    en: Spec and request
+  - ja: 失敗と改善
+    en: Fail and improve
+  - ja: 理由と学び
+    en: Why, and lessons
+  - ja: 変更記録と発表
+    en: Record the changes, and present
+  - ja: 別タブで練習作品を複製
+    en: Copy the practice project in another tab
+  - ja: コード差分・実行結果を記録
+    en: Record the code differences and results
+  - ja: 採用内容と履歴・固定版を示す
+    en: 'Show what you accepted: history or fixed copy'
+  - ja: 練習用に複製
+    en: Copy to practice
+  - ja: 差分と実行
+    en: Diff and results
+  - ja: 採用した版
+    en: Accepted version
+  - ja: AI使用と公開は？
+    en: Using AI, and publishing?
+  - ja: AI・固定案・手動編集を区別
+    en: 'AI, fixed proposal or by hand: say which'
+  - ja: 素材の帰属と個人情報を確認
+    en: Check asset credits and personal information
+  - ja: 公開は任意、許可を確認してから
+    en: Publishing is optional; check permission first
+  - ja: 作り方を区別
+    en: Say how it's made
+  - ja: 素材と個人情報
+    en: Assets, privacy
+  - ja: 許可を確認
+    en: Check permission

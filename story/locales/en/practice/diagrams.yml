@@ -1,0 +1,24 @@
+# 図解に共通する語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 機能
+    en: Feature
+  - ja: 用語
+    en: Term
+  - ja: 基準
+    en: Base
+  - ja: 要求
+    en: Request
+  - ja: 実際
+    en: Reality
+  - ja: '#個'
+    en: '# stars'
+  - ja: '間隔 #'
+    en: 'Spacing #'
+  - ja: '場面 #'
+    en: 'Step #'
+  - ja: 共通の基準版
+    en: Shared base
+  - ja: 星の個数だけ
+    en: Only the stars
+  - ja: 制限時間だけ
+    en: Only the time

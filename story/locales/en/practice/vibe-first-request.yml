@@ -1,0 +1,108 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-first-request.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIにお願いしてみよう
+    en: Let's ask the AI
+  - ja: 8〜12分
+    en: 8–12 minutes
+  - ja: 目的、変更する対象と数値、変えない条件、確認方法を含む指示を書き、固定差分の採否を自分で決める。
+    en: Write a request with the purpose, the target and values to change, what must not change and how to check it, and decide for yourself whether to accept fixed differences.
+  - ja: 教材とは別に星5個・右矢印1回5歩のA、右のみ8歩のB、右以外の操作や星数・時間なども変えたCを独立した練習版として用意する。 練習用SB3の配布名：A=base.sb3、B=speed-8.sb3、C=overchange.sb3。
+    en: 'Apart from the lesson, get three separate practice versions ready: A with 5 stars and 5 steps per press of the right arrow, B with 8 steps to the right only, and C, which also changed other controls, the number of stars, the time and so on. Names of the practice SB3s: A = base.sb3, B = speed-8.sb3, C = overchange.sb3.'
+  - ja: 右矢印を1回押したときに進む距離を5歩から8歩にしてください。左・上下の移動、星の数、時間、得点などの操作とルールは変えないでください。変更した箇所と確認方法を教えてください。
+    en: Change the distance for one press of the right arrow from 5 steps to 8. Don't change moving left, up or down, or controls and rules such as the number of stars, the time and the score. Tell me what you changed and how to check it.
+  - ja: 模擬AIの回答例：「右矢印スクリプトの移動距離だけを8に変更しました。」Aは右1回で5歩、Bは8歩、Cは要求外の変更あり。Bを採用、Cを不採用と判断する。
+    en: 'Sample answer from the mock AI: "I changed only the distance in the right arrow script, to 8." One press of right is 5 steps in A and 8 in B, and C has changes nobody asked for. You accept B and turn down C.'
+  - ja: Aを止めて開始位置を揃え、右矢印1回のx座標の変化を予想し測る。左・上下の1回の入力、星の数、時間の扱いも記録する。
+    en: Stop A and line up the starting position. Predict how much the x position changes for one press of the right arrow, and measure it. Also record one press each of left, up and down, the number of stars and how the time works.
+  - ja: 具体的な指示と「もっと速くして」という曖昧な指示を比べる。
+    en: Compare the specific request with the vague one, "Make it faster."
+  - ja: Bを同じ開始位置と入力で動かし、右8歩、他の操作・ルール不変を測定・確認する。
+    en: 'Run B from the same starting position with the same input, and measure and check: 8 steps to the right, and the other controls and rules unchanged.'
+  - ja: Cで同様の動作確認とコード比較を行い、頼んでいない変更を探す。
+    en: Check how C behaves and compare its code in the same way, and look for changes nobody asked for.
+  - ja: B/Cのどちらを採用するか、測定値と差分を根拠に説明する。
+    en: Explain whether you accept B or C, using your measurements and the differences.
+  - ja: A右5歩・B右8歩を同条件で測定できる。
+    en: You can measure 5 steps to the right in A and 8 in B under the same conditions.
+  - ja: 星数・時間・他方向・得点のルールを変更しない条件として確認し、過剰変更の案を退ける根拠がある。
+    en: You checked the number of stars, the time, the other directions and the scoring rules as things that must not change, and have evidence for turning down the plan that changes too much.
+  - ja: 自分の指示に目的、対象、変更値、非変更条件、確認方法が含まれる。
+    en: Your own request has the purpose, the target, the new value, what must not change and how to check it.
+  - ja: AIアカウントなしで模擬対話とA/B/Cの固定作品・差分を使う。座標測定ができない場合は記録や差分を観察したと明記し、実測値と混ぜずに判断する。
+    en: Without an AI account, use the mock conversation and the fixed projects and differences of A, B and C. If you can't measure positions, write that you observed the records and differences, and decide without mixing them with measurements.
+  - ja: 共通の実AI導入ガイドに従い、source-folders.zipのbase（星5個・右矢印1回5歩）を新たに複製する。元のbaseと比較用speed-8.sb3、overchange.sb3は変更しない。第1単元で変更したフォルダは使わない。
+    en: Following the shared real-AI setup guide, make a new copy of base from source-folders.zip (5 stars, 5 steps per press of the right arrow). Don't change the original base, or speed-8.sb3 and overchange.sb3 for comparing. Don't use the folder you changed in Unit 1.
+  - ja: Plus Editorで作業コピーを開き、開始位置を揃えて矢印を1回ずつ押し、x・y座標差と星数、時間、得点を記録する。作品を停止・保存する。
+    en: Open the working copy in Plus Editor, line up the starting position, and press each arrow key once. Record the change in x and y, the number of stars, the time and the score. Stop and save the project.
+  - ja: CodexまたはClaude Codeで同じコピーとルールを確認させる。この単元の「指示の例」を送る。右矢印の数値だけを5から8に変更し、素材や他のファイルは変えない条件で作業させる。
+    en: Have Codex or Claude Code check the same copy and its rules. Send the "Example request" of this unit. The condition is to change only the number for the right arrow, from 5 to 8, and not to change assets or other files.
+  - ja: 書き込み完了後に変更箇所と許可した検査の結果を聞き、Editorの外部変更通知または「外部変更を確認」から取り込む。部分反映を観察し、必要な場合に限り再読み込みする。
+    en: When it has finished writing, ask what it changed and for the results of the checks you allowed. Take the change in from the notice about external changes in the Editor or with "Check for External Changes". Watch it load in part, and reload only if you need to.
+  - ja: 元のbaseと変更後の右矢印ブロックを比較する。実行して同じ開始位置から同じように入力し、右のx座標差が8、左・上下が各5であること、星5個、時間・得点が元のままであることを確かめる。
+    en: Compare the right arrow blocks in the original base and after the change. Run it with the same input from the same starting position, and check that x changes by 8 to the right, left, up and down are 5 each, there are 5 stars, and the time and score are as before.
+  - ja: 要求外の変更があれば採用せず、症状と対象・非変更条件をAIに伝えて再指示する。再作業前は停止・保存し未保存編集中でないことを確認する。比較用overchange.sb3でも過剰変更を探し、生成結果の記録とは区別する。
+    en: If there are changes nobody asked for, don't accept them. Tell the AI the symptom, the target and what must not change, and ask again. Before it works again, check that the project is stopped and saved with no unsaved edits. Look for the extra changes in overchange.sb3 too, and keep that apart from your record of the generated result.
+  - ja: 右のx座標差5→8を自分で測定し、右移動ブロック以外の変更をしていないことを比較できる。
+    en: You measured yourself that x changes 5→8 to the right, and can compare to show that nothing but the block for moving right changed.
+  - ja: 星数、時間、左・上下、得点が元のままか確認し、過剰な変更を採用しない。
+    en: You checked that the number of stars, the time, left, up and down, and the score are as before, and didn't accept extra changes.
+  - ja: AIへの指示、変更箇所、確認結果、判断の理由が記録され、AIの自己申告だけで合格にしていない。
+    en: You recorded the request to the AI, what changed, the results of checking and the reason for your decision, and didn't pass it just on the AI's own report.
+  - ja: AIの接続・変更反映ができないときは元のファイルを保護し、base.sb3、speed-8.sb3、overchange.sb3で固定比較を行う。AIが編集していない成果物を実AIの出力として記録しない。
+    en: If the AI can't connect or the change doesn't come in, protect the original files and compare base.sb3, speed-8.sb3 and overchange.sb3. Don't record something the AI didn't edit as the output of a real AI.
+  - ja: 指示と応答の関係
+    en: How a request and an answer relate
+  - ja: 目的は右へ少し速く移動
+    en: 'The purpose: move right a bit faster'
+  - ja: 5歩を8歩、他は維持と依頼
+    en: Ask for 5 steps → 8, keep the rest
+  - ja: 応答と動作を別々に確認
+    en: Check the answer and the behavior separately
+  - ja: 右へ速く
+    en: Faster right
+  - ja: 5歩を8歩に
+    en: 5 steps to 8
+  - ja: 動きを見る
+    en: Watch it move
+  - ja: 速度を測って確かめる
+    en: Measure the speed to check it
+  - ja: 開始位置を揃える
+    en: Line up the starting position
+  - ja: 同じく右を1回押す
+    en: Press right once, the same way
+  - ja: xの変化5と8を比較
+    en: 'Compare the change in x: 5 and 8'
+  - ja: 同じ位置
+    en: Same position
+  - ja: 右を1回
+    en: Right once
+  - ja: 5歩と8歩
+    en: 5 steps, 8 steps
+  - ja: 変更差分を読む
+    en: Read the differences
+  - ja: Aの右矢印ブロックは5
+    en: The right arrow block in A has 5
+  - ja: Bは右の値だけ8
+    en: In B, only the value for right is 8
+  - ja: 他の変更もあるCは見直す
+    en: 'C has other changes too: look again'
+  - ja: Aは5歩
+    en: 'A: 5 steps'
+  - ja: Bは8歩
+    en: 'B: 8 steps'
+  - ja: Cに別の変更
+    en: 'C: other change'
+  - ja: AIが開けないときは？
+    en: What if the AI won't open?
+  - ja: 接続とアクセス権は別
+    en: Connecting and access are different
+  - ja: 固定対話と比較作品を選ぶ
+    en: Use the fixed conversation and projects
+  - ja: 同じ観察と判断を行う
+    en: Observe and decide in the same way
+  - ja: 権限を確認
+    en: Check access
+  - ja: 固定の対話
+    en: Fixed conversation
+  - ja: 作品で比較
+    en: Compare projects

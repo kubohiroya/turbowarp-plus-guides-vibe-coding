@@ -1,0 +1,110 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-restore.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 失敗しても元に戻せる
+    en: You can go back if it fails
+  - ja: 10〜15分
+    en: 10–15 minutes
+  - ja: history-restore.zipを展開した使い捨て作品フォルダを開く。履歴は基準A→正常B（20秒・得点1）→不具合C（二重加点）。開始版はC。講座は別タブに残し、通常起動で過去版復元に対応するPlus Editorを使用する。配布履歴には架空のローカル記録者 Fixture Author / fixture@example.invalid が設定されている。記録者未設定のエラーが出る場合は、実習フォルダだけでコミット用アカウント（Account for commits）からその値を指定するか、実習フォルダをカレントディレクトリとして git config --local user.name "Fixture Author" と git config --local user.email "fixture@example.invalid" を設定する。GitHubアカウント・ログイン・グローバル設定変更は不要。設定できなければ復元を中止し、固定資料へ。
+    en: Open the disposable project folder you unzipped from history-restore.zip. Its history is base A → working B (20 seconds, 1 point) → buggy C (scores twice), and it starts at C. Leave the lesson in another tab, and use a Plus Editor that supports restoring earlier versions when started normally. The history we hand out has a made-up local author, Fixture Author / fixture@example.invalid. If you get an error that no author is set, enter those values in "Account for commits" for the practice folder only, or go to the practice folder in a terminal and set git config --local user.name "Fixture Author" and git config --local user.email "fixture@example.invalid". You don't need a GitHub account, a login or any change to global settings. If you can't set it, stop the restore and go to the fixed materials.
+  - ja: 閲覧・分岐・復元・コミットの違いを説明し、履歴を守って安全に過去版へ戻す。
+    en: Explain the difference between viewing, branching, restoring and committing, and go back to an earlier version safely without losing the history.
+  - ja: まず変更を止めて。Cの次に新しいローカルコミットを作り、練習作品の内容だけを正常版Bと同じ状態に戻す方針を説明して。過去の履歴を書き換えず、別のブランチ・リモートへ操作しないで。実操作は私の確認後に行う。
+    en: First, stop making changes. Explain a plan that makes a new local commit after C and puts only the contents of the practice project back to the same state as the working version B. Don't rewrite the earlier history, and don't touch other branches or a remote. The real operation is done after I've checked.
+  - ja: 復元RはBと同じ作品内容で、履歴はA→B→C→R。Rの親はC。BとCを閲覧可能。リモートは変わらず、キャンセル時も現在の内容・履歴が不変。
+    en: The restore R has the same project contents as B, and the history is A→B→C→R. The parent of R is C. B and C can still be viewed. The remote doesn't change, and if you cancel, the current contents and history stay the same.
+  - ja: 使い捨ての練習用コピーを選び、別タブに講座を残す。実行停止・保存済み・未保存/未コミット作業なし、架空のローカル記録者の設定を確認する。
+    en: Choose a disposable practice copy, and leave the lesson in another tab. Check that the project is stopped and saved, that nothing is unsaved or uncommitted, and that the made-up local author is set.
+  - ja: Git履歴でBを選択し「この版を開く」（Open This Version）で星1個に得点1となる正常動作を確認する。現在のCと履歴が変わっていないことを確認する。
+    en: Choose B in the Git history, and use "Open This Version" to check that it works correctly, with 1 point for one star. Check that the current C and the history haven't changed.
+  - ja: Cを現在とし、Bの「この版に戻す…」（Restore This Version…）を開く。対象と差分を確認して一度キャンセルし、現在の内容・履歴が不変と確認する。
+    en: With C still current, open "Restore This Version…" for B. Look at the target and the differences, cancel once, and check that the current contents and history are unchanged.
+  - ja: 再度Bを選び、対象・差分を確認して「復元してコミット」（Restore and Record）。新規Rができ、「作品を再読込」後にBの動作（星1個で1点）が戻るか確認。
+    en: Choose B again, check the target and the differences, and choose "Restore and Record". Check that a new R is made, and that the behavior of B (1 point for one star) is back after "Reload Project".
+  - ja: 履歴A/B/C/R、Rの親、BとRの対象内容、リモートの変化の有無を観察して記録。未保存やエラーがあれば操作を中止し作業を保護。
+    en: Observe and record the history A/B/C/R, the parent of R, the target contents of B and R, and whether the remote changed. If there's unsaved work or an error, stop and protect your work.
+  - ja: 閲覧ではCの内容・履歴が不変であると確認した。
+    en: You checked that viewing doesn't change the contents or history of C.
+  - ja: キャンセルではCの内容・履歴が不変であると確認した。
+    en: You checked that canceling doesn't change the contents or history of C.
+  - ja: 対応実機でRの対象内容がBと一致し、親C・B/C履歴保持を確認した。
+    en: On a real machine that supports it, you checked that the target contents of R match B, that the parent is C, and that B and C are still in the history.
+  - ja: リモートが変更されず、再読込しても講座が継続できる。未対応環境では該当項目を実操作未実施と記録。
+    en: The remote isn't changed, and you can go on with the course after reloading. In an environment that doesn't support it, record those items as not done for real.
+  - ja: 通常起動で復元機能が利用できない環境では操作を強行しない。固定のA/B/C/R履歴と状態変化の図解を読み、観察・予想・説明の練習とし、実際の閲覧や復元を済ませたとは記録しない。
+    en: If restoring isn't available when you start normally, don't force it. Read the fixed history A/B/C/R and the diagram of how the state changes, and practice observing, predicting and explaining. Don't record that you really viewed or restored.
+  - ja: history-restore.zipを別名の使い捨てフォルダに展開し、基準A→正常B→二重加点Cという配布履歴を維持する。Cが現在版。通常起動で過去版復元に対応するPlus Editorと、架空のローカル記録者（Fixture Author / fixture@example.invalid）が必要。
+    en: 'Unzip history-restore.zip into a disposable folder with another name, and keep the history as handed out: base A → working B → C, which scores twice. C is the current version. You need a Plus Editor that supports restoring earlier versions when started normally, and the made-up local author (Fixture Author / fixture@example.invalid).'
+  - ja: 講座とは別タブで履歴付きコピーを開き、Cの不具合とA/B/Cの履歴を確認する。実行を止めて保存し、今回の復元前に未保存・未コミット作業がないこととローカル記録者を確認する。
+    en: In a separate tab from the lesson, open the copy with the history, and check the bug in C and the history A/B/C. Stop and save, and before this restore, check that there's no unsaved or uncommitted work, and check the local author.
+  - ja: 共通の実AI導入ガイドに従って同じ履歴付きコピーをAIで開き、同梱ルールを確認する。単元の「指示の例」を送って復元方針の説明だけを求める。ファイル編集、履歴変更、コミットや送信をAIには許可しない。
+    en: Following the shared real-AI setup guide, open the same copy with the history with the AI, and have it check the rules that come with it. Send the "Example request" of the unit, and ask only for an explanation of the restore plan. Don't allow the AI to edit files, change the history, commit or send.
+  - ja: Bの内容を新しい記録Rとして戻し、Cや過去履歴を残す方針であることを人が確認する。resetなどの履歴を書き換える案は採用しない。以後の復元操作はAIに任せず、自分でEditorの既存機能を使う。
+    en: A person checks that the plan puts the contents of B back as a new record R and keeps C and the earlier history. Don't accept a plan that rewrites the history, such as a reset. Don't leave the restore after this to the AI. Do it yourself with the features of the Editor.
+  - ja: Git履歴でBを選び「この版を開く」で正常動作を確認し、閲覧を閉じて現在版Cと履歴に変化がないか確かめる。CのままBの「この版に戻す…」を選び、対象差分を見ていったんキャンセルし、Cと履歴が変わらないことを記録する。
+    en: Choose B in the Git history, check with "Open This Version" that it works, close the view, and make sure that the current version C and the history haven't changed. Still at C, choose "Restore This Version…" for B, look at the target differences, cancel, and record that C and the history haven't changed.
+  - ja: 安全に復元できる場合にのみ、もう一度Bを選び、対象・差分を確認し「復元してコミット」で人が承認する。「作品を再読込」して星1個で1点に戻ったことを実行確認し、履歴A/B/C/RとRの親がCであることを確かめる。
+    en: Only if you can restore safely, choose B again, check the target and the differences, and as a person approve it with "Restore and Record". Use "Reload Project", run it and check that one star gives 1 point again, and make sure that the history is A/B/C/R and the parent of R is C.
+  - ja: 未保存編集・作者未設定・権限不足・対象違い等を発見したら取り込みや復元を強行せず停止する。必要なら配布ZIPから別コピーを作る。リモート設定や外部への送信は不要。
+    en: If you find unsaved edits, no author, missing permission, the wrong target or something like that, stop without forcing the change or the restore. If needed, make another copy from the ZIP. You don't need to set up a remote or send anything outside.
+  - ja: AIは復元方針の説明だけを行い、人が対象と差分を確認してEditorで実操作したか。
+    en: Did the AI only explain the restore plan, and did a person check the target and differences and do it in the Editor?
+  - ja: 閲覧およびキャンセルではCの内容・履歴が不変だったか。
+    en: Did viewing and canceling leave the contents and history of C unchanged?
+  - ja: 復元したRの対象内容がBと一致し、履歴A/B/C/R、Rの親C、B/C閲覧、星1個で1点、リモート不変を確認したか。未対応項目は未実施とする。
+    en: Did you check that the target contents of the restored R match B, the history A/B/C/R, C as the parent of R, that B and C can be viewed, 1 point for one star, and an unchanged remote? Mark what isn't supported as not done.
+  - ja: 実AIが使えない場合は既存図解で安全な方針を考える。Editorが復元に対応していれば既存の固定手順で人が操作する。非対応なら実操作は未実施とし、A/B/C/Rの固定資料を用いて説明する。
+    en: If you can't use a real AI, think about a safe plan from the diagrams. If the Editor supports restoring, a person does it with the fixed steps. If not, mark the real operation as not done, and explain it with the fixed materials for A/B/C/R.
+  - ja: 過去内容を新しい記録として復元
+    en: Restore old contents as a new record
+  - ja: A → B → C（現在）
+    en: A → B → C (now)
+  - ja: Bの内容を確認・復元
+    en: Check the contents of B, and restore
+  - ja: A → B → C → R（Bと同じ内容）
+    en: A → B → C → R (same contents as B)
+  - ja: Bを選択
+    en: Choose B
+  - ja: Cの次にR
+    en: R comes after C
+  - ja: 閲覧・分岐・復元
+    en: View, branch, restore
+  - ja: 閲覧：現在のCはそのまま
+    en: 'View: the current C stays as it is'
+  - ja: 分岐：別の作業の道筋
+    en: 'Branch: a separate line of work'
+  - ja: 復元：現在の続きに新規R
+    en: 'Restore: a new R after the current one'
+  - ja: 閲覧はCのまま
+    en: 'View: still C'
+  - ja: 別の枝
+    en: A separate branch
+  - ja: 新規R
+    en: A new R
+  - ja: 復元前に選択と差分を確認
+    en: Check the target and diff before restoring
+  - ja: 記録者を確認しBを選択
+    en: Check the author, and choose B
+  - ja: 対象・差分を読み同意（または取消）
+    en: Read the target and diff, then agree or cancel
+  - ja: Rができ、作品を再確認
+    en: R is made; check the project again
+  - ja: 記録者とB
+    en: Author and B
+  - ja: 差分を読む
+    en: Read the diff
+  - ja: Rを再実行
+    en: Run R again
+  - ja: AIにresetを任せる？
+    en: Leave a reset to the AI?
+  - ja: 不具合Cで焦る
+    en: Bug C makes you panic
+  - ja: 未保存と履歴を守る
+    en: Protect unsaved work and the history
+  - ja: 破壊的な操作を許さず復元
+    en: Allow no destructive action, and restore
+  - ja: 不具合C
+    en: Bug C
+  - ja: 作業を守る
+    en: Protect your work
+  - ja: 履歴を残す
+    en: Keep the history

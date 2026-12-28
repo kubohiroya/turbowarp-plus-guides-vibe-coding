@@ -1,0 +1,120 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-decompose.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: 大きな仕事を小さく分けよう
+    en: Split a big job into small ones
+  - ja: 10〜15分
+    en: 10–15 minutes
+  - ja: 練習作品一覧（exercises/index.html）のbase.sb3、timer-only.sb3（時間表示・カウントだけの中間状態）、timer-bad-end.sb3（状態制御を外した固定誤例）。制限時間、終了状態、難易度、終了画面をまとめた固定の大変更例（説明用）と比較する。
+    en: 'From the list of practice projects (exercises/index.html): base.sb3, timer-only.sb3 (a state in between, with only the time shown and counted) and timer-bad-end.sb3 (a fixed bad example with the state control removed). Compare them with a fixed example of a big change, for explanation only, that puts the time limit, ended state, difficulty and end screen together.'
+  - ja: 大きな要求を依存関係のある小さなIssueと確認条件へ分け、変更ごとに検証できます。
+    en: Split a big request into small Issues with dependencies and conditions to check, and verify each change.
+  - ja: Issue：制限時間表示を追加する。残り20秒を表示し、プレイ中に減らして0で止める。タイマー0で状態を終了にせず、既存の星集め・クリア判定・クリア後の入力停止・難易度・素材・画面は変更しない。変更したスクリプトと、開始20秒・時間が減る・0未満にならない・既存動作が維持されることの確認結果を示す。
+    en: 'Issue: Add a display of the time limit. Show 20 seconds left, count down while playing, and stop at 0. Don''t switch to the ended state when the timer reaches 0, and don''t change the existing star collecting, clear check, stopping input after a clear, difficulty, assets or screens. Show the scripts you changed and the results of checking that it starts at 20 seconds, the time goes down, it never goes below 0, and the existing behavior is kept.'
+  - ja: 制限時間表示→時間切れ時の終了状態→難易度→終了画面の依存順を説明でき、各Issueに目的・前提・変更範囲・非目標・確認条件がある。時間表示の小変更がステージに限定され、プレイヤーと星の既存ブロック・クリア判定が維持されることを検査できる。
+    en: 'You can explain the order of dependencies: time limit display → ended state when time runs out → difficulty → end screen. Each Issue has a purpose, what it depends on, the scope of change, what it won''t do and conditions to check. You can check that the small change for the time display is limited to the stage, and that the existing blocks of the player and stars and the clear check are kept.'
+  - ja: すべての要望を1つの依頼に詰め込んだ固定例を読み、不具合（時間切れ後も移動）と関連しない差分を考える。
+    en: Read the fixed example that puts every wish into one request, and think about its bug (you can still move after time is up) and the unrelated differences.
+  - ja: 制限時間、終了状態、難易度、終了画面をカードに書き、前提の矢印を引く。難易度・画面は終了状態後に順に扱う例とする。
+    en: Write the time limit, ended state, difficulty and end screen on cards, and draw arrows for what each one needs. In this example, the difficulty and the screen are handled in order after the ended state.
+  - ja: 制限時間だけのIssue本文を書き、対象、既存条件、今回やらないこと、確認条件を明記する。
+    en: Write the Issue for the time limit only, with the target, the existing conditions, what you won't do this time and the conditions to check.
+  - ja: base.sb3からtimer-only.sb3への差分を比較する。時間表示・カウント処理だけがステージに追加され、プレイヤー・星のブロックは同じであることを確認する。
+    en: Compare the differences from base.sb3 to timer-only.sb3. Check that only the display and counting of the time were added to the stage, and that the blocks of the player and stars are the same.
+  - ja: 両作品で矢印キーによる移動・星取得を比較する。timer-only.sb3で星を残したまま20秒待ち、0より小さくならず、状態はプレイ中・移動と未取得星の加点は継続することを記録する。
+    en: Compare moving with the arrow keys and getting stars in both projects. In timer-only.sb3, leave some stars and wait 20 seconds. Record that it doesn't go below 0, that the state is still playing, and that you can still move and score with the stars that are left.
+  - ja: 全5個の星を集め、base.sb3と同じクリア状態・クリア後の入力停止を確認する。早くクリアした場合はカウントも停止する。
+    en: Collect all 5 stars, and check that it reaches the same cleared state as base.sb3 and that input stops after clearing. If you clear early, the count stops too.
+  - ja: 固定誤例timer-bad-end.sb3を差分・動作で比較する。プレイヤーや星の「状態=プレイ中」の条件が外され、クリア後も移動できるため、時間表示だけのIssueには採用しない。時間切れ時の状態制御は次のIssueへ分ける。
+    en: Compare the differences and behavior of the fixed bad example timer-bad-end.sb3. The "state = playing" condition has been removed from the player and stars, so you can still move after clearing. Don't accept it for an Issue that's only about showing the time. The state control when time runs out goes into the next Issue.
+  - ja: 各残りIssueの完成条件を追記し、検証できたら次へ進む順序を説明する。実行ができない場合は未実施を残す。
+    en: 'Add the conditions for done to each of the other Issues, and explain the order: go on when one has been verified. If you can''t run something, leave it as not done.'
+  - ja: 依存順・独立タスクを説明できる。
+    en: You can explain the order of dependencies and which tasks are independent.
+  - ja: 1つのIssueに具体的な対象、非目標、検証可能な完成条件が入っている。
+    en: One Issue has a specific target, what it won't do, and conditions for done that can be checked.
+  - ja: 最初の変更の客観的確認結果（固定例からの評価か実測かを明示）を記録できる。
+    en: You can record objective results of checking the first change, saying whether you judged fixed examples or measured.
+  - ja: timer-only.sb3では0秒でも既存どおり移動・加点が継続し、星を集めてクリアした後は既存どおり入力停止する（固定結果評価／実測／未実施を表示する）。
+    en: In timer-only.sb3, moving and scoring go on as before even at 0 seconds, and input stops as before once you've collected the stars and cleared the game (mark it as judged from fixed results, measured or not done).
+  - ja: timer-bad-end.sb3の状態ゲート削除を過剰変更として指摘できる。
+    en: You can point out that removing the state check in timer-bad-end.sb3 changes too much.
+  - ja: アカウント不要で要望カードと固定差分例を利用してタスクを分け、小さなIssue本文を手元のメモに書く。事前の固定観察例と自分の実行結果を区別し、実行できないものは未実施。
+    en: Without an account, split the task with the wish cards and the fixed example differences, and write the small Issues in your own notes. Keep the fixed observations apart from your own results, and mark what you can't run as not done.
+  - ja: 大きな依頼と小さな変更
+    en: A big request and small changes
+  - ja: 大変更：時間・状態・難易度・画面を一度に追加
+    en: 'Big: time, state, difficulty, screen at once'
+  - ja: 分割：まずtimer-only（時間の表示・減少）
+    en: 'Split: timer-only first (show and count)'
+  - ja: 検査して採用し、次の状態変更へ進む
+    en: Check and accept, then change the state
+  - ja: 一度に変更
+    en: All at once
+  - ja: 時間だけ
+    en: Only the time
+  - ja: 検査後に次へ
+    en: Check, then next
+  - ja: 依存関係とIssue
+    en: Dependencies and Issues
+  - ja: Issue 1：時間を表示、0で数を止める
+    en: 'Issue 1: show the time, stop counting at 0'
+  - ja: Issue 2：0で終了し入力・得点を止める
+    en: 'Issue 2: end at 0, stop input and scoring'
+  - ja: Issue 3、4：難易度と画面を追加、各々検査
+    en: 'Issues 3, 4: add difficulty, screen; check each'
+  - ja: 時間表示
+    en: Show the time
+  - ja: 終了時の制御
+    en: Control the end
+  - ja: 難易度・画面
+    en: Difficulty, screen
+  - ja: 変更ごとのブロック検査
+    en: Check the blocks for each change
+  - ja: baseとtimer-only：変更はステージの時間処理
+    en: 'base → timer-only: only the time, on the stage'
+  - ja: プレイヤーと星は同じ。誤例の条件削除は別の変更
+    en: Player and stars match; the bad one differs
+  - ja: 20→0・既存操作・クリア後停止を検証
+    en: Test 20→0, old controls, stop after clearing
+  - ja: 時間の処理
+    en: Time scripts
+  - ja: 他は維持
+    en: The rest is kept
+  - ja: 20→0を検証
+    en: Test 20→0
+  - ja: 何件に分ければいい？
+    en: How many should you split it into?
+  - ja: 件数ではなく確認条件と依存を見る
+    en: 'Not the number: look at checks, dependencies'
+  - ja: 1つの意味ある変更で結果を確かめる
+    en: Check the result of one meaningful change
+  - ja: 無関係な整形や素材変更は別の課題へ
+    en: 'Unrelated tidying or assets: another task'
+  - ja: 依存を確認
+    en: Dependencies?
+  - ja: 一つずつ
+    en: One at a time
+  - ja: 別の課題
+    en: Another task
+  - ja: source-folders.zipのbaseフォルダを独立した使い捨てコピーにする。timer-only.sb3（時間表示・カウントのみ）・timer-bad-end.sb3（状態制御を外した誤例）は比較用で、開始作品にしない。Gitの認証やIssueのリモート登録は不要。
+    en: Make a separate disposable copy of the base folder in source-folders.zip. timer-only.sb3 (only shows and counts the time) and timer-bad-end.sb3 (bad example with the state control removed) are for comparing, not for starting from. You don't need to sign in to Git or register Issues on a remote.
+  - ja: 共通の実AI導入ガイドで準備し、ステージの時間表示、時間切れ終了、難易度、終了画面の4つを手元のIssueカードに分け、依存順と完成条件を書く。最初だけ実装する。
+    en: 'Prepare with the shared real-AI setup guide. On Issue cards of your own, split the work into four: showing the time on the stage, ending when time runs out, difficulty and end screen. Write their order and the conditions for done. Implement only the first one.'
+  - ja: 別タブのEditorでbaseのコピーを開き、矢印の移動、1個1点、全5個取得後にクリア・入力が止まることを確認する。保存・停止し、変更前のコピーを残す。
+    en: Open the copy of base in the Editor in another tab, and check moving with the arrow keys, 1 point each, and that after getting all 5 it clears and input stops. Save and stop, and keep a copy from before the change.
+  - ja: 同じ練習コピーを開いたCodexまたはClaude Codeに「指示の例」（最初のIssue）だけを渡す。対象はステージの時間表示とカウント。0秒での終了、難易度、終了画面は次回以降のIssueとし、既存の状態ゲート、移動、得点、素材を変更しないよう伝える。承認済みの構造検査を任せる。
+    en: In Codex or Claude Code opened on the same practice copy, give only the "Example request" (the first Issue). The target is showing and counting the time on the stage. Tell it that ending at 0 seconds, the difficulty and the end screen are for later Issues, and that it must not change the existing state checks, movement, score or assets. Leave the structure check you approved to it.
+  - ja: 書き込み完了後に「外部変更あり」または「外部変更を確認」で反映し、必要な場合は作品全体を再読み込みする。基準と実AI版のブロックを比較し、プレイヤー・星の「状態=プレイ中」の条件などが残り、ステージの時間表示・カウント以外に変更がないことを確認する。
+    en: When it has finished writing, take the change in with "External changes detected." or "Check for External Changes", and reload the whole project if needed. Compare the blocks of the base and the real-AI version, and check that conditions such as "state = playing" are still in the player and stars, and that nothing changed except showing and counting the time on the stage.
+  - ja: 緑の旗で開始20秒、プレイ中に減る、0未満にならないことを確認する。星を残して0秒を待ってもまだプレイ中で、移動と未取得星の加点が続くかを確かめる（今回は時間切れで終了しない）。全5個を取ったら既存どおりクリアし入力が止まること、早くクリアした場合はカウントも止まることを別試行で確認する。
+    en: With the green flag, check that it starts at 20 seconds, goes down while playing and never goes below 0. Leave some stars, wait for 0 seconds, and check that you're still playing, and can still move and score with the stars that are left (this time, it doesn't end when time runs out). In another try, check that after getting all 5 it clears and input stops as before, and that the count stops if you clear early.
+  - ja: 固定のtimer-only.sb3・timer-bad-end.sb3と受入条件を照らし、状態ゲートを消すような過剰変更は採用しない。保存・停止して今回のIssueの範囲に戻す再指示を送る。結果を記録してから次のIssueの完成条件を追記し、以降の課題はまとめて送らない。
+    en: Compare with the fixed timer-only.sb3 and timer-bad-end.sb3 and the acceptance conditions, and don't accept a change that goes too far, such as removing a state check. Save and stop, and ask again to go back to the scope of this Issue. Record the result, then add the conditions for done to the next Issue. Don't send the later tasks all together.
+  - ja: 依存順に分けた4つのIssueに、目的・対象・前提・非目標・検査可能な条件を書ける。
+    en: For the four Issues, split in order of dependency, you can write the purpose, target, what each depends on, what it won't do and conditions that can be checked.
+  - ja: 最初のIssueの結果は表示とカウントに限定され、0秒でもプレイと加点は続き、既存のクリア後入力停止は維持する。差分と実測で検査する。
+    en: The result of the first Issue is limited to showing and counting. Playing and scoring go on at 0 seconds, and stopping input after a clear is kept. You check this with the differences and by measuring.
+  - ja: 過剰変更と次のIssueの違いを説明して、採否を判断した結果を記録できる。実測と固定例評価と未実施を分ける。
+    en: You can explain the difference between a change that goes too far and the next Issue, and record your decision. You keep measured, judged from fixed examples and not done apart.
+  - ja: AIが利用できない場合は手元のIssueカードと固定base.sb3・timer-only.sb3・timer-bad-end.sb3で差分・動作を確認する。外部サービスや実GitHub Issueの作成は不要。
+    en: If you can't use an AI, check the differences and behavior with your own Issue cards and the fixed base.sb3, timer-only.sb3 and timer-bad-end.sb3. You don't need an outside service or a real GitHub Issue.

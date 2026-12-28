@@ -7,10 +7,12 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import omggif from 'omggif';
+import {localeArgument, wording} from './locale.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = process.env.VIBE_DIAGRAM_SOURCE || path.join(root, 'exercises/units');
-const out = process.env.VIBE_DIAGRAM_OUTPUT || path.join(root, 'docs/talk-lessons');
+const locale = localeArgument(process.argv);
+const out = process.env.VIBE_DIAGRAM_OUTPUT || path.join(root, 'docs', locale ?? '', 'talk-lessons');
 const categories = ['機能', '用語', 'Plus Editor', 'FAQ'];
 const colors = {
     '機能': ['#eaf2ff','#285da7'],
@@ -36,6 +38,7 @@ const python = String.raw`
 import sys, json, math, os, subprocess
 from PIL import Image, ImageDraw, ImageFont
 payload=json.load(sys.stdin)
+words=payload["words"]
 W,H=640,360
 out=payload["out"]
 fontpath=os.environ.get("VIBE_DIAGRAM_FONT") or subprocess.check_output(["fc-match","-f","%{file}","Noto Sans CJK JP"],text=True).strip()
@@ -53,6 +56,12 @@ def wrap(d,s,f,limit):
     lines=[]
     for para in s.splitlines():
         cur=""
+        # Languages with spaces break between words.
+        if payload["spaced"]:
+            for word in para.split(" "):
+                if cur and d.textlength(cur+" "+word,font=f)>limit: lines.append(cur);cur=word
+                else: cur=(cur+" "+word) if cur else word
+            lines.append(cur);continue
         for ch in para:
             if cur and d.textlength(cur+ch,font=f)>limit:
                 # Avoid starting lines with common Japanese closing punctuation.
@@ -137,8 +146,8 @@ def draw_icon(d,x,y,shape,c):
     else: raise ValueError(shape)
 
 def comparison(d,fig,step,soft,dark):
-    focus=([0,2,2] if fig["category"]=="用語" else [1,2,2])[step]
-    for i,(name,count,gap) in enumerate([("基準",5,60),("要求",6,60),("実際",6,50)]):
+    focus=([0,2,2] if fig["terms"] else [1,2,2])[step]
+    for i,(name,count,gap) in enumerate(zip(words["versions"],[5,6,6],[60,60,50])):
         y=86+i*47
         rounded(d,(25,y,615,y+42),7,soft if i==focus else "#ffffff",dark,1)
         txt(d,(75,y+20),name,17,dark,True,"mm")
@@ -147,13 +156,13 @@ def comparison(d,fig,step,soft,dark):
             pts=[(x+math.cos(k*math.pi/5-math.pi/2)*(15 if k%2==0 else 7),
                   y+20+math.sin(k*math.pi/5-math.pi/2)*(15 if k%2==0 else 7)) for k in range(10)]
             d.polygon(pts,fill="#ffce56",outline="#805612",width=2)
-        txt(d,(456,y+20),str(count)+"個",17,dark,True,"mm")
-        txt(d,(550,y+20),"間隔 "+str(gap),17,"#ac3024" if i==2 else dark,True,"mm")
+        txt(d,(456,y+20),words["count"].replace("#",str(count)),17,dark,True,"mm")
+        txt(d,(550,y+20),words["gap"].replace("#",str(gap)),17,"#ac3024" if i==2 else dark,True,"mm")
         if i==2 and step>=1:d.rounded_rectangle((497,y+4,604,y+38),6,outline="#ac3024",width=3)
     txt(d,(320,68),fig["flow"][step]["label"],16,dark,True,"mm")
 
 def alternatives(d,fig,step,soft,dark):
-    for i,(label,value) in enumerate([("A","共通の基準版"),("B","星の個数だけ"),("C","制限時間だけ")]):
+    for i,(label,value) in enumerate(zip("ABC",words["branches"])):
         x,y=[(34,122),(342,79),(342,163)][i]
         if i: d.line([(228,153),(270,153),(316,y+31),(342,y+31)],fill=dark,width=4)
         rounded(d,(x,y,x+194,y+60),11,soft if step==i else "#ffffff",dark,4 if step==i else 1)
@@ -164,7 +173,7 @@ def alternatives(d,fig,step,soft,dark):
 def render(fig,step):
     im=Image.new("RGB",(W,H),"#f8fafc");d=ImageDraw.Draw(im)
     soft,dark=fig["colors"]
-    txt(d,(24,12),fig["category"]+"・"+fig["unitTitle"],13,dark,True)
+    txt(d,(24,12),fig["category"]+words["dot"]+fig["unitTitle"],13,dark,True)
     text_box(d,fig["title"],(24,34,508,61),22,17,"#19273a",True)
     rounded(d,(550,14,614,42),12,soft)
     txt(d,(582,28),str(step+1)+" / 3",15,dark,True,"mm")
@@ -182,14 +191,14 @@ def render(fig,step):
             draw_icon(d,x+56,109,node["shape"],color)
             if d.textlength(node["label"],font=font(16,True))>168: raise ValueError(node["label"])
             txt(d,(x+88,190),node["label"],16,color,True,"mm")
-            txt(d,(x+88,211),"場面 "+str(i+1),12,"#536679",anchor="mm")
+            txt(d,(x+88,211),words["scene"].replace("#",str(i+1)),12,"#536679",anchor="mm")
             if i<2:
                 # Flow arrows live in the inter-card gutter, never cover either card.
                 ax=x+179;ay=164
                 d.line([(ax,ay),(ax+7,ay)],fill="#586b80",width=2)
                 d.polygon([(ax+6,ay-4),(ax+12,ay),(ax+6,ay+4)],fill="#586b80")
     rounded(d,(24,234,616,347),10,"#ffffff","#c5d2de")
-    txt(d,(39,241),"場面 "+str(step+1),13,dark,True)
+    txt(d,(39,241),words["scene"].replace("#",str(step+1)),13,dark,True)
     for i in range(3):rounded(d,(528+26*i,252,550+26*i,257),2,dark if i==step else "#dbe3ec")
     text_box(d,fig["frames"][step],(39,266,560,77),19,14,"#19273a")
     return im
@@ -204,9 +213,10 @@ for fig in payload["diagrams"]:
 async function main() {
     const files=(await readdir(source)).filter(s=>s.endsWith('.json')).sort();
     assert(files.length>0,'単元JSONがありません。');
-    const diagrams=[];
+    const diagrams=[], t=await wording(root,locale,['diagrams',...locale?files.map(f=>f.slice(0,-5)):[]]);
     for(const file of files){
-        const unit=JSON.parse(await readFile(path.join(source,file),'utf8'));
+        const {id:unitId,title:unitTitle,figures}=JSON.parse(await readFile(path.join(source,file),'utf8'));
+        const unit={id:unitId,title:t(unitTitle),figures};
         assert.match(unit.id,/^vibe-[a-z0-9-]+$/);
         assert.equal(typeof unit.title,'string');
         assert.equal(unit.figures.length,4);
@@ -219,12 +229,14 @@ async function main() {
             const id=unit.id+'-'+(i+1);
             const stills=[1,2,3].map(n=>'assets/'+id+'-'+n+'.png');
             const {layout,flow}=artwork(f);
-            diagrams.push({id,unit:unit.id,unitTitle:unit.title,title:f.title,category,frames:f.frames,gif:'assets/'+id+'.gif',poster:stills[0],stills,layout,flow,colors:colors[category]});
+            diagrams.push({id,unit:unit.id,unitTitle:unit.title,title:t(f.title),category:t(category),frames:t.all(f.frames),gif:'assets/'+id+'.gif',poster:stills[0],stills,layout,flow:flow.map(node=>({...node,label:t(node.label)})),terms:category==='用語',colors:colors[category]});
         }
     }
     await mkdir(path.join(out,'assets'),{recursive:true});
     assert.equal(new Set(diagrams.map(d=>d.id)).size,diagrams.length,'Duplicate diagrams');
-    const p=spawnSync(process.env.PYTHON || 'python3',['-c',python],{input:JSON.stringify({out,diagrams}),encoding:'utf8',maxBuffer:8*1024*1024});
+    const words={versions:['基準','要求','実際'].map(x=>t(x)),count:t('#個'),gap:t('間隔 #'),scene:t('場面 #'),dot:locale?': ':'・',
+        branches:['共通の基準版','星の個数だけ','制限時間だけ'].map(x=>t(x))};
+    const p=spawnSync(process.env.PYTHON || 'python3',['-c',python],{input:JSON.stringify({out,diagrams,spaced:!!locale,words}),encoding:'utf8',maxBuffer:8*1024*1024});
     if(p.error) throw p.error;
     if(p.status!==0)throw new Error(p.stderr||p.stdout||'Diagram render failed');
     console.log(p.stdout.trim());
@@ -233,8 +245,9 @@ async function main() {
         assert.equal(decoded.numFrames(),3,f.id);
         assert.equal(decoded.width,640);assert.equal(decoded.height,360);
         for(let i=0;i<3;i++)assert.equal(decoded.frameInfo(i).delay,260);
-        delete f.flow; delete f.colors; delete f.layout;
+        delete f.flow; delete f.colors; delete f.layout; delete f.terms;
     }
+    t.finish(['diagrams']);
     await writeFile(path.join(out,'diagrams.json'),JSON.stringify({version:1,diagrams},null,2)+'\n');
     console.log('Generated '+diagrams.length+' figures.');
 }
