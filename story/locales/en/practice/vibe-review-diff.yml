@@ -1,0 +1,110 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-review-diff.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIが書いたコードを読もう
+    en: Read the code the AI wrote
+  - ja: 10〜15分
+    en: 10–15 minutes
+  - ja: 別タブで、基準版 base.sb3（星5個・間隔60）、six-stars.sb3（星6個、間隔維持）、review-overchange.sb3（星6個・間隔50・プレイヤーの移動速度も変更）の練習用作品を開く。Gitを使える場合は複製した作品フォルダを使う。
+    en: In other tabs, open the practice projects base.sb3 (the base, 5 stars, spacing 60), six-stars.sb3 (6 stars, same spacing) and review-overchange.sb3 (6 stars, spacing 50, and the speed of the player changed too). If you can use Git, use a copy of the project folder.
+  - ja: AIの説明をうのみにせず、差分の対象・値・意図を読み、採用の可否を根拠で判断する。
+    en: Don't just believe the AI's explanation. Read the target, value and purpose of each difference, and decide with evidence whether to accept it.
+  - ja: 星を一度に並べる個数だけ5から6へ変更して。間隔60、他のスプライト、既存の移動・得点処理は変えないで。変更した箇所と確認方法を教えて。保存・公開は自動で行わないで。
+    en: Change only the number of stars shown at once, from 5 to 6. Don't change the spacing of 60, other sprites, or the existing movement and scoring. Tell me what you changed and how to check it. Don't save or publish automatically.
+  - ja: 星が6個、間隔は60、既存スプライトや移動・得点処理は維持される。過剰変更案はその理由を述べて不採用にする。
+    en: There are 6 stars, the spacing is 60, and the existing sprites, movement and scoring are kept. You turn down the proposal that changes too much, with your reasons.
+  - ja: 要求を読み、変更する値と維持する値を書き出す。実AIは使わず記録済みの模擬応答を読む。
+    en: Read the request, and write down the values to change and the values to keep. Don't use a real AI; read the recorded mock answer.
+  - ja: 基準版と星数のみ変更版のコードを見比べる。Git対応環境では作業コピーのGitパネルで対象スプライトのブロック差分を見る。
+    en: Compare the code of the base version and the one where only the number of stars changed. If you have Git, look at the block differences of the target sprite in the Git panel of your working copy.
+  - ja: 過剰変更版では個数・間隔・無関係スプライトの差分を一つずつ特定する。
+    en: In the version that changes too much, find the differences in the number, the spacing and the unrelated sprite one by one.
+  - ja: 各版を同じ開始条件で実行し、星の数・間隔・既存の動作を観察する。
+    en: Run each version from the same starting conditions, and observe the number of stars, the spacing and the existing behavior.
+  - ja: レビューコメントに要求、確認した事実、修正要求を書く。検証してから採否を決める。
+    en: In your review comment, write the request, the facts you checked and what to fix. Verify first, then decide whether to accept it.
+  - ja: 5→6だけが要求されている変更である。
+    en: Only 5→6 is the change that was asked for.
+  - ja: 60→50は要求外であり、無関係スプライトも変更不要である。
+    en: 60→50 wasn't asked for, and the unrelated sprite didn't need to change either.
+  - ja: 正常版の実行結果と過剰変更版の違いを観察記録で説明した。
+    en: You explained the difference between running the correct version and the one that changes too much, using your observation record.
+  - ja: レビューコメントが具体的で、修正箇所と再検証方法を示している。
+    en: Your review comment is specific, and shows what to fix and how to verify it again.
+  - ja: 認証やGit機能がなくても2つの作品のコードと固定差分を比較し、共通の観察項目で評価する。Git差分操作をしていない場合は未実施と記録し、比較演習と区別する。
+    en: Even without signing in or Git, compare the code of the two projects and the fixed differences, and judge them with the shared points to observe. If you didn't look at Git differences, record that as not done, and keep it apart from the comparison exercise.
+  - ja: 練習作品一覧のsource-folders.zipからbaseフォルダの独立した使い捨てコピーを作る。比較用には未変更のbase.sb3、six-stars.sb3、review-overchange.sb3を残す。Git差分も見たい場合は、別の空フォルダにProject Folder Starterのinitでbase.sb3から基準コミット付きの作品を用意してもよい。
+    en: From source-folders.zip in the list of practice projects, make a separate disposable copy of the base folder. Keep the unchanged base.sb3, six-stars.sb3 and review-overchange.sb3 for comparing. If you want to see Git differences as well, you can use init of Project Folder Starter in another empty folder to make a project with a base commit from base.sb3.
+  - ja: 共通の実AI導入ガイドに従い、別タブのPlus Editorで基準作品の使い捨てコピーを開く。星5個・間隔60・既存の移動と得点を観察し、保存・停止する。同じフォルダをAIで開き、同梱ルールを確認する。
+    en: Following the shared real-AI setup guide, open the disposable copy of the base project in Plus Editor in another tab. Observe 5 stars, spacing 60, and the existing movement and score, then save and stop. Open the same folder with the AI, and have it check the rules that come with it.
+  - ja: 単元の「指示の例」を送って、変更箇所と確認方法を提案させる。間隔60や既存処理を変えない案か確認した上で、指定の作業コピーだけのファイル編集を明示的に依頼する。素材・別フォルダ・コミット・送信は依頼しない。必要な構造検査は許可してAIに任せる。
+    en: Send the "Example request" of the unit, and have the AI propose what to change and how to check it. Check that the proposal doesn't change the spacing of 60 or the existing scripts, then ask explicitly for file edits in the named working copy only. Don't ask for changes to assets or other folders, commits or sending. Allow the structure check if it's needed, and leave it to the AI.
+  - ja: AIの編集が完了したら、「外部変更あり」または「外部変更を確認」から取り込む。星のスプライト数が変わった場合は「作品全体を再読み込み」が必要になることがある。未保存編集との競合が出たら破棄せず停止する。
+    en: When the AI has finished editing, take the change in with "External changes detected." or "Check for External Changes". If the number of star sprites changed, you may need "Reload Whole Project". If there's a conflict with unsaved edits, stop without discarding anything.
+  - ja: Git管理済みのコピーならGitパネルでブロック差分を確認し、そうでなければ変更前のbase.sb3を別タブで開いてブロックを比較する。星の配置・個数・他のスプライト・得点・移動を調べる。six-stars.sb3とreview-overchange.sb3も参照し、必要な差分と不要な差分の違いを説明する。
+    en: If the copy is under Git, check the block differences in the Git panel. If not, open base.sb3 from before the change in another tab and compare the blocks. Look at the positions and number of stars, the other sprites, the score and the movement. Look at six-stars.sb3 and review-overchange.sb3 too, and explain how needed differences differ from unneeded ones.
+  - ja: 緑の旗で同じ条件を試す。要求外の変更があれば事実・期待値・再現手順を添えてAIに戻すよう依頼する。再指示の前に停止・保存し、取り込みと比較を繰り返す。必要なら未変更の基準から別コピーを作ってやり直す。
+    en: Try it with the green flag under the same conditions. If there are changes that weren't asked for, ask the AI to put them back, with the facts, the expected values and the steps to reproduce. Stop and save before asking again, and repeat taking it in and comparing. If needed, make another copy from the unchanged base and start over.
+  - ja: 星5個から6個へ変更され、間隔60、既存の無関係なスプライト・移動・得点は維持されたか確認する。
+    en: Check that the stars changed from 5 to 6, and that the spacing of 60 and the existing unrelated sprites, movement and score are kept.
+  - ja: AIの説明、実際のブロック差分、Editorでの動作を分けて記録する。意図しない変更には具体的な修正要求を返し、再検証したことを確認する。
+    en: Record separately what the AI said, the real block differences and the behavior in the Editor. For changes you didn't intend, send a specific request for a fix, and check that you verified it again.
+  - ja: Gitパネルで差分を確認できなかった場合は、SB3の比較と区別してGit差分操作を未実施と記録する。
+    en: If you couldn't look at differences in the Git panel, record looking at Git differences as not done, apart from comparing SB3s.
+  - ja: 実AIの利用やフォルダ連携ができない場合は、基準版・星数変更版・過剰変更版の既存SB3と固定差分で比較する。実AI編集と実Git差分は実施済みとしない。
+    en: If you can't use a real AI or share a folder, compare the existing SB3s of the base version, the version with more stars and the one that changes too much, with the fixed differences. Don't count real-AI edits and real Git differences as done.
+  - ja: 差分で要求との一致を確認
+    en: Does the diff match?
+  - ja: 要求：星5→6だけ
+    en: 'Request: only 5→6 stars'
+  - ja: 実際：星6・間隔50
+    en: 'Reality: 6 stars, spacing 50'
+  - ja: 余分な差分を指摘
+    en: Point out the extra difference
+  - ja: 個数だけ
+    en: Only the number
+  - ja: 実際の変更
+    en: What changed
+  - ja: 間隔も変更
+    en: Spacing changed
+  - ja: 差分と変更理由
+    en: Diffs and reasons
+  - ja: 変更前：個数5、間隔60
+    en: 'Before: 5 stars, spacing 60'
+  - ja: 変更後：個数6、間隔50
+    en: 'After: 6 stars, spacing 50'
+  - ja: 変更理由は要求と照合
+    en: Compare the reason with the request
+  - ja: 変更前
+    en: Before
+  - ja: 変更後
+    en: After
+  - ja: 要求と照合
+    en: Check the request
+  - ja: 対象別にブロック差分を読む
+    en: Read the block differences by target
+  - ja: 作業コピーを確認
+    en: Check the working copy
+  - ja: 対象スプライトを比較
+    en: Compare the target sprite
+  - ja: 実行して結果を記録
+    en: Run it and record the result
+  - ja: 作業コピー
+    en: Working copy
+  - ja: 対象を比較
+    en: Compare the target
+  - ja: 結果を記録
+    en: Record the result
+  - ja: AIの報告と実際の変更
+    en: Report and reality
+  - ja: AI：星を増やしました
+    en: 'AI: I added a star'
+  - ja: ブロック：間隔も変更
+    en: 'Blocks: the spacing changed too'
+  - ja: 採用せず修正を依頼
+    en: Don't accept it; ask for a fix
+  - ja: AIの報告
+    en: AI's report
+  - ja: 実際の値
+    en: Real values
+  - ja: 修正を依頼
+    en: Ask for a fix

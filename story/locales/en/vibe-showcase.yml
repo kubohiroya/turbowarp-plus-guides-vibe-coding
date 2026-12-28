@@ -1,0 +1,112 @@
+# 「AIとつくった作品を発表しよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: AIとつくった作品を発表しよう
+    en: Present a project you made with an AI
+  - ja: 作品・仕様・変更・テスト・判断を説明し、公開前の確認を自分で行えます。
+    en: Explain your project, its specification, changes, tests and decisions, and do the checks before publishing yourself.
+figures:
+  figures/showcase.svg:
+    - ja: AIとつくった作品を発表しよう
+      en: Present a project you made with an AI
+    - ja: 元の作品：変更前
+      en: 'Original project: before the change'
+    - ja: AIへの指示：目的と条件
+      en: 'Request to the AI: purpose and conditions'
+    - ja: 結果：変更とテストの証拠
+      en: 'Result: evidence of changes and tests'
+lines:
+  motivation-01:
+    ja: できた！ 星集めゲームに終了時の見せ方を工夫したよ。
+    en: It's done! I worked on how the star-collecting game looks when it ends.
+  motivation-02:
+    ja: ぼくは星を取った時の反応を工夫した。見た目もいいけど、どんな風に作ったかも発表してみたいな。発表のときは、ちょっとだけ胸を張ってもいいよね。
+    en: I worked on what happens when you get a star. It looks good, but I'd like to present how I made it as well. When you present, it's OK to be just a little proud, right?
+  motivation-03:
+    ja: AIと作った作品は、見栄えがよければ一番いいのかな？
+    en: Is a project made with an AI best if it just looks good?
+  motivation-04:
+    ja: どう伝えて、何を確かめて、どんな失敗を直したのかでも、学んだことが分かるよね。
+    en: People can also see what you learned from how you explain it, what you checked, and which mistakes you fixed.
+  motivation-05:
+    ja: じゃあ、自分の作品を発表するとしたら、何を見せると伝わるか考えてみよう。
+    en: So if you were presenting your own project, what would you show to get it across? Let's think about it.
+  feature-01:
+    ja: 最初に、どんな人にどんなことを楽しんでもらいたいか、目的を説明する。
+    en: 'First, explain the purpose: who is it for, and what do you want them to enjoy?'
+  feature-02:
+    ja: それから、元の作品の状態、お願いした指示、どこをどう変えたかを示そう。
+    en:
+      - 'Then show '
+      - span:
+          text: what the project was like before
+          style: keyword
+      - ', '
+      - span:
+          text: the request you made
+          style: keyword
+      - ', and '
+      - span:
+          text: what you changed and how
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: AIとつくった作品を発表しよう：元の作品：変更前、AIへの指示：目的と条件、結果：変更とテストの証拠
+        en: 'Present a project you made with an AI. Original project: before the change. Request to the AI: purpose and conditions. Result: evidence of changes and tests'
+      caption:
+        ja: AIとつくった作品を発表しよう
+        en: Present a project you made with an AI
+  feature-03:
+    ja: AIの提案を全部採用したわけじゃないね。不採用にした案と理由も、考えたことの証拠になるよ。
+    en: We didn't accept everything the AI suggested. The ones we turned down, and why, are also evidence of our thinking.
+  feature-04:
+    ja: テストは、期待した結果、実行したこと、実際の結果を分けて記録するんだった。
+    en: And for the tests, we record the expected result, what we did and the actual result separately.
+  feature-05:
+    ja: 公開するときは、使った素材とライセンス、作者や出典の表示を確かめよう。権利が不明なら公開前に調べるか使わない。
+    en: If you publish it, check the assets you used, their licenses, and how to credit authors and sources. If you don't know the rights, find out before publishing, or don't use them.
+  feature-06:
+    ja: 名前、メールアドレス、パスワード、APIキーなどが作品や履歴、対話に残っていないかも確認する。
+    en: I also check that no names, email addresses, passwords or API keys are left in the project, the history or the conversations.
+  feature-07:
+    ja: 学校やサービスのルールに従ってAIを使ったことと範囲を示そう。公開しない発表も選べるし、許可なしで公開しないよ。
+    en: Follow the rules of your school and the service, and say that you used an AI and for what. You can choose to present without publishing, and we never publish without permission.
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。別タブで基準作品か、ここまでの自分の作品の複製を開こう。まず変更する機能を一つ決める。
+    en: The block here that sets the number of stars to 5 is just a sample. In another tab, open the base project or a copy of the project you've made so far. First, decide on one feature to change.
+  practice-02:
+    ja: 例は「星を増やす」「得点表示を変える」「終了時の表示を追加する」。どんな状態なら完成か、変えない部分は何かを書こう。
+    en: For example, "add stars", "change how the score is shown" or "add a display at the end". Write down what state counts as done, and what you won't change.
+  practice-03:
+    ja: 共通の実AI導入ガイドとこの単元の実AI手順で、作った指示をAIに送ろう。固定された変更案や自分で編集したものを選んでもいいよ。
+    en: Send your request to an AI with the shared real-AI setup guide and the real-AI steps for this unit. You can also choose one of the fixed changes, or something you edited yourself.
+  practice-04:
+    ja: 変更前と変更後を比べて、意図しない変更がないか確認。実行して期待した結果を検証する。
+    en: Compare before and after, and check for changes you didn't intend. Run it, and check it against the result you expected.
+  practice-05:
+    ja: うまく動かないときは、観察した事実を記録して小さく修正する。戻す必要があるなら、第11単元の安全な復元方法を使おう。
+    en: If it doesn't work, I record the facts I observed and make a small fix. If I need to go back, I use the safe way to restore from Unit 11.
+  practice-06:
+    ja: 採用の理由とテスト結果をまとめる。保存・コミットは自分で必要な範囲を判断して行い、履歴または固定版を証拠にする。
+    en: Write up why you accepted it and the test results. Decide for yourself what to save and commit, and use the history or a fixed version as evidence.
+  practice-07:
+    ja: 発表は、目的と仕様、変更差分、動作結果、失敗と改善、判断の理由、素材とAI使用の情報の順でまとめてみよう。
+    en: 'Let''s put the presentation in this order: purpose and specification, the changes, how it behaved, failures and improvements, the reasons for our decisions, and then the assets and how we used the AI.'
+  practice-08:
+    ja: 素材と個人情報、共有先と許可を確認したらおしまい。公開しないなら「公開未実施」として完成にできるよ。
+    en: Last, check the assets, personal information, who you're sharing with, and permission. If you don't publish, you can finish with "not published".
+  more-01:
+    ja: 質問。提出した作品がきれいでも、テストしたか説明できないときに、学習のすべてが評価できるかな？
+    en: Question. If the project looks great but the person can't explain whether they tested it, can you judge everything they learned?
+  more-02:
+    ja: できないね。仕様・変更・検証・判断を説明してもらうと、どう学んだかが分かる。
+    en: No. When they explain the specification, the changes, the checks and the decisions, you can see how they learned.
+  more-03:
+    ja: AIを使わず固定案を評価した人も、自分の予想や観察を根拠に説明していいんだね。
+    en: So someone who judged the fixed changes without using an AI can also explain it from their own predictions and observations.
+  more-04:
+    ja: 次は紙芝居の台本をDSLで書く講座や、JavaScriptで独自の拡張を作る講座にも進めるよ。Git、デバッグ、テストプレイも復習してね。
+    en: Next, you can go on to the course on writing kamishibai scripts in a DSL, or the one on making your own extensions in JavaScript. And review Git, debugging and playtesting, too.
+  more-05:
+    ja: AIは心強い相棒だけど、何を作ってどう確かめたか、そして採用するかは自分で決めていこう！
+    en: An AI is a great partner, but let's decide for ourselves what to make, how to check it, and whether to use it!

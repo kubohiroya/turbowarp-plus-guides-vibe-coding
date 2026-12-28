@@ -1,0 +1,94 @@
+# 会話の図を作るときだけ使う、場面の見出しと Plus Editor の画面の言葉の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: プレイヤーのx座標
+    en: x of the player
+  - ja: 星の数
+    en: stars on stage
+  - ja: A（変更前）
+    en: A (before)
+  - ja: B（変更後）
+    en: B (after)
+  - ja: Aを開始
+    en: A just started
+  - ja: 右矢印を1回
+    en: Right arrow once
+  - ja: B：左矢印を1回
+    en: 'B: left arrow once'
+  - ja: C：左矢印を1回
+    en: 'C: left arrow once'
+  - ja: 星に触れた直後
+    en: Just after touching a star
+  - ja: すぐに右矢印を1回
+    en: Right arrow once, straight away
+  - ja: 星を取った直後
+    en: Just after getting a star
+  - ja: 右矢印を1回（+8）
+    en: Right arrow once (+8)
+  - ja: 続けて左矢印を1回（-5）
+    en: Then left arrow once (-5)
+  - ja: 再読み込みの前
+    en: Before reloading
+  - ja: 再読み込みして開始した後
+    en: After reloading and starting
+  - ja: 星を取った瞬間
+    en: The moment a star is collected
+  - ja: 少し後
+    en: A little later
+  - ja: 開始した直後
+    en: Just after starting
+  - ja: 星を1個取った後
+    en: After getting one star
+  - ja: 0秒になった後
+    en: After reaching 0 seconds
+  - ja: 続けて星を1個取った後
+    en: Then, after getting one star
+  - ja: 星を全部集めた後
+    en: After collecting all the stars
+  - ja: 続けて右矢印を3回
+    en: Then right arrow 3 times
+  - ja: timer.sb3（正常版）を開始
+    en: timer.sb3 (good version) just started
+  - ja: 1回目：星を1個取った後
+    en: 'First game: after getting one star'
+  - ja: 2回目を開始（期待は0点）
+    en: Second game started (0 expected)
+  - ja: 再読み込みして、星を1個取った後
+    en: After reloading and getting one star
+  - ja: 星を1個取った後（期待は1点）
+    en: After getting one star (1 expected)
+  - ja: 星を2個取った後
+    en: After getting two stars
+  - ja: B（星の個数だけ変更）
+    en: B (only the stars changed)
+  - ja: C（制限時間だけ変更）
+    en: C (only the time changed)
+  - ja: 星を残して0秒
+    en: 0 seconds, with stars left
+  - ja: TIME UPの後、再び緑の旗
+    en: Green flag again after TIME UP
+  - ja: 星を5個集めた後
+    en: After collecting 5 stars
+  - ja: この作品は機能拡張を使います
+    en: This project wants to run extensions
+  - ja: この版を開く
+    en: Open This Version
+  - ja: この版に戻す
+    en: Restore This Version
+  - ja: この版に戻す…
+    en: Restore This Version…
+  - ja: 復元してコミット
+    en: Restore and Record
+  - ja: キャンセル
+    en: Cancel
+  - ja: コミットの ID をコピー
+    en: Copy commit ID
+  - ja: Git 履歴
+    en: Git history
+  - ja: 作業中のブランチは
+    en: You are working on
+  - ja: ブラウザーに保存したフォルダを開く…
+    en: Open Folder Saved in This Browser…
+  - ja: 開く
+    en: Open
+  - ja: ローカル Git
+    en: Local Git

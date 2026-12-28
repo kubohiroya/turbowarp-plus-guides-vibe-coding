@@ -1,0 +1,288 @@
+# 講座名と用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+title:
+  ja: プラとモコのバイブコーディング講座
+  en: Vibe Coding with Pura and Moko
+summary:
+  ja: AIと話してつくる。自分で確かめ、育てていく。
+  en: Make things by talking with an AI. Check them yourself, and help them grow.
+terms:
+  ai:
+    term:
+      ja: AI
+      en: AI
+    definition:
+      ja: 人工知能。ここでは言葉で指示を受け、コードや改善案を作る仕組みを指します。
+      en: Artificial intelligence. Here, a system that takes requests in words and makes code or suggests improvements.
+  vibe:
+    term:
+      ja: バイブコーディング
+      en: vibe coding
+    definition:
+      ja: やりたいことを言葉でAIに伝え、動くものを試しながら作品を作る方法。
+      en: A way of making a project by telling an AI in words what you want and trying out what it makes as you go.
+  code:
+    term:
+      ja: コード
+      en: code
+    definition:
+      ja: コンピューターにしてほしい処理を文字やブロックで表したもの。
+      en: What you want a computer to do, written as text or blocks.
+  git:
+    term:
+      ja: Git
+      en: Git
+    definition:
+      ja: 作品の変更を記録し、過去の版を調べたり変更を比べたりできる道具。
+      en: A tool that records changes to a project, so you can look at earlier versions and compare changes.
+  github:
+    term:
+      ja: GitHub
+      en: GitHub
+    definition:
+      ja: Gitで管理する作品を共有し、変更を提案したり話し合ったりできるサービス。
+      en: A service for sharing projects managed with Git, where you can propose and discuss changes.
+  commit:
+    term:
+      ja: コミット
+      en: commit
+    definition:
+      ja: 作品の状態をGitの履歴に新しい版として記録すること。また、その記録。
+      en: Recording the state of a project in the Git history as a new version, and also that record.
+  script:
+    term:
+      ja: スクリプト
+      en: script
+    definition:
+      ja: ある動きを実現するために、命令を順につないだもの。
+      en: Instructions joined in order to make something happen.
+  coordinate:
+    term:
+      ja: x座標
+      en: x position
+    definition:
+      ja: ステージ上の左右の位置を表す数。中央が0で、右に行くほど大きくなります。
+      en: A number for the left-right position on the stage. The center is 0, and it gets bigger to the right.
+  test:
+    term:
+      ja: テスト
+      en: test
+    definition:
+      ja: 決めた条件で作品を動かし、実際の結果が期待どおりかを確かめること。
+      en: Running a project under set conditions to check whether the real result is what you expect.
+  observation:
+    term:
+      ja: 観察
+      en: observation
+    definition:
+      ja: 何をしたときに、どんな動きが起きたかを注意して見ること。
+      en: Watching carefully what happens when you do something.
+  sb3:
+    term:
+      ja: SB3
+      en: SB3
+    definition:
+      ja: 作品のブロックや背景、登場人物の絵、音などを一つにまとめて保存するファイル形式。
+      en: A file format that saves the blocks, backdrops, pictures of the characters, sounds and so on of a project in one file.
+  folder:
+    term:
+      ja: 作品フォルダ
+      en: project folder
+    definition:
+      ja: 作品のコードや素材などを複数のファイルに分け、一つのフォルダにまとめたもの。
+      en: A folder that holds the code, assets and other parts of a project split into several files.
+  assets:
+    term:
+      ja: assets
+      en: assets
+    definition:
+      ja: 作品フォルダで、絵や音などの素材を収める場所。
+      en: Pictures, sounds and other materials for a project, and the place in a project folder where they're kept.
+  opfs:
+    term:
+      ja: OPFS
+      en: OPFS
+    definition:
+      ja: ブラウザがサイトごとに用意する専用のファイル保存領域。
+      en: Private file storage that the browser provides for each site.
+  repo:
+    term:
+      ja: リポジトリ
+      en: repository
+    definition:
+      ja: Gitで作品の版や変更の履歴をまとめて管理する場所。
+      en: A place where Git manages the versions of a project and the history of its changes.
+  constraints:
+    term:
+      ja: 変えない条件
+      en: what must not change
+    definition:
+      ja: 変更後も保ってほしい動きや数値。AIに頼む前に明確にしておきます。
+      en: Behavior and values you want to keep after a change. Make them clear before asking an AI.
+  acceptance:
+    term:
+      ja: 完成条件
+      en: conditions for done
+    definition:
+      ja: 何ができたら作業を終えてよいかを、実際に確認できる形にしたもの。
+      en: What has to work before you can finish the job, written so that you can really check it.
+  state:
+    term:
+      ja: 状態
+      en: state
+    definition:
+      ja: 開始前、プレイ中、終了後など、同じ操作でも動きが変わる作品の状況。
+      en: The situation of a project, such as before the start, playing or ended, where the same control can do different things.
+  issue:
+    term:
+      ja: Issue
+      en: Issue
+    definition:
+      ja: 取り組む課題や目的、作業内容、完成の確認方法などを記録する項目。
+      en: 'An item that records a task to work on: its purpose, what to do and how to check that it''s done.'
+  dependency:
+    term:
+      ja: 依存関係
+      en: dependency
+    definition:
+      ja: ある作業を進めるために、別の作業の結果が必要になる関係。
+      en: When one job needs the result of another job before it can go on.
+  agent:
+    term:
+      ja: AIエージェント
+      en: AI agent
+    definition:
+      ja: 指示を受けて、許可された範囲でファイルの編集やテストなどを行うAI。
+      en: An AI that takes requests and edits files, runs tests and so on, within what it's allowed to do.
+  rules:
+    term:
+      ja: AGENTS.md
+      en: AGENTS.md
+    definition:
+      ja: 対応するAIツールに、作業場所で守ってほしい約束や確認手順を伝えるファイル。
+      en: A file that tells AI tools that support it which rules to follow and what to check in the place where they work.
+  least:
+    term:
+      ja: 最小限の権限
+      en: least privilege
+    definition:
+      ja: 頼んだ作業に必要な範囲だけ、読み書きなどの操作を許可すること。
+      en: Allowing reading, writing and other operations only as far as the job needs.
+  diff:
+    term:
+      ja: 差分
+      en: diff
+    definition:
+      ja: 変更の前後で違う部分。追加、削除、書き換えの内容を確認できます。
+      en: What differs before and after a change. You can see what was added, removed or rewritten.
+  normal:
+    term:
+      ja: 正常系
+      en: normal case
+    definition:
+      ja: 想定した通常の入力や操作をした場合の処理の流れ。
+      en: How things run with the ordinary input and controls you planned for.
+  regression:
+    term:
+      ja: 回帰テスト
+      en: regression test
+    definition:
+      ja: 変更前に動いていた機能が、変更後も正しく動くか確かめるテスト。
+      en: A test that checks whether features that worked before a change still work after it.
+  ci:
+    term:
+      ja: CI
+      en: CI
+    definition:
+      ja: 変更を取り込むたびにビルドやテストなどを自動で行い、問題を早く見つける仕組み。
+      en: A system that builds and tests automatically whenever changes are taken in, to find problems early.
+  restore:
+    term:
+      ja: 復元
+      en: restore
+    definition:
+      ja: ここでは、過去の版の作品内容を新しい記録として現在の履歴に加えること。
+      en: Here, adding the contents of an earlier version to the current history as a new record.
+  branch:
+    term:
+      ja: ブランチ
+      en: branch
+    definition:
+      ja: Gitで作業を枝分かれさせ、別の案を独立して試せるようにする仕組み。
+      en: A way to split off work in Git, so you can try another idea independently.
+  debug:
+    term:
+      ja: デバッグ
+      en: debugging
+    definition:
+      ja: 意図と違う動きの原因を探して直し、直ったかを確かめること。
+      en: Finding the cause of behavior you didn't intend, fixing it, and checking that it's fixed.
+  symptom:
+    term:
+      ja: 症状
+      en: symptom
+    definition:
+      ja: 作品を動かしたときに実際に起きる、問題のある動き。
+      en: The wrong behavior that really happens when you run a project.
+  steps:
+    term:
+      ja: 再現手順
+      en: steps to reproduce
+    definition:
+      ja: ほかの人も同じ現象を確かめられるように、開始条件と操作を順に示したもの。
+      en: The starting conditions and steps, in order, so that other people can see the same thing happen.
+  hypothesis:
+    term:
+      ja: 原因の仮説
+      en: suspected cause
+    definition:
+      ja: なぜ問題が起きたかについて、これから確かめる予想。
+      en: Your guess, still to be tested, about why a problem happened.
+  base:
+    term:
+      ja: 基準版
+      en: base version
+    definition:
+      ja: 変更を加えた作品と比べるために、元の状態で残しておく版。
+      en: A version kept as it was, to compare with the project after a change.
+  pr:
+    term:
+      ja: PR
+      en: PR
+    definition:
+      ja: プルリクエストの略。変更を確認して、別のブランチに取り込んでほしいという提案。
+      en: Short for pull request. A proposal to check a change and take it into another branch.
+  review:
+    term:
+      ja: レビュー
+      en: review
+    definition:
+      ja: 変更内容やテスト結果を読み、目的に合うか、問題がないかを確かめること。
+      en: Reading the changes and test results to check that they fit the purpose and have no problems.
+  merge:
+    term:
+      ja: マージ
+      en: merge
+    definition:
+      ja: あるブランチでの変更を別のブランチに取り込むこと。
+      en: Taking the changes made in one branch into another branch.
+  build:
+    term:
+      ja: ビルド
+      en: build
+    definition:
+      ja: 編集したファイルをもとに、実行や配布ができる形の作品を作ること。
+      en: Making a project that can be run or shared from the files you edited.
+  license:
+    term:
+      ja: ライセンス
+      en: license
+    definition:
+      ja: 作品やプログラムを利用、変更、配布するときの許可や条件。
+      en: The permission and conditions for using, changing or sharing a project or program.
+  dsl:
+    term:
+      ja: DSL
+      en: DSL
+    definition:
+      ja: 紙芝居の台本など、特定の目的に合わせて命令や内容を書き表す言語。
+      en: A language for writing instructions and content for a particular purpose, such as a kamishibai script.

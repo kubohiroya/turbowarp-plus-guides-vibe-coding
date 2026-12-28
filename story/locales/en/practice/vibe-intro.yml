@@ -1,0 +1,110 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-intro.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: バイブコーディングって何？
+    en: What is vibe coding?
+  - ja: 5〜10分
+    en: 5–10 minutes
+  - ja: AIとの対話で作品を試作する方法と手作業との違いを説明し、変更を自分で確かめて判断する。
+    en: Explain how you try out a project by talking with an AI and how that differs from doing it by hand, and check a change yourself before you decide.
+  - ja: 教材とは別のタブに、history-intro.zipを展開した使い捨て練習フォルダを開く。履歴A=星5個、B=星6個（間隔60）、開始版はB。復元対応のPlus Editorを使用する。比較用SB3はA=base.sb3、B=six-stars.sb3。未対応環境では固定対話・前後SB3・履歴図を用意。配布履歴には架空のローカル記録者 Fixture Author / fixture@example.invalid が設定されている。記録者未設定のエラーが出る場合は、実習フォルダだけでコミット用アカウント（Account for commits）からその値を指定するか、実習フォルダをカレントディレクトリとして git config --local user.name "Fixture Author" と git config --local user.email "fixture@example.invalid" を設定する。GitHubアカウント・ログイン・グローバル設定変更は不要。設定できなければ復元を中止し、固定資料へ。
+    en: In a separate tab from the lesson, open the disposable practice folder you unzipped from history-intro.zip. In its history, A has 5 stars and B has 6 (spacing 60), and it starts at B. Use a Plus Editor that supports restoring. For comparing, the SB3s are A = base.sb3 and B = six-stars.sb3. If your environment doesn't support this, use the fixed conversation, the SB3s from before and after, and the history picture. The history we hand out has a made-up local author, Fixture Author / fixture@example.invalid. If you get an error that no author is set, enter those values in "Account for commits" for the practice folder only, or go to the practice folder in a terminal and set git config --local user.name "Fixture Author" and git config --local user.email "fixture@example.invalid". You don't need a GitHub account, a login or any change to global settings. If you can't set it, don't restore; use the fixed materials.
+  - ja: 星集めゲームで一度に並べる星を5個から6個にしてください。間隔60や移動・得点など他の設定は変えないでください。変更したブロックと確認方法を説明してください。
+    en: In the star-collecting game, change the number of stars shown at once from 5 to 6. Don't change the spacing of 60 or other settings such as the movement and score. Explain which blocks you changed and how to check it.
+  - ja: 模擬AIの回答例：「星スプライトを1個追加して、クリアの目標数を5から6に変更しました。開始して星の個数・目標数を数え、間隔60と移動・星ごとの得点のルールも確認してください。」Aは5個、Bは6個。使い捨てコピーでAへ復元した後は5個となり、Bのコミットは履歴に残る。リモートは変わらない。
+    en: 'Sample answer from the mock AI: "I added one star sprite and changed the star goal from 5 to 6. Start it and count the stars and the goal, and check the spacing of 60, the movement and the points for each star too." A has 5 and B has 6. After you restore A in the disposable copy there are 5, and the commit for B stays in the history. The remote doesn''t change.'
+  - ja: Aを動かす前に星の数を予想し、実行して5個と数えた結果を記録する。
+    en: Before running A, predict the number of stars. Then run it and record that you counted 5.
+  - ja: 固定対話の指示・模擬回答を読み、Bのコードと実行画面をAと比較する。星スプライト数5→6、目標数5→6、配置間隔60を確認する。
+    en: Read the request and the mock answer in the fixed conversation, and compare the code of B and its screen while running with A. Check that the star sprites went 5→6, the goal 5→6, and the spacing is still 60.
+  - ja: 「Git 履歴」のAコミットの「⋯」から「この版を開く」。現在の編集対象はBのままか確かめ、別プレイヤーを閉じる。
+    en: In "Git history", choose "Open This Version" from the "⋯" of commit A. Check that you're still editing B, and close the separate player.
+  - ja: 別タブの練習コピーのみで、停止・保存済み・未保存/未コミット変更なし、ローカル記録者の設定、復元対象の差分を確認して「この版に戻す…」（Restore This Version…）→「復元してコミット」（Restore and Record）を利用する。対応版で復元は既定で有効。未対応やエラー時は模擬資料へ。
+    en: 'Only in the practice copy in the other tab: check that it''s stopped and saved, that nothing is unsaved or uncommitted, that a local author is set, and what the restore will change. Then use "Restore This Version…" → "Restore and Record". In supported versions, restoring is on by default. If it isn''t supported or you get an error, go to the mock materials.'
+  - ja: 「作品を再読込」で復元したコピーを再読み込み・再実行して星が5個か数える。新しい復元コミット、Bの履歴、リモートが不変である証拠を記録する。
+    en: 'Reload the restored copy with "Reload Project", run it again and count 5 stars. Record the evidence: the new restore commit, B still in the history, and the remote unchanged.'
+  - ja: AとBの結果・差分を見て星スプライトと目標数の5→6を確認し、間隔60や移動、星1個ごとの得点を変える必要がないと説明できる。
+    en: From the results and differences of A and B, you can confirm 5→6 for the star sprites and the goal, and explain why the spacing of 60, the movement and the points per star don't need to change.
+  - ja: 閲覧と復元の違いを説明し、復元後5個、B履歴保持・リモート不変を確かめる。
+    en: You can explain how viewing differs from restoring, and check 5 stars after the restore, B still in the history and the remote unchanged.
+  - ja: 模擬資料だけを使った場合には実機復元を「未実施」と明記し、証拠から予想・観察・判断を述べる。
+    en: If you used only the mock materials, you write "not done" for restoring on a real machine, and give your prediction, observations and decision from the evidence.
+  - ja: AI・GitHubアカウントなしで前後SB3や固定差分を比較する。復元UIが利用できなければ履歴図のA→B→Aを内容と履歴の両面から説明する。実際の復元操作を行ったとは記録しない。
+    en: Without an AI or GitHub account, compare the SB3s from before and after, or the fixed differences. If you can't use the restore screens, explain A→B→A from the history picture, both as contents and as history. Don't record that you really restored.
+  - ja: 共通の実AI導入ガイドに従い、source-folders.zipのbaseフォルダ（星5個・目標数5・間隔60）を比較用の元フォルダとして残し、そのコピーを作業先にする。復元はこの作業先ではなく、別に展開したhistory-intro.zip（開始版B）で行う。
+    en: Following the shared real-AI setup guide, keep the base folder from source-folders.zip (5 stars, goal 5, spacing 60) as the original for comparing, and work in a copy of it. Don't restore in this working copy; use the separately unzipped history-intro.zip (starting at B).
+  - ja: 別タブのPlus Editorでbaseの作業コピーを開き、実行前の予想と実行時の星・目標数を記録する。停止・保存し、未保存の編集がないことを確認する。
+    en: Open the working copy of base in Plus Editor in another tab, and record your prediction, then the number of stars and the goal when you run it. Stop, save, and check that there are no unsaved edits.
+  - ja: 準備済みのCodexまたはClaude Codeに同じ作業コピーを指定し、同梱ルールと対象を確認させる。この単元の「指示の例」を送る。既存の星の素材を再利用し、新しい画像・音を追加しないよう伝える。
+    en: Give the same working copy to the Codex or Claude Code you've set up, and have it check the rules that come with it and the target. Send the "Example request" of this unit. Tell it to reuse the star assets that are already there and not to add new images or sounds.
+  - ja: AIの書き込みが終わり、許可した検査の結果と変更箇所が報告されたら、Editorの「外部変更あり」または「外部変更を確認」を確認し、構造変更がある場合は「作品全体を再読み込み」で取り込む。未保存の競合通知があるときは破棄せず中止する。
+    en: When the AI has finished writing and has reported the results of the checks you allowed and what it changed, look at "External changes detected." or "Check for External Changes" in the Editor. If the structure changed, take it in with "Reload Whole Project". If there's a notice about a conflict with unsaved edits, stop without discarding anything.
+  - ja: 実行して星6個・目標数6、間隔60（星のx座標）、矢印移動各5歩、星1個につき得点1を確認する。元のbaseと生成結果を比べ、必要な変更だけであることを確かめる。比較用six-stars.sb3は期待する動作の資料で、AIの出力そのものではない。
+    en: 'Run it and check: 6 stars, goal 6, spacing 60 (the x positions of the stars), 5 steps for each arrow key, and 1 point per star. Compare the original base with the result, and make sure that only the needed changes were made. six-stars.sb3 is there to show the behavior you expect. It isn''t the output of the AI.'
+  - ja: 必要なら症状と期待条件を伝えて再修正を依頼し、保存・停止→変更→取り込み→確認を繰り返す。AIの作業を終える。
+    en: 'If needed, tell the AI the symptom and the conditions you expect, and ask for a fix: repeat save and stop → change → take in → check. Then finish the AI''s work.'
+  - ja: 復元は別のhistory-intro.zipのコピーで、既存の実習手順の「Git 履歴」の閲覧と復元を行う。停止・保存、未コミット作業なし、記録者、対象差分を人が確認してから復元し、AIの作業先にはしない。
+    en: Restore in a copy of the separate history-intro.zip, using the viewing and restoring steps under "Git history" in the practice above. A person checks that it's stopped and saved, that nothing is uncommitted, the author and the differences, and then restores. Don't use it as the AI's working folder.
+  - ja: 実AIの出力で星と目標数が5→6になり、間隔60、移動と得点の規則は変わらない。AIの報告と自分の観察を区別する。
+    en: In the real AI's output, the stars and the goal went 5→6, and the spacing of 60 and the rules for movement and score didn't change. The AI's report and your own observations are kept apart.
+  - ja: 別の履歴コピーでAを閲覧しただけではBは変わらず、復元後は星5個、Bの履歴が残る。リモートへの変更がない。
+    en: In the separate history copy, just viewing A didn't change B. After the restore there are 5 stars and B is still in the history. Nothing on a remote changed.
+  - ja: 実AIによる変更と固定資料による復元練習を分けて記録し、未実施の項目を明示する。
+    en: The change by a real AI and the restore practice with the fixed materials are recorded separately, and anything not done is marked.
+  - ja: AIの起動・フォルダ権限・反映に問題があれば作業を止め、元のbase.sb3とsix-stars.sb3、固定差分、模擬回答を使う。履歴の復元も非対応なら履歴図を読み、実AI編集・実機復元は未実施と記録する。
+    en: If there's a problem starting the AI, with folder permissions or with taking in changes, stop, and use the original base.sb3 and six-stars.sb3, the fixed differences and the mock answer. If restoring isn't supported either, read the history picture, and record the real-AI edit and the restore on a real machine as not done.
+  - ja: 手動とAIの二つの変更方法
+    en: 'Two ways to change it: by hand and with an AI'
+  - ja: 手で星を1個増やし目標数を6へ
+    en: 'By hand: add 1 star, set the goal to 6'
+  - ja: AIに5→6と伝える
+    en: 'Tell the AI: 5→6'
+  - ja: 両方とも結果を実行して比較
+    en: Run both results and compare
+  - ja: 手で5→6
+    en: By hand, 5→6
+  - ja: AIにも5→6
+    en: AI too, 5→6
+  - ja: 動作を比べる
+    en: Compare both
+  - ja: 自然言語と変更の差分
+    en: Plain language, and the differences it makes
+  - ja: 自然言語で目的を伝える
+    en: Say the purpose in plain language
+  - ja: AIの報告とは別に差分を確認
+    en: Check the differences, not just the report
+  - ja: 確認した結果を採用する
+    en: Accept the result you've checked
+  - ja: 言葉で依頼
+    en: Ask in words
+  - ja: 差分を読む
+    en: Read the diff
+  - ja: 確認後に採用
+    en: Check, then accept
+  - ja: 復元して再試行
+    en: Restore and try again
+  - ja: Aは星5個、Bは6個
+    en: A has 5 stars, B has 6
+  - ja: 記録者と対象を確認してAへ復元
+    en: Check the author and target, then restore A
+  - ja: 新しい版は5個、B履歴は残る
+    en: The new version has 5; B stays in history
+  - ja: Aは5・Bは6
+    en: 'A: 5, B: 6'
+  - ja: Aを復元
+    en: Restore A
+  - ja: Bを残し5個
+    en: B kept, 5 stars
+  - ja: AIが作者を決める？
+    en: Does the AI decide who the author is?
+  - ja: AIが変更を提案する
+    en: The AI suggests a change
+  - ja: 人が動作と変更範囲を確かめる
+    en: A person checks behavior and scope
+  - ja: 採否・共有は人が判断する
+    en: A person decides to accept and share
+  - ja: AIの提案
+    en: AI suggests
+  - ja: 人が確認
+    en: A person checks
+  - ja: 人が決定
+    en: A person decides

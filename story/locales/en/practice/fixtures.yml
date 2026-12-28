@@ -1,0 +1,241 @@
+# 練習作品と一覧ページの英訳。documents は、丸ごと訳した文書の原文の SHA-256。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+documents:
+  AGENTS.md: f9db03fcd7276836c9e0df6f3d7791c74c4643f5ca6906463ed45fa07be7f817
+  evaluation.md: 4319942402e2a8f9dc57a37fedfc0f4b70d2eb70ed549c1661202a2b7770e736
+strings:
+  - ja: 得点
+    en: score
+  - ja: 星の目標数
+    en: star goal
+  - ja: 残り時間
+    en: time left
+  - ja: 状態
+    en: state
+  - ja: 演出中
+    en: busy
+  - ja: 取得済み
+    en: collected
+  - ja: 星の音
+    en: star sound
+  - ja: A 基準版
+    en: A Base
+  - ja: 5個・間隔60・移動5
+    en: 5 stars, spacing 60, moves 5
+  - ja: B 星6個
+    en: B 6 stars
+  - ja: 星数だけ6個にする
+    en: Changes only the number of stars, to 6
+  - ja: B 右だけ速度8
+    en: B Speed 8 to the right only
+  - ja: 右移動だけ5→8
+    en: Changes only moving right, 5→8
+  - ja: C 過剰変更（比較用）
+    en: C Changes too much (for comparison)
+  - ja: 右・左速度8と星6を不必要に変更
+    en: Needlessly changes right and left to 8, and the stars to 6
+  - ja: レビュー用の過剰変更（誤例）
+    en: Changes too much, for review (bad example)
+  - ja: 星6に加えて間隔50・右左速度8も変える
+    en: Besides 6 stars, also changes the spacing to 50 and right and left to 8
+  - ja: 敵追加案（曖昧な依頼への例）
+    en: Proposal that adds an enemy (example of a vague request)
+  - ja: 敵と接触するとプレイヤーが開始位置に戻る
+    en: Touching the enemy sends the player back to the start
+  - ja: C 間隔50
+    en: C Spacing 50
+  - ja: 星数を変えず配置間隔60→50
+    en: Spacing 60→50, same number of stars
+  - ja: B 効果音・演出
+    en: B Sound effect and animation
+  - ja: 得点後に短い音・星を拡大、入力は継続
+    en: After scoring, a short sound and a growing star; input keeps working
+  - ja: C 待機で入力停止（誤例）
+    en: C Waiting stops input (bad example)
+  - ja: 星取得後1秒間入力をロックし、得点が遅れる
+    en: Locks input for 1 second after a star is collected, and the score comes late
+  - ja: B 右8歩を維持した効果音・演出
+    en: B Sound and animation, still 8 steps to the right
+  - ja: speed-8を基に得点後に短い音・星を拡大、入力を維持
+    en: 'Based on speed-8: after scoring, a short sound and a growing star; input keeps working'
+  - ja: C 右8歩を維持した過長待機（誤例）
+    en: C Waits too long, still 8 steps to the right (bad example)
+  - ja: speed-8を基に星取得後約1秒間入力をロックし、得点が遅れる
+    en: 'Based on speed-8: locks input for about 1 second after a star is collected, and the score comes late'
+  - ja: 時間表示・カウントのみ（独立した中間状態）
+    en: Shows and counts the time only (an independent version in between)
+  - ja: 20秒から0までカウント。時間切れで状態を変えず、基準版の移動・得点・クリアを維持
+    en: Counts from 20 seconds to 0. Doesn't change the state when time runs out; movement, score and clearing stay as in the base version
+  - ja: 時間制限20秒
+    en: Time limit of 20 seconds
+  - ja: 0で終了・入力と得点停止・再開始で初期化
+    en: Ends at 0, stops input and scoring, and resets on a restart
+  - ja: 終了後も動く（誤例）
+    en: Still moves after the end (bad example)
+  - ja: 0で終了表示だが入力・得点を停止しない
+    en: Shows the end at 0 but doesn't stop input or scoring
+  - ja: 得点初期化忘れ（誤例）
+    en: Forgets to reset the score (bad example)
+  - ja: 緑の旗で得点が残る
+    en: The score stays after the green flag
+  - ja: 二重加点（誤例）
+    en: Scores twice (bad example)
+  - ja: 星1個で2点（重複した加点ブロック）
+    en: 2 points for one star (a duplicated scoring block)
+  - ja: 案B 星6・20秒
+    en: 'Plan B: 6 stars, 20 seconds'
+  - ja: 時間制限は20秒のまま星を6個にする
+    en: Changes the stars to 6 and keeps the time limit of 20 seconds
+  - ja: 案C 星5・15秒
+    en: 'Plan C: 5 stars, 15 seconds'
+  - ja: 星数5のまま時間を15秒にする
+    en: Changes the time to 15 seconds and keeps 5 stars
+  - ja: 終了表示を追加
+    en: Adds an end display
+  - ja: 正常なタイマー版にクリア/終了の表示だけ追加
+    en: Only adds a display for clear and time up to the correct timer version
+  - ja: 終了表示＋無関係な速度変更（誤例）
+    en: End display + an unrelated speed change (bad example)
+  - ja: 案外の右移動8も加わっている
+    en: Also has a move of 8 to the right that nobody asked for
+  - ja: 素材変更版
+    en: Changed assets
+  - ja: 星の色だけをシアンにする
+    en: Only makes the stars cyan
+  - ja: プレイ中
+    en: playing
+  - ja: タイマー開始
+    en: start timer
+  - ja: クリア
+    en: cleared
+  - ja: 終了
+    en: ended
+  - ja: 待機
+    en: waiting
+  - ja: 夜空
+    en: night sky
+  - ja: 敵
+    en: enemy
+  - ja: プレイヤー
+    en: player
+  - ja: 星
+    en: star
+  - ja: 終了表示
+    en: end display
+  - ja: プラとモコ / バイブコーディング練習 fixture
+    en: Pura and Moko / vibe coding practice fixture
+  - ja: 練習作品の作業ルールは AGENTS.md を読み、従ってください。
+    en: Read AGENTS.md for the work rules of this practice project, and follow them.
+  - ja: 保持（誤例）
+    en: kept (bad example)
+  - ja: 動く（未終了）
+    en: moves (not ended)
+  - ja: 動く（誤例）
+    en: moves (bad example)
+  - ja: 停止
+    en: stops
+  - ja: 加点（未終了）
+    en: scores (not ended)
+  - ja: 加点（誤例）
+    en: scores (bad example)
+  - ja: 'A: 基準の5個'
+    en: 'A: Base with 5 stars'
+  - ja: 'B: 星を6個に変更'
+    en: 'B: Change to 6 stars'
+  - ja: 'A: 基準'
+    en: 'A: Base'
+  - ja: 'B: 正常な時間制限'
+    en: 'B: Working time limit'
+  - ja: 'C: 二重加点の不具合'
+    en: 'C: Bug that scores twice'
+  - ja: 'A: 星5個・20秒'
+    en: 'A: 5 stars, 20 seconds'
+  - ja: 'B: 星6個・20秒'
+    en: 'B: 6 stars, 20 seconds'
+  - ja: 'C: 星5個・15秒'
+    en: 'C: 5 stars, 15 seconds'
+  - ja: 実GitHub/CI/コーディングエージェントの結果ではない。採否判断用に固定した模擬記録。生成時の構造検査以外の実行テスト結果は保証しない。
+    en: Not results from the real GitHub, CI or a coding agent. A mock record, fixed for deciding whether to accept a change. Results of running it are not guaranteed, apart from the structure check when it was generated.
+  - ja: 終了画面だけ追加し、星の数・得点・移動・制限時間は変えない。緑の旗で再開始したら結果表示を隠し、次のクリア・時間切れを正しく表示する。
+    en: Add only an end screen, and don't change the number of stars, score, movement or time limit. When restarted with the green flag, hide the result display, and show the next clear or time up correctly.
+  - ja: 終了表示スプライトを追加
+    en: Add the end display sprite
+  - ja: pass（模擬）
+    en: pass (mock)
+  - ja: クリア時のCLEAR表示
+    en: CLEAR shown when cleared
+  - ja: 時間切れのTIME UP表示
+    en: TIME UP shown when time runs out
+  - ja: 右移動5を維持
+    en: Move to the right stays 5
+  - ja: 再開時の表示を隠す
+    en: Display hidden on restart
+  - ja: TIME UP→再開始→CLEAR
+    en: TIME UP → restart → CLEAR
+  - ja: CLEAR→再開始→TIME UP
+    en: CLEAR → restart → TIME UP
+  - ja: 右矢印の移動5→8（依頼外）
+    en: Move with the right arrow 5→8 (not requested)
+  - ja: 右移動5を維持する条件は満たさない
+    en: Doesn't meet the condition that moving right stays 5
+  - ja: 使い捨てのScratch 3作品。DSL教材とは別ウィンドウで開く。ここに記載する検査は生成時の構造検査のみ。実Editorの操作・プレイテスト、GitHubやAIとの連携結果は各実習・検証記録で区別する。
+    en: Disposable Scratch 3 projects. Open them in a separate window from the DSL lessons. The checks listed here are only the structure checks when they were generated. Using the real Editor, playtests, and working with GitHub or an AI are kept apart in each exercise and check record.
+  - ja: 緑の旗で開始/再開始、矢印キーを短く1回押して移動、星に触れると加点。プレイヤーは(-210,0)。上/下キー5歩。時間処理ありの作品は途中で停止しないこと。timer-only は時間表示のみ（0秒では終了しない）。
+    en: Start or restart with the green flag, press an arrow key briefly once to move, and touch a star to score. The player is at (-210,0). Up and down move 5 steps. Don't stop projects that use time halfway. timer-only just shows the time (it doesn't end at 0 seconds).
+  - ja: バイブコーディング練習作品
+    en: Vibe coding practice projects
+  - ja: 練習作品（独立して開く）
+    en: Practice projects (open separately)
+  - ja: 講座目次に戻る
+    en: Back to the course contents
+  - ja: 環境別能力表
+    en: What each environment can do
+  - ja: 実AI導入ガイド
+    en: Real-AI setup guide
+  - ja: 講座の会話を残すため、以下の作品は別のエディタータブで開いてください。AIアカウントは不要。誤例も含みます。実サービスや操作の結果を記録したものではありません。練習を飛ばした場合は実施済みにしないでください。
+    en: To keep the course conversation, open these projects in a different editor tab. You don't need an AI account. Some are bad examples on purpose. They aren't records of a real service or of real operations. If you skip a practice, don't mark it as done.
+  - ja: 緑の旗で開始、矢印キーを短く1回押して移動し、星に触れると加点します。時間処理ありの作品は20秒（案Cは15秒）。timer-only は時間表示だけを追加した中間状態で、0秒でもゲームは終了しません。実作品や秘密情報をAIに渡さないでください。
+    en: Start with the green flag, press an arrow key briefly once to move, and touch a star to score. Projects that use time have 20 seconds (15 seconds in plan C). timer-only is a version in between that only adds the time display, and the game doesn't end even at 0 seconds. Don't give an AI your real projects or secrets.
+  - ja: '{title}（{file}）'
+    en: '{title} ({file})'
+  - ja: 星{stars}個、間隔{spacing}、右{right}歩・左{left}歩、{time}
+    en: '{stars} stars, spacing {spacing}, {right} steps right, {left} steps left, {time}'
+  - ja: '{n}秒'
+    en: '{n} seconds'
+  - ja: 制限時間なし
+    en: no time limit
+  - ja: 模擬PR/CI
+    en: Mock PR/CI
+  - ja: 終了画面の変更候補と模擬CIの記録
+    en: Proposed end-screen changes and mock CI record
+  - ja: 。実際のPRは作成しません。
+    en: . No real PR is created.
+  - ja: 作品フォルダ・Git履歴の用意
+    en: Getting the project folders and Git history
+  - ja: 全作品の展開ソース（作品フォルダ形式v1）
+    en: Unpacked sources of all projects (project folder format v1)
+  - ja: 。展開後に各作品名のフォルダを選択します。元作品ではなく、使い捨てのコピーで作業します。
+    en: . After unzipping, choose the folder with the name of the project. Work in a disposable copy, not in the original.
+  - ja: （A 基準の5個 → B 星6個）
+    en: ' (A Base with 5 stars → B 6 stars)'
+  - ja: （A 基準 → B 時間制限 → C 二重加点）
+    en: ' (A Base → B Time limit → C Scores twice)'
+  - ja: （Aを起点に stars と time ブランチ）
+    en: ' (branches stars and time, starting from A)'
+  - ja: 履歴付きZIPは展開すると隠しフォルダ .git を含む独立した練習用リポジトリになります。架空の作者名とコミット、リモートなし。ローカルのコミット記録者（Fixture Author / fixture@example.invalid）を設定済みです。対応するPlus Editorで、展開フォルダを別タブで開いてGit履歴を確認します。対応環境以外は各SB3版の比較に留め、実操作は未実施と記録します。過去版の復元は必ず対象差分を確認して許可し、実作品を変更しないでください。全ZIPはネットワーク接続・自動送信を行いません。実際の操作・実行結果は、生成時の構造検査や固定観察例と区別して記録してください。
+    en: When you unzip a ZIP with a history, it becomes a separate practice repository with a hidden .git folder. The authors and commits are made up, and there is no remote. A local commit author (Fixture Author / fixture@example.invalid) is already set. In a supported Plus Editor, open the unzipped folder in another tab and look at the Git history. In other environments, just compare the SB3 versions, and record that you didn't do it on a real machine. Before restoring an earlier version, always check the target differences and allow it yourself, and never change a real project. None of the ZIPs connect to a network or send anything. Keep what you really did and saw apart from the structure checks and the fixed observations when you record it.
+  - ja: 学習評価・実習記録シート（Markdown）
+    en: Learning assessment and practice record sheet (Markdown)
+  - ja: 構成・期待値・SHA-256（JSON）
+    en: Structure, expected values and SHA-256 (JSON)
+  - ja: 星1
+    en: star 1
+  - ja: 星2
+    en: star 2
+  - ja: 星3
+    en: star 3
+  - ja: 星4
+    en: star 4
+  - ja: 星5
+    en: star 5
+  - ja: 星6
+    en: star 6

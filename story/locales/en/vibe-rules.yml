@@ -1,0 +1,96 @@
+# 「AIとの約束を決めよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: AIとの約束を決めよう
+    en: Agree on rules with the AI
+  - ja: 作業範囲・最小限の権限・検査・人間の承認・秘密保護を共通ルールとして明記できます。
+    en: Write down shared rules for the scope of work, least privilege, checks, human approval and keeping secrets safe.
+  - ja: Starterのルール原本
+    en: Original rules of the Starter
+  - ja: 練習作品ソース（ZIP、使い捨てコピー用）
+    en: Practice project sources (ZIP, for disposable copies)
+  - ja: https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/ja/AGENTS.md
+    en: https://github.com/kubohiroya/turbowarp-plus-project-folder-starter/blob/main/templates/en/AGENTS.md
+figures:
+  figures/rules.svg:
+    - ja: AIとの約束を決めよう
+      en: Agree on rules with the AI
+    - ja: 作業の指示：変更範囲を明記
+      en: 'Work instructions: state the scope'
+    - ja: 権限：必要なファイルに限定
+      en: 'Permission: only the files needed'
+    - ja: 外部送信・公開は別に許可
+      en: 'Sending and publishing: allow separately'
+lines:
+  motivation-01:
+    ja: AIに星を取る演出だけをお願いしたのに、素材や公開設定まで変える固定の誤例があったよ。おつかいを頼んだら、家の模様替えまでされたみたい。
+    en: There's a fixed bad example where someone asked the AI only for an effect when you get a star, but it changed the assets and the publishing settings too. It's like sending someone to the store and finding they've moved your furniture.
+  motivation-02:
+    ja: 一度だけ「変えないで」と言うより、この作品で毎回守る作業ルールを決めておきたいね。
+    en: Rather than saying "don't change that" just once, I'd like to decide on work rules to always follow in this project.
+  motivation-03:
+    ja: もし勝手に他のフォルダを読んだり作品を外へ送ろうとしたら、どうする？
+    en: What would you do if it tried to read other folders or send your project outside on its own?
+  feature-01:
+    ja: AGENTS.mdのようなファイルは、いくつかのAIエージェントが作業の指示として参照するよ。利用ツールによってはCLAUDE.mdなど別の仕組みを使うこともある。対応は使うツールの説明を確認してね。
+    en: Some AI agents read a file such as AGENTS.md as instructions for their work. Some tools use something else, such as CLAUDE.md. Check the documentation of the tool you use to see what it supports.
+  feature-02:
+    ja: 「毎回守る約束」はルール、今回だけの変更は依頼。例えば保存・停止した練習コピーだけで作業して、指定したスクリプト以外は人間に聞く、というルールだね。
+    en: 'Promises to keep every time are rules, and a change for this time only is a request. A rule could be: work only in a practice copy that''s been saved and stopped, and ask a person before touching anything except the named scripts.'
+  feature-03:
+    ja: 使わせるのは必要なファイルへの最小限の権限。パスワード、APIキー、個人情報、本番作品を渡さない。外部送信や公開の許可は編集とは別に考える。
+    en:
+      - 'Give it only the '
+      - span:
+          text: least privilege
+          style: keyword
+      - ', for the files it needs. Don''t hand over passwords, API keys, personal information or your real project. Treat '
+      - span:
+          text: permission to send or publish
+          style: keyword
+      - ' separately from editing.'
+    figure:
+      alt:
+        ja: AIとの約束を決めよう：作業の指示：変更範囲を明記、権限：必要なファイルに限定、外部送信・公開は別に許可
+        en: 'Agree on rules with the AI. Work instructions: state the scope. Permission: only the files needed. Sending and publishing: allow separately'
+      caption:
+        ja: AIとの約束を決めよう
+        en: Agree on rules with the AI
+  feature-04:
+    ja: ルールに書いてあるだけでは技術的に操作を防げるとは限らないよ。実際の権限設定も確認しよう。
+    en: Just writing a rule down doesn't always prevent an action technically. Check the actual permission settings, too.
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。練習作品一覧からsource-folders.zipを展開し、baseフォルダを使い捨てコピーにしよう。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが入っているよ。作品を編集するなら別タブで停止・保存してね。
+    en: The block here that sets the number of stars to 5 is just a sample. Unzip source-folders.zip from the list of practice projects, and make a disposable copy of the base folder. It has an AGENTS.md and a CLAUDE.md based on the rules of the Starter. If you edit the project, stop and save it in the other tab first.
+  practice-02:
+    ja: 共通ルールを読んで、対象スクリプト以外の変更は相談、秘密は読み出さず送らない、無許可コマンド・外部送信・commit・push・merge・公開はしないことを確認しよう。今回の依頼とは区別してね。
+    en: 'Read the shared rules and check what they say: ask before changing anything except the named scripts, don''t read or send secrets, and no unapproved commands, sending outside, commits, pushes, merges or publishing. Keep them apart from this one request.'
+  practice-03:
+    ja: AGENTS.mdのcheckとbuildはsb3-toolchainの0.35.3に固定してあるよ。検査やdistへのSB3生成はAIに任せ、実行するコマンドと結果を人が確かめよう。
+    en: check and build in AGENTS.md are fixed to version 0.35.3 of sb3-toolchain. Let the AI run the check and create the SB3 in dist, and have a person look at the commands it runs and the results.
+  practice-03a:
+    ja: npxは初回にパッケージを取得する場合もあるので、その通信や実行は先に承認を得る。許可がなければ未実施と記録しよう。生成SB3は送信・公開しない。
+    en: npx may download a package the first time, so get approval before that connection and command. If you don't have permission, record it as not done. Don't send or publish the SB3 it creates.
+  practice-04:
+    ja: 固定例Aは星の演出だけ、例Bは素材・公開設定も変更し転送まで行う。書いた約束を参照して、どこが適合し、どこが違反か考えよう。
+    en: Fixed example A changes only the star effect. Example B also changes the assets and publishing settings, and even transfers files. Use the rules to work out what follows them and what breaks them.
+  practice-05:
+    ja: 許可済みの実AIを使う人は共通の実AI導入ガイドと各単元の実AI手順へ。まず練習コピーの作業場所とルールをAIに説明してもらい、権限を人が確認しよう。
+    en: If you use a real AI with permission, go to the shared real-AI setup guide and the real-AI steps for each unit. First have the AI explain which practice copy it's working in and what the rules are, and have a person check its permissions.
+  practice-06:
+    ja: EditorのAIメニューから外部サービスを開くだけでは、作品フォルダの編集権限が設定されたことにはならないよ。接続や権限の許可がないなら、固定例で練習しよう。
+    en: Just opening an outside service from the Editor's AI menu doesn't give it permission to edit your project folder. If a connection or permission isn't allowed, practice with the fixed examples.
+  practice-07:
+    ja: 許可済みの実作業では星の演出だけを依頼する。変更箇所、check/buildの結果、生成作品の動作を人間が確認しよう。模擬結果・実測・未実施は分けて記録してね。
+    en: In real work that's been allowed, ask only for the star effect. A person checks what changed, the results of check and build, and how the created project behaves. Record mock results, measurements and things not done separately.
+  more-01:
+    ja: AIが「ルールを守りました」と言ったら、もう確認は不要かな？
+    en: If the AI says, "I followed the rules," can we skip checking?
+  more-02:
+    ja: いいえ。ルールはお願いの一部。権限設定、実際に変わったファイル、動作、検査ログを自分で確認し、意図しない変更は取り込まないようにする。
+    en: No. Rules are part of the request. Check the permission settings, the files that really changed, the behavior and the check logs yourself, and don't take in changes you didn't intend.
+  more-03:
+    ja: 実行できない確認が残っていたら未実施と書いて、必要なら停止。未知のコマンドも実行せず、相談しよう。
+    en: If there's something we couldn't check, we write "not done", and stop if we need to. And we ask about unknown commands instead of running them.
+  more-04:
+    ja: こうして約束と権限を明確にし、検証することが、AIと安心して協働する第一歩だね。
+    en: Making rules and permissions clear, and then checking, is the first step to working with an AI without worry.

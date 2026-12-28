@@ -10,7 +10,10 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
 import YAML from 'yaml';
 import {appBasePath, readAppRelease} from './app-dependency.ts';
-import {readCourse, combineCourse} from './lesson-dsl.ts';
+import {lessonManifest, readCourse, combineCourse} from './lesson-dsl.ts';
+import {localizeCourse, readLocale} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+import {translator} from '@kubohiroya/turbowarp-plus-guides-template/src/ui.mjs';
+import {localeArgument} from './locale.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha = (data: string | Uint8Array, algorithm = 'sha256') => createHash(algorithm).update(data).digest('hex');
@@ -38,29 +41,29 @@ export function lessonWorkspace(project: any, providerId: string, documentId: st
 }
 
 /** Only a real Editor action may finish the bridge; cancellation stops this story. */
-function installWait(stage: any, message: string, spec: any, index: number) {
+function installWait(stage: any, message: string, spec: any, index: number, label: string) {
     const prefix = 'guide' + index, variable = prefix + 'Result';
     const b = (name: string) => prefix + name;
     stage.broadcasts[prefix] = message;
-    stage.variables[variable] = ['講座の操作結果' + index, ''];
+    stage.variables[variable] = [label + index, ''];
     Object.assign(stage.blocks, {
         [b('Hat')]: block('event_whenbroadcastreceived', b('Result'), null, {}, {BROADCAST_OPTION: [message, prefix]}, true),
         [b('Result')]: block('data_setvariableto', b('Guard'), b('Hat'), {VALUE: [3, b('Wait'), [10, '']]},
-            {VARIABLE: ['講座の操作結果' + index, variable]}),
+            {VARIABLE: [label + index, variable]}),
         [b('Wait')]: block('kubohiroyaeditorguide_showAndWait', null, b('Result'), {
             TARGET: literal(spec.target), MESSAGE: literal(spec.message), ACTION: literal(spec.action)}),
         [b('Guard')]: block('control_if', null, b('Result'), {CONDITION: [2, b('Not')], SUBSTACK: [2, b('Stop')]}),
         [b('Not')]: block('operator_not', null, b('Guard'), {OPERAND: [2, b('Completed')]}),
         [b('Completed')]: block('operator_equals', null, b('Not'), {OPERAND1: [3, b('Value'), [10, '']], OPERAND2: literal('completed')}),
-        [b('Value')]: block('data_variable', null, b('Completed'), {}, {VARIABLE: ['講座の操作結果' + index, variable]}),
+        [b('Value')]: block('data_variable', null, b('Completed'), {}, {VARIABLE: [label + index, variable]}),
         [b('Stop')]: {...block('control_stop', null, b('Guard'), {}, {STOP_OPTION: ['all', null]}),
             mutation: {tagName: 'mutation', children: [], hasnext: 'false'}}
     });
 }
 
 /** One backdrop for every section: the heading text is drawn by Heading.setText from the script. */
-function board() {
-    return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">ステージをクリックして進む　Space で一時停止・再生</text></svg>');
+function board(hint: string) {
+    return strToU8('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#eef2fb"/><rect width="480" height="68" fill="#343c78"/><text x="18" y="340" font-family="sans-serif" font-size="12" fill="#343c78">' + hint + '</text></svg>');
 }
 
 // Plus Editor identifies saved layouts by the first costumes. A non-rendered SVG title
@@ -85,9 +88,15 @@ export function isolatePractice(target: any, prefix: string) {
     return rewrite(target);
 }
 
-export async function buildDslLessons() {
-    const {course, lessons} = await readCourse(root);
-    const storyRoot = path.join(root, 'story'), output = path.join(root, 'docs/work');
+/** Without a locale this builds the Japanese course; with one, the units translated by story/locales/<locale>. */
+export async function buildDslLessons({locale, draft = false}: {locale?: string; draft?: boolean} = {}) {
+    const {course: original, lessons: source} = await readCourse(root), t = translator(locale);
+    const translation: any = locale ? await readLocale(root, locale, source, {draft, toManifest: lessonManifest}) : null;
+    const lessons: any[] = translation?.lessons ?? source;
+    assert.equal(lessons.length, source.length, locale + ': every unit needs a translation');
+    const course = translation ? {...original, ...await localizeCourse(root, locale, original)} : original;
+    const docs = path.join(root, 'docs', locale ?? '');
+    const storyRoot = translation?.storyRoot ?? path.join(root, 'story'), output = path.join(docs, 'work');
     const appRoot = process.env.KAMISHIBAI_APP_ROOT ? path.resolve(process.env.KAMISHIBAI_APP_ROOT) :
         path.join(root, 'node_modules/@kubohiroya/turbowarp-kamishibai-app');
     const release = await readAppRelease(root), base = await readFile(appBasePath(release.version, root));
@@ -101,7 +110,8 @@ export async function buildDslLessons() {
         await import(pathToFileURL(path.join(appRoot, 'dist/builder/index.js')).href);
     const schema = JSON.parse(await readFile(path.join(appRoot, 'schema/dsl-4.schema.json'), 'utf8'));
     const combined = combineCourse(course, lessons);
-    const combinedSource = '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n' +
+    const combinedSource = (translation ? '# The whole course, generated from the translated units. You can edit it inside the project.\n' :
+        '# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。\n') +
         YAML.stringify(combined.document, {lineWidth: 0, aliasDuplicateObjects: false});
     await writeFile(path.join(storyRoot, course.legacyName + '.k4.yml'), combinedSource);
     await mkdir(output, {recursive: true});
@@ -119,9 +129,9 @@ export async function buildDslLessons() {
             const assetId = sha(data, 'md5'), md5ext = `${assetId}.${format}`; files[md5ext] = data;
             return {name, assetId, md5ext, dataFormat: format, bitmapResolution: 1, rotationCenterX: center[0], rotationCenterY: center[1]};
         };
-        stage.costumes.push(addAsset('board', board(), 'svg', [240, 180]));
+        stage.costumes.push(addAsset('board', board(t('ステージをクリックして進む　Space で一時停止・再生')), 'svg', [240, 180]));
         stage.currentCostume = stage.costumes.length - 1;
-        Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i));
+        Object.entries(job.waits).forEach(([message, spec], i) => installWait(stage, message, spec, i, t('講座の操作結果')));
         const spriteFiles = new Map<string, {name: string; prefix: string}>();
         const guides = new Map<string, {name: string; prefix: string}>();
         for (const lesson of job.lessons) {
@@ -130,7 +140,7 @@ export async function buildDslLessons() {
                 guides.set(lesson.entry.id, spriteFiles.get(filename)!);
                 continue;
             }
-            const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons', filename)));
+            const archive = unzipSync(await readFile(path.join(docs, 'talk-lessons', filename)));
             let sprite = JSON.parse(strFromU8(archive['sprite.json']));
             if (job.combined) sprite = isolatePractice(sprite, lesson.entry.id + ':');
             const binding = {name: sprite.name, prefix: job.combined ? lesson.entry.id + ':' : ''};
@@ -142,13 +152,13 @@ export async function buildDslLessons() {
         }
         const practiceName = project.targets[1].name;
         for (const [actor, costume, filename] of [['Pura', 'PuraExplain', 'pura-explain.svg'], ['Moko', 'MokoThink', 'moko-think.svg']]) {
-            const archive = unzipSync(await readFile(path.join(root, 'docs/talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
+            const archive = unzipSync(await readFile(path.join(docs, 'talk-lessons/assets', actor.toLowerCase() + '.sprite3')));
             const sprite = JSON.parse(strFromU8(archive['sprite.json']));
-            const image = await readFile(path.join(storyRoot, 'assets', filename));
+            const image = await readFile(path.join(root, 'story/assets', filename));
             sprite.name = actor; sprite.visible = false;
             sprite.costumes = [addAsset(costume, image, 'svg', drawingSize(image).map(n => n / 2))];
             if (actor === 'Moko') {
-                const image = await readFile(path.join(storyRoot, 'assets/moko-celebrate.svg'));
+                const image = await readFile(path.join(root, 'story/assets/moko-celebrate.svg'));
                 sprite.costumes.push(addAsset('MokoCelebrate', image, 'svg', drawingSize(image).map(n => n / 2)));
             }
             project.targets.push(sprite);
@@ -184,7 +194,7 @@ export async function buildDslLessons() {
         const bytes = zip(built), filename = job.name + '-4.0.sb3';
         await writeFile(path.join(output, filename), bytes);
         await writeFile(path.join(output, job.name + '.k4.yml'), job.source);
-        records.push({filename, bytes: bytes.length, sha256: sha(bytes), source: 'story/' + job.sourcePath, sourceSha256: sha(job.source),
+        records.push({filename, bytes: bytes.length, sha256: sha(bytes), source: translation ? `docs/${locale}/work/${job.name}.k4.yml` : 'story/' + job.sourcePath, sourceSha256: sha(job.source),
             sections: Object.keys(job.document.scenes).length, speeches: job.lessons.reduce((n, l) => n + l.manifest.sections.reduce((n: number, s: any) => n + s.steps.length, 0), 0),
             targets: builtProject.targets.map((t: any) => t.name), operationWaits: Object.keys(job.waits).length});
         console.log(`${course.id}: ${filename} (${bytes.length} bytes)`);
@@ -193,7 +203,8 @@ export async function buildDslLessons() {
         app: {version: release.version, baseSha256: release.artifact.sha256, runtimeSha256: playback.sha256, runtimeUrl: playback.source.url, requiredCapability: 'direct-story-start-v1'},
         artifacts: records};
     await writeFile(path.join(output, 'dsl-build-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-    await recordCourseBuild(root, course, manifest);
+    if (translation) assert.deepEqual(translation.unusedStrings(), [], locale + ': unused translations');
+    else await recordCourseBuild(root, course, manifest);
     return records;
 }
 
@@ -208,4 +219,5 @@ export async function recordCourseBuild(root: string, course: any, manifest: any
         artifact: manifest.artifacts.at(-1), artifacts: manifest.artifacts};
     await writeFile(path.join(root, 'docs/work/build-manifest.json'), JSON.stringify(record, null, 2) + '\n');
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await buildDslLessons();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+    await buildDslLessons({locale: localeArgument(process.argv), draft: process.argv.includes('--draft')});

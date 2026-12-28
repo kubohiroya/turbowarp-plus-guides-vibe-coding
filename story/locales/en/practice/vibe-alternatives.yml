@@ -1,0 +1,114 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-alternatives.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: いくつかの作り方を試そう
+    en: Try several ways to make it
+  - ja: 10〜15分
+    en: 10–15 minutes
+  - ja: 同じA（timer：星5個・20秒）から分かれたB（difficulty-stars：星6個・20秒）とC（difficulty-time：星5個・15秒）。使い捨て練習履歴または固定SB3／差分を別タブで開く。
+    en: 'B (difficulty-stars: 6 stars, 20 seconds) and C (difficulty-time: 5 stars, 15 seconds), both split off from the same A (timer: 5 stars, 20 seconds). Open the disposable practice history, or the fixed SB3s and differences, in other tabs.'
+  - ja: B・Cの変更範囲と共通起点を確認し、同じ条件で比較して採否の根拠を述べる。
+    en: Check what changed in B and C and that they start from the same point, compare them under the same conditions, and give reasons for accepting or not.
+  - ja: Aを起点に別々の変更案を作ってください。Bは星の個数を5個から6個に変更し、Cは制限時間を20秒から15秒に変更します。同じ開始状態・他の仕様を維持し、変更箇所と確認方法を示してください。ファイル編集や送信は許可済の練習環境だけで行ってください。
+    en: Starting from A, make two separate proposals. B changes the number of stars from 5 to 6, and C changes the time limit from 20 seconds to 15. Keep the same starting state and everything else, and show what you changed and how to check it. Edit files or send anything only in a practice environment where it's allowed.
+  - ja: Aは変更しない。Bは星6個・20秒、Cは星5個・15秒。Aは星5個・20秒のまま。BとCの違いと観察内容を説明できる。
+    en: A isn't changed. B has 6 stars and 20 seconds, and C has 5 stars and 15 seconds. A still has 5 stars and 20 seconds. You can explain how B and C differ and what you observed.
+  - ja: Aが基準であることを記録し、B/CがAに由来することを履歴・固定資料で確認する。
+    en: Record that A is the base, and check in the history or the fixed materials that B and C come from A.
+  - ja: 星を増やす場合と時間を変える場合の影響を予想し、評価軸を決める。
+    en: Predict the effect of adding stars and of changing the time, and decide what to judge by.
+  - ja: 練習作品の実行を止めて保存・未コミット状態を確認する。履歴が使えない環境では固定版を別タブに開く。
+    en: Stop and save the practice project, and check for uncommitted changes. If you can't use a history, open the fixed versions in other tabs.
+  - ja: BとCをそれぞれAと比較し、星数・時間・他の変更の有無を観察する。
+    en: Compare B and C each with A, and observe the number of stars, the time and whether anything else changed.
+  - ja: 同じ初期状態・操作・回数でプレイし、試行結果を記録する。使えない機能の実行は未実施にする。
+    en: Play from the same starting state with the same controls the same number of times, and record the results. Mark a feature you can't run as not done.
+  - ja: 楽しさ・公平さ・操作性のうち重視した基準を記し、採用・保留の案と根拠をまとめる。
+    en: Write down which of fun, fairness and ease of control mattered to you, and sum up what you accept or leave waiting, with evidence.
+  - ja: Aを起点とすることを実履歴または固定資料で確認したか。
+    en: Did you check in the real history or the fixed materials that they start from A?
+  - ja: 星数と時間の変更が独立に比較され、未コミット変更を破壊していないか。
+    en: Did you compare the changes to the stars and to the time separately, without damaging uncommitted changes?
+  - ja: B/Cの比較条件が揃い、予想と観察結果が区別されているか。
+    en: Are B and C compared under the same conditions, with predictions and observations kept apart?
+  - ja: 採否の根拠に観察が使われているか。未実施を実施済みとしていないか。
+    en: Do the reasons for your decision use your observations? Did you avoid marking anything as done that wasn't?
+  - ja: 認証・AIアクセス・Git操作は不要。A/B/Cの固定差分と実行可能なSB3で比較する。特定の動作を試せない場合は固定資料で分析して「模擬」または「実技未実施」と記録。
+    en: You don't need to sign in, use an AI or use Git. Compare the fixed differences of A, B and C, and the SB3s you can run. If you can't try some behavior, analyze the fixed materials and record it as "mock" or "practice not done".
+  - ja: 練習作品一覧のsource-folders.zipを展開し、timerフォルダ（A：星5個・20秒・右移動5歩）を保管用と作業用B/Cの三つの独立したコピーにする。履歴を使う場合はhistory-alternatives.zipの別コピーでmainをAとし、既存のstars/timeは比較用に残す。
+    en: 'Unzip source-folders.zip from the list of practice projects, and make three separate copies of the timer folder (A: 5 stars, 20 seconds, 5 steps to the right): one to keep, and two to work in, for B and C. If you use a history, take A as main in another copy of history-alternatives.zip, and keep the existing stars and time branches for comparing.'
+  - ja: Plus EditorでAを開いて初期状態を確かめ、星を増やす案と時間を短くする案について予想・比較条件・評価軸を記録する。停止して保存し、基準のAは編集しない。
+    en: Open A in Plus Editor and check the starting state. For the plans to add stars and to shorten the time, record your predictions, the conditions to compare under and what you'll judge by. Stop and save, and don't edit the base A.
+  - ja: BのコピーをEditorで開いて保存・停止し、共通の実AI導入ガイドに沿ってCodexまたはClaude Codeの作業先をBにする。上の指示例を送り、「このコピーではB（星5→6）のみ、Cは編集しない」と伝える。許可した範囲での編集・checkと報告を依頼する。
+    en: Open the copy for B in the Editor, save and stop, and following the shared real-AI setup guide, make B the working folder of Codex or Claude Code. Send the example request above, and say, "In this copy, do only B (stars 5→6) and don't edit C." Ask for editing and check within what you allowed, and a report.
+  - ja: Bの書き込みが終わったらEditorの外部変更ありを確認し、必要な場合は作品全体を再読み込みする。星6個・20秒・目標数6を確かめる。Bを残して終了する。
+    en: When it has finished writing B, look at the external changes notice in the Editor, and reload the whole project if needed. Check 6 stars, 20 seconds and a goal of 6. Keep B and finish.
+  - ja: CのコピーをEditorで開き、BではなくAから始まっていることを確かめる。保存・停止してAIの作業先をCに切り替え、同じ指示例で「このコピーではC（20→15秒）のみ、Bは編集しない」と伝える。checkと報告を受け、Editorで変更を取り込む。
+    en: Open the copy for C in the Editor, and make sure that it starts from A and not from B. Save and stop, switch the AI's working folder to C, and with the same example request say, "In this copy, do only C (20→15 seconds) and don't edit B." Get the check and the report, and take the change in in the Editor.
+  - ja: ブランチで実習する場合は、Aのmainを起点にEditorのブランチ機能で二つの新しい作業ブランチを作るか、許可してAIに作成を任せる。比較用stars/timeおよびmainには書き込まない。切替の前に停止・保存し未コミット作業を確認する。必要なコミットは差分を確認して別途承認し、切替後は外部変更を取り込み基準状態を確認してから指示する。未記録の作業がある場合は独立コピーに切り替える。
+    en: If you practice with branches, start from main, which is A, and make two new working branches with the branch feature of the Editor, or allow the AI to make them. Don't write to stars and time, which are for comparing, or to main. Before switching, stop and save, and check for uncommitted work. If a commit is needed, check the differences and approve it separately. After switching, take in the external changes and check the base state before giving the request. If there's work that hasn't been recorded, switch to a separate copy.
+  - ja: A・B・Cを別タブで開くか、保存済みの各版を切り替えて、緑の旗で毎回初期状態に戻す。同じ操作・回数で試し、星・時間・移動・得点・クリア条件の変化を記録して採用や保留を決める。
+    en: Open A, B and C in separate tabs, or switch between the saved versions, and go back to the starting state with the green flag each time. Try them with the same controls the same number of times, record the changes in the stars, time, movement, score and clear condition, and decide what to accept or leave waiting.
+  - ja: Aは星5個・20秒のまま、Bは星6個・20秒（星の目標数6）、Cは星5個・15秒（目標数5）。三案とも右移動5歩・他の移動や星1個1点のルールを維持している。
+    en: A still has 5 stars and 20 seconds, B has 6 stars and 20 seconds (star goal 6), and C has 5 stars and 15 seconds (goal 5). All three keep 5 steps to the right, the other movements and the rule of 1 point per star.
+  - ja: BとCをAとのブロック差分で比べ、時間と星数以外の意図しない変更がないか確認する。AIの検査報告と実際の動作確認を分ける。
+    en: Compare the block differences of B and C with A, and check that nothing but the time and the number of stars changed unintentionally. Keep the AI's check report apart from really checking the behavior.
+  - ja: 共通の開始状態と比較条件、予想・観察、採用／保留の理由を説明できる。履歴を利用した場合はAとの関係を確認し、送信や未承認の統合がない。
+    en: You can explain the shared starting state and conditions, your predictions and observations, and why you accept or wait. If you used a history, you checked how they relate to A, and nothing was sent or merged without approval.
+  - ja: 意図外の変更は採用せず、停止・保存して対象と維持条件を伝え直す。未保存・未コミット変更や切替の競合は破棄せず停止し、新しいAのコピーで試す。AIやフォルダ連携が使えなければ既存のhistory-alternatives.zip、timer.sb3・difficulty-stars.sb3・difficulty-time.sb3または固定差分を比較し、未実施の操作を実測と区別する。
+    en: Don't accept changes you didn't intend. Stop, save, and say the target and what must stay the same again. If there are unsaved or uncommitted changes, or a conflict when switching, stop without discarding anything, and try with a new copy of A. If you can't use an AI or share a folder, compare the existing history-alternatives.zip, timer.sb3, difficulty-stars.sb3 and difficulty-time.sb3, or the fixed differences, and keep what wasn't done apart from what you measured.
+  - ja: 一つの基準から複数案
+    en: Several plans from one base
+  - ja: A：星と時間の基準状態を記録
+    en: 'A: record the base state of stars and time'
+  - ja: A→B：星の個数だけ変更
+    en: 'A→B: change only the number of stars'
+  - ja: A→C：制限時間だけ変更しBと比較
+    en: 'A→C: change only the time; compare with B'
+  - ja: A・基準版
+    en: 'A: the base'
+  - ja: B・星だけ
+    en: 'B: only stars'
+  - ja: C・時間だけ
+    en: 'C: only the time'
+  - ja: ブランチと比較条件
+    en: Branches and fair comparison
+  - ja: 共通の開始状態 A
+    en: A shared starting state, A
+  - ja: BとCを別々の枝として保持
+    en: Keep B and C as separate branches
+  - ja: 同一条件で試し採用理由を残す
+    en: Try under the same conditions; note why
+  - ja: 共通のA
+    en: The same A
+  - ja: BとCに分岐
+    en: Split into B and C
+  - ja: 条件をそろえる
+    en: Same conditions
+  - ja: 履歴と変更案の比較
+    en: Compare the history and the proposals
+  - ja: 停止・保存し手元の状態を確認
+    en: Stop and save; check the state of your work
+  - ja: 使い捨て履歴・固定版のB/Cを開く
+    en: 'Open B and C: a history or fixed versions'
+  - ja: 差分・実行結果を並べて検証
+    en: Compare differences and results side by side
+  - ja: 手元を保護
+    en: Protect your work
+  - ja: 別々の版
+    en: Separate versions
+  - ja: 結果を比較
+    en: Compare results
+  - ja: 採用しない案は消すの？
+    en: Do you delete the plan you don't choose?
+  - ja: BとCを独立に評価
+    en: Judge B and C separately
+  - ja: 根拠によりBを採用、Cを保留
+    en: With evidence, accept B and leave C waiting
+  - ja: Cの記録を維持、混ぜるなら新たに検証
+    en: Keep the record of C; to combine, verify again
+  - ja: 独立に評価
+    en: Judge separately
+  - ja: B採用・C保留
+    en: Accept B, C waits
+  - ja: Cも保存
+    en: Keep C, too

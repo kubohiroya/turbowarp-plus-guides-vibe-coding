@@ -1,0 +1,110 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-project-folder.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIと作品を共有しよう
+    en: Share your project with an AI
+  - ja: 12〜18分
+    en: 12–18 minutes
+  - ja: SB3・作品フォルダ・Editorの未保存編集・AIアクセスの違いを理解し、保存と停止、外部変更確認、競合保護、必要な再読み込みの順序を説明する。
+    en: 'Understand how an SB3, a project folder, unsaved edits in the Editor and AI access differ, and explain the order: save and stop, check for external changes, protect against conflicts, reload if needed.'
+  - ja: 教材は別タブに開いたまま、source-folders.zipを展開する。実習の作業先とするbaseコピーA、変更元speed-8とsix-starsを用意。Bは右移動のみの部分変更、Cは専用コピーでの未保存編集との競合、Dは別の保存・停止済みコピーで星スプライト追加による全体再読込。SB3の比較用：base.sb3、speed-8.sb3、six-stars.sb3。実際の外部書き込みはローカルフォルダを開ける対応環境でのみ行う。
+    en: 'Keep the lesson open in another tab, and unzip source-folders.zip. Get base copy A ready to work in, and speed-8 and six-stars as the sources of changes. B changes only part, moving right. C makes a conflict with an unsaved edit, in a dedicated copy. D reloads the whole project because a star sprite is added, in another copy that''s saved and stopped. SB3s for comparing: base.sb3, speed-8.sb3, six-stars.sb3. Really write from outside only in a supported environment that can open a local folder.'
+  - ja: この練習用フォルダの右移動ブロックだけを5歩から8歩に変更してください。ほかのブロック・ファイル・星の数は変えないでください。変更箇所を説明し、保存済みで作品停止中か確認してから作業し、同期・公開・マージは行わないでください。
+    en: In this practice folder, change only the block for moving right, from 5 steps to 8. Don't change other blocks or files, or the number of stars. Explain what you changed. Check that the project is saved and stopped before you work, and don't sync, publish or merge.
+  - ja: B：保存済みのbaseへspeed-8のproject.source.jsonのみを反映すると右移動が5→8、星数5や他の方向5歩は変わらない。C：Editor内で右移動を8→9に未保存編集してからsix-starsのproject.source.jsonで外部変更を起こすと競合通知が表示され、未保存の9歩が保護される。D：別のbaseコピーへsix-starsのproject.source.jsonを反映すると全体再読み込みが求められ、再読込後は星6個・目標数6になる。教材タブは閉じない。
+    en: 'B: when only the project.source.json of speed-8 goes into the saved base, moving right changes 5→8, and the 5 stars and 5 steps in the other directions don''t change. C: when you change right 8→9 in the Editor without saving, and then cause an external change with the project.source.json of six-stars, a conflict notice appears and your unsaved 9 steps are protected. D: when the project.source.json of six-stars goes into another copy of base, a full reload is needed, and after it there are 6 stars and a goal of 6. Don''t close the lesson tab.'
+  - ja: 教材と練習作品を別のタブで開く。環境別能力表の端末フォルダ、OPFS、外部AI・CLI連携、サービスの利用条件を確認する。OPFSから外部へ渡す場合は、保存した作品一覧で作品名の詳細を展開してZIPで書き出し、別の使い捨てフォルダへ展開する。
+    en: Open the lesson and the practice project in separate tabs. In the table of what each environment can do, check folders on the device, OPFS, working with outside AIs and CLIs, and the terms of the service. To hand something out of OPFS, open the details of the project name in the list of saved projects, export it as a ZIP, and unzip it into a separate disposable folder.
+  - ja: source-folders.zipからbaseを複製してB演習の作業先とし、Editorでそのフォルダを開き、練習作品を停止・保存する。作業先が専用コピーで未保存編集がないことを確認する。
+    en: Copy base from source-folders.zip to work in for exercise B. Open that folder in the Editor, and stop and save the practice project. Check that you're working in the dedicated copy and that it has no unsaved edits.
+  - ja: B：保存済みのbaseコピーのproject.source.jsonだけを、変更元speed-8の同名ファイルで置換（固定変更を使う場合）。書込が終わるまで待ち、対応環境で「ファイル」→「外部変更を確認」、または変更反映を観察する。右移動8歩・他方向5歩・星5個を確認する。作品フォルダ全体や資産・設定を一括上書きしない。
+    en: 'B: replace only project.source.json in the saved base copy with the file of the same name from speed-8 (when you use the fixed change). Wait until writing has finished, and in a supported environment choose "File" → "Check for External Changes", or watch the change come in. Check 8 steps to the right, 5 in the other directions and 5 stars. Don''t overwrite the whole project folder, or its assets and settings, all at once.'
+  - ja: C：Bで保存済みになった右8歩の状態を使い捨ての競合練習専用コピーにして、Editorで右移動を9歩に変えて保存しない。外部のsix-starsのproject.source.jsonだけをその専用コピーへ置換し、競合通知（External changes detected. You have unsaved edits.）を確認する。未保存9歩を保護して止め、「比較して選ぶ…」（Compare and Choose…）で内容を比較できる場合も破棄しない。ここは意図的に衝突を再現する教材実験であり、通常のAI共同作業では行わない。
+    en: 'C: make a disposable copy just for conflict practice from the state saved in B, with 8 steps to the right. In the Editor, change right to 9 steps and don''t save. From outside, replace only project.source.json in that copy with the one from six-stars, and look at the conflict notice (External changes detected. You have unsaved edits.). Protect the unsaved 9 steps and stop. Even if you can compare the contents with "Compare and Choose…", don''t discard anything. This is an experiment that causes a conflict on purpose. You don''t do it when really working with an AI.'
+  - ja: D：Cとは別の新しいbaseコピーを停止・保存して開き、six-starsのproject.source.jsonのみを置換する。星スプライトが1個追加される構造変更なので、作品全体の再読み込み通知を確認する。編集保護後「作品全体を再読み込み」（Reload Whole Project）で星5→6、目標数6を確認し、教材タブに戻って続きから進める。
+    en: 'D: stop, save and open a new copy of base, separate from C, and replace only project.source.json with the one from six-stars. This changes the structure by adding one star sprite, so look for the notice to reload the whole project. After protecting your edits, choose "Reload Whole Project", check 5→6 stars and a goal of 6, and go back to the lesson tab to continue.'
+  - ja: 未対応ならファイルと前後SB3を比較する固定資料へ切替え、実操作は未実施と明記する。実AIにCの意図的な競合操作を任せたり通常の同時書込に用いたりしない。
+    en: If it isn't supported, switch to the fixed materials, compare the files and the SB3s from before and after, and write that you didn't really do it. Don't have a real AI do the deliberate conflict in C, and don't use it for ordinary writing at the same time.
+  - ja: SB3、project.source.json、assets、sb3-source.json、未保存編集、アクセス権を区別できる。
+    en: You can tell apart an SB3, project.source.json, assets, sb3-source.json, unsaved edits and access rights.
+  - ja: 保存・停止・変更範囲確認→外部書込→反映・比較→検証の順に説明し、Bの右8歩の部分反映と他方向5歩・星5個の維持を確認する。
+    en: You explain the order save, stop and check the scope → write from outside → take in and compare → verify, and check that B loads in part with 8 steps to the right, 5 in the other directions and 5 stars.
+  - ja: 競合Cで未保存の9歩を失わず、Dの全体再読込後の星6個と目標数6を確認する。ガイド継続を確認する。模擬の観察は実操作と区別する。
+    en: In conflict C you don't lose the unsaved 9 steps, and after the full reload in D you check 6 stars and a goal of 6. You check that the lesson is still open. Observations with mock materials are kept apart from real operations.
+  - ja: 外部書込連携やフォルダへのアクセスが利用不可なら、A/B/C/Dの固定差分と状態資料を比較する。追加機能を架空のボタンで代用せず、未実施と明記する。
+    en: If you can't write from outside or access a folder, compare the fixed differences and state materials of A, B, C and D. Don't make up a button for a missing feature. Write that it wasn't done.
+  - ja: 共通の実AI導入ガイドに従い、source-folders.zipを展開する。B用には新たなbaseのコピー、D用にも別の新たなbaseのコピーを作る。C用はspeed-8の別の競合練習専用コピーとし、AIに共有しない。それぞれ独立したコピーにし、固定比較資料のspeed-8、six-starsを変更しない。
+    en: Following the shared real-AI setup guide, unzip source-folders.zip. Make a new copy of base for B, and another new copy of base for D. For C, make a separate copy of speed-8 just for conflict practice, and don't share it with the AI. Keep each copy separate, and don't change speed-8 and six-stars, which are the fixed materials for comparing.
+  - ja: 教材は別タブに残す。B用baseコピーをPlus Editorのフォルダを開く操作で開き、開始値を確認して停止・保存する。CodexまたはClaude Codeで同じコピーを指定し、同梱ルール、対象範囲、保存・停止状態を確認させる。
+    en: Leave the lesson in another tab. Open the base copy for B in Plus Editor as a folder, check the starting values, and stop and save it. Give the same copy to Codex or Claude Code, and have it check the rules that come with it, the scope, and that the project is saved and stopped.
+  - ja: B：この単元の「指示の例」を送る。AIの書き込みが終わったら変更箇所と許可した検査の結果を聞き、Editorの外部変更通知または「外部変更を確認」で取り込む。右移動の値だけが部分反映されるか観察し、右8歩・他方向5歩、星5個を確認する。部分反映されないときは無理に強制せず通知を確認して対応する。
+    en: 'B: send the "Example request" of this unit. When the AI has finished writing, ask what it changed and for the results of the checks you allowed, and take the change in from the notice about external changes in the Editor or with "Check for External Changes". Watch whether only the value for moving right loads in part, and check 8 steps to the right, 5 in the other directions and 5 stars. If it doesn''t load in part, don''t force it. Read the notice and follow it.'
+  - ja: BのAI作業はここで終える。CはAI演習と完全に分ける。speed-8の競合練習専用コピーを開き、右8→9と未保存編集してから、既存の固定手順どおりsix-starsのproject.source.jsonだけを外から手で置換する。CのフォルダへAIを書き込ませない。競合通知から比較できる場合は比較し、未保存の9歩を上書きせず止める。
+    en: The AI's work in B ends here. Keep C completely apart from the AI practice. Open the copy of speed-8 for conflict practice, change right 8→9 without saving, and then, as in the fixed steps, replace only project.source.json by hand from outside with the one from six-stars. Don't let the AI write to the folder for C. If you can compare from the conflict notice, do so, and stop without overwriting the unsaved 9 steps.
+  - ja: D：別タブの新しいbaseコピーを起動して停止・保存する。AIの作業先を必ずDに切り替え、ルールを再確認する。第1単元の「指示の例」（星5→6、間隔60と他の設定を維持）を送り、既存の星の素材を再利用するよう伝える。
+    en: 'D: start the new base copy in another tab, then stop and save it. Be sure to switch the AI''s working folder to D, and have it check the rules again. Send the "Example request" of Unit 1 (stars 5→6, keep the spacing of 60 and the other settings), and tell it to reuse the star assets that are already there.'
+  - ja: AIが書き込みを完了したら差分と許可した検査の結果を確認し、Editorで外部変更通知を観察する。星スプライトが増える構造変更なら「作品全体を再読み込み」で取り込み、星6個・目標数6、間隔60・移動や得点等の維持を確かめる。DをCの未保存状態と混ぜない。
+    en: When the AI has finished writing, check the differences and the results of the checks you allowed, and watch for the notice about external changes in the Editor. If the structure changed because a star sprite was added, take it in with "Reload Whole Project", and check 6 stars, a goal of 6, the spacing of 60, and that the movement and score are kept. Don't mix D with the unsaved state in C.
+  - ja: 教材タブに戻り、Bの部分反映、Cの専用の固定競合演習、Dの全体再読込を区別して記録する。未保存や未コミットの変更があるときはAIに再作業を依頼せず、比較と安全な復帰を優先する。
+    en: Go back to the lesson tab, and record separately B loading in part, the fixed conflict practice in C, and the full reload in D. If there are unsaved or uncommitted changes, don't ask the AI to work again. Compare them and get back safely first.
+  - ja: 作品フォルダの場所とAIの作業先が一致し、保存・停止→限定書込→反映・比較→実行を順に行えたか確認する。Bの右8・他方向5・星5個を記録する。
+    en: Check that the place of the project folder and the AI's working folder match, and that you went through save and stop → limited writing → take in and compare → run, in order. Record 8 steps to the right, 5 in the other directions and 5 stars for B.
+  - ja: Cで未保存の9歩を保護し、実AIによる上書きを行っていない。競合時の保護と普通の共同作業を区別する。
+    en: In C you protected the unsaved 9 steps, and the real AI didn't overwrite them. You can tell protection in a conflict from ordinary work together.
+  - ja: Dで独立のコピーの星6個・目標数6、他の仕様の維持を確認する。部分反映と全体再読み込みの結果、教材タブの継続を記録する。
+    en: In D you checked, in a separate copy, 6 stars, a goal of 6 and that everything else was kept. You recorded the results of loading in part and of a full reload, and that the lesson tab stayed open.
+  - ja: 端末の作品フォルダを共有できない場合は、共通ガイドと環境別能力表のOPFSからZIPで独立コピーを用意する経路を選ぶ。操作に対応しなければ既存のA/B/C/Dの固定手順・資料へ戻り、実AI書込、部分反映、競合保護、全体再読込のうち実施できなかった操作を区別して記録する。
+    en: 'If you can''t share a project folder on your device, choose the route that makes a separate copy from OPFS as a ZIP, as described in the shared guide and the table of what each environment can do. If the operations aren''t supported, go back to the fixed steps and materials for A, B, C and D, and record separately which of these you couldn''t do: writing by a real AI, loading in part, conflict protection, full reload.'
+  - ja: メモリ・作品フォルダ・AI
+    en: Memory, project folder and AI
+  - ja: Editor内の編集はメモリにある
+    en: Edits in the Editor are in memory
+  - ja: 保存した内容がフォルダへ書かれる
+    en: What you save is written to the folder
+  - ja: 許可されたAIだけが専用フォルダを変更
+    en: Only an allowed AI changes its own folder
+  - ja: 未保存の編集
+    en: Unsaved edits
+  - ja: 保存先
+    en: Saved here
+  - ja: 許可した範囲
+    en: Allowed scope
+  - ja: 停止と保存
+    en: Stop and save
+  - ja: 作品が動いている状態
+    en: The project is running
+  - ja: 停止して編集を保存
+    en: Stop it, and save your edits
+  - ja: 未保存か確認してから外部作業
+    en: Check for unsaved edits before outside work
+  - ja: 実行中
+    en: Running
+  - ja: 未保存を確認
+    en: Any unsaved?
+  - ja: 外部変更を安全に取り込む
+    en: Take in external changes safely
+  - ja: B：右5→8だけ部分反映
+    en: 'B: only right 5→8 loads in part'
+  - ja: C：未保存9歩を保護
+    en: 'C: protect the unsaved 9 steps'
+  - ja: D：全体再読込で星5→6
+    en: 'D: full reload, 5→6 stars'
+  - ja: Bは右だけ
+    en: 'B: only right'
+  - ja: Cは9歩を保護
+    en: 'C: protect 9 steps'
+  - ja: Dは全体更新
+    en: 'D: full reload'
+  - ja: OPFSを外部AIが直接読める？
+    en: Can an outside AI read OPFS directly?
+  - ja: ブラウザの保存領域は独立
+    en: Browser storage is separate
+  - ja: 外部アクセスは対応する連携が必要
+    en: Outside access needs a supported link
+  - ja: 許可されたフォルダ・固定資料を選ぶ
+    en: Use an allowed folder or fixed materials
+  - ja: 独立した領域
+    en: Separate storage
+  - ja: 連携が必要
+    en: Needs a link
+  - ja: 許可を確認
+    en: Check permission

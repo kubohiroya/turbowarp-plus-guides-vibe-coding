@@ -1,0 +1,137 @@
+# 「バイブコーディング：バイブコーディングって何？」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: バイブコーディング：バイブコーディングって何？
+    en: 'Vibe coding: What is vibe coding?'
+  - ja: AIとの対話で作品を試作する方法と手作業との違いを説明し、変更を自分で確かめて判断する。
+    en: Explain how you try out a project by talking with an AI, how that differs from doing it by hand, and how to check a change yourself before you decide.
+  - ja: 履歴付き練習フォルダ（第1単元）
+    en: Practice folder with a history (Unit 1)
+figures:
+  figures/intro.svg:
+    - ja: バイブコーディング：バイブコーディングって何？
+      en: 'Vibe coding: What is vibe coding?'
+    - ja: したいことをAIに伝える
+      en: Tell the AI what you want
+    - ja: AIの変更を見て動かす
+      en: Look at the change and run it
+    - ja: 人が採用するか判断
+      en: A person decides whether to use it
+lines:
+  motivation-01:
+    ja: 星集めゲームを作ったよ。一度に星を5個並べるんだけど、6個にしてみたいな。6個目の星は、ぼくの分ってことで。
+    en: I made a star-collecting game! It puts out 5 stars at a time, and I'd like 6. The sixth star is mine, of course.
+  motivation-02:
+    ja: 星スプライトを1個増やし、クリアに必要な星の目標数も6に直す方法を知っている？
+    en: Do you know how to do it? Add one star sprite, and change the number of stars you need to clear the game to 6 as well.
+  motivation-03:
+    ja: うん。でも言葉でAIにお願いしてみてもできるのかな？
+    en: Yes. But could I just ask an AI in words instead?
+  motivation-04:
+    ja: どんな違いが出ると思う？ まずは星が何個になるか予想してみよう。
+    en: What do you think would be different? First, predict how many stars there will be.
+  feature-01:
+    ja: やりたいことを言葉にしてAIに伝え、できた作品を試してみる。直感的な試作の方法をバイブコーディングと呼ぶことがあるよ。
+    en:
+      - 'You put what you want into words, tell an AI, and try the project it makes. This intuitive way of trying things out is sometimes called '
+      - span:
+          text: vibe coding
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: バイブコーディング：バイブコーディングって何？：したいことをAIに伝える、AIの変更を見て動かす、人が採用するか判断
+        en: 'Vibe coding: What is vibe coding? Tell the AI what you want, look at the change and run it, then a person decides whether to use it'
+      caption:
+        ja: バイブコーディングって何？
+        en: What is vibe coding?
+  feature-02:
+    ja: アイデアをすぐ試せるんだね。AIが「できました」と言ってくれたら完成？
+    en: So you can try ideas right away. If the AI says "Done!", is the project finished?
+  feature-03:
+    ja: それだけでは分からないよ。AIが作ったコードを見て、動かして、採用するか自分で判断することが必要だよ。
+    en: You can't tell from that alone. You need to look at the code the AI made, run it, and decide for yourself whether to use it.
+  feature-04:
+    ja: 昔からある手でブロックを直す方法も、AIと協力する方法も、最後は自分が確かめるんだね。
+    en: So whether I change the blocks by hand, the way people always have, or work with an AI, I'm the one who checks at the end.
+  feature-05:
+    ja: AIを起動する必要はないよ。この教材では模擬AIの対話記録を使うから、実サービスの回答ではないんだ。
+    en: You don't need to start an AI. This course uses records of conversations with a mock AI, so they aren't answers from a real service.
+  practice-01:
+    ja: ここにある星の数を5にするブロックは見本だよ。教材とは別に、星集め練習作品のA（5個）とB（6個）を開こう。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は別に展開したhistory-intro.zipの使い捨てフォルダで試そう。
+    en: The block here that sets the number of stars to 5 is just a sample. Apart from this lesson, open the practice projects A (5 stars) and B (6 stars). To try a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit. Try restoring in a disposable folder made by unzipping history-intro.zip.
+  practice-02:
+    ja: Aを動かして星の数を数えるよ。予想と実際の結果をメモしよう。
+    en: I'll run A and count the stars. Let's write down the prediction and the actual result.
+  practice-03:
+    ja: 模擬AIへのお願いは「星を5個から6個に。間隔60や他の設定は変えないで」。
+    en: 'The request to the mock AI is: "Change the stars from 5 to 6. Don''t change the spacing of 60 or any other setting."'
+  practice-04:
+    ja: 模擬AIの答えは「星スプライトを1個増やし、目標数を5から6に変更しました」。本当に変わったか、Bを動かしてみよう。
+    en: 'The mock AI answers: "I added one star sprite and changed the star goal from 5 to 6." Let''s run B to see whether that''s really what changed.'
+  practice-05:
+    ja: Bは星6個・目標数6かな？ 間隔60、移動、星1個につき得点1もAと比べて、違いを記録してね。
+    en: Does B have 6 stars and a goal of 6? Compare the spacing of 60, the movement and the 1 point per star with A too, and write down any differences.
+    figure:
+      alt:
+        ja: 左はAで、星が五つ、星の目標数は5。右はBで、星が六つ、星の目標数は6。
+        en: On the left is A, with five stars and a star goal of 5. On the right is B, with six stars and a star goal of 6.
+      caption:
+        ja: AとBを開始した画面：星は5個から6個に増えている
+        en: 'A and B just after starting: there are now 6 stars instead of 5'
+  practice-06:
+    ja: Bの編集をしながら、前の版Aを閲覧して比べられる？
+    en: While I'm editing B, can I look at the earlier version A and compare?
+  practice-07:
+    ja: Git 履歴のAの「⋯」から「この版を開く」で閲覧するだけなら、現在の編集対象Bは変えない。使い捨てコピーで復元も試してみよう。
+    en: If you only look, by choosing "Open This Version" from the "⋯" next to A in the Git history, the B you're editing doesn't change. Let's try restoring too, in the disposable copy.
+    figure:
+      alt:
+        ja: 履歴の A の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」がある。
+        en: The menu opened from the "⋯" in the row for A in the history. "Open This Version" has a red frame. Below it is "Restore This Version…".
+      caption:
+        ja: A の右端の「⋯」を押すと出るメニュー：見るだけなら「この版を開く」
+        en: 'The menu that opens from the "⋯" at the right end of A: just to look, choose "Open This Version"'
+  practice-08-author:
+    ja: 配布した履歴には、この練習フォルダだけで使う架空のGit記録者を設定してあるよ。未設定なら実技ページの準備手順を確認しよう。GitHubへのログインは不要だよ。
+    en: The history we hand out has a made-up Git author that is used only in this practice folder. If it isn't set, check the preparation steps on the practice page. You don't need to log in to GitHub.
+  practice-08:
+    ja: 未保存・未コミットの変更がないか確認しよう。「この版に戻す…」を選び、対象と差分を確認して、自分で「復元してコミット」を押してね。
+    en: Make sure there are no unsaved or uncommitted changes. Choose "Restore This Version…", check the target and the differences, and press "Restore and Record" yourself.
+    figure:
+      alt:
+        ja: 「この版に戻す…」の画面。変更されるファイルの一覧があり、「復元してコミット」が赤い枠で囲まれている。
+        en: The "Restore This Version…" window. It lists the files that will change, and "Restore and Record" has a red frame.
+      caption:
+        ja: 「この版に戻す…」の確認：変わるファイルを読んでから「復元してコミット」
+        en: 'Checking "Restore This Version…": read which files will change, then press "Restore and Record"'
+  practice-09:
+    ja: 「作品を再読込」で再読み込みして動かしたら星は5個かな？ 履歴にはBも残っているか、リモートは変わっていないかを見て記録するよ。
+    en: After I reload with "Reload Project" and run it, are there 5 stars? I'll also check that B is still in the history and that the remote hasn't changed, and write it all down.
+    figure:
+      alt:
+        ja: '履歴のいちばん上に復元のコミットがあり、その下に B: 星を6個に変更、A: 基準の5個 が残っている。'
+        en: 'At the top of the history is the restore commit. Below it, "B: Change to 6 stars" and "A: Base with 5 stars" are still there.'
+      caption:
+        ja: 復元後の履歴：B も A も残り、上に新しいコミットが増える
+        en: 'The history after restoring: B and A are both still there, with a new commit on top'
+  practice-10:
+    ja: 復元UIが見つからない場合は模擬資料の履歴図を読もう。その場合は実機での復元は未実施と記録してね。
+    en: If you can't find the restore command, read the history picture in the mock materials. In that case, record that you did not restore on a real machine.
+  more-01:
+    ja: AIが作ったものなら、作者になるのはAIなの？
+    en: If the AI made it, is the AI the author?
+  more-02:
+    ja: AIを使ったことは明示しよう。素材の権利も確かめよう。どんな変更を採用し公開するかを決めるのは人間だよ。
+    en: Say clearly that you used an AI. Check the rights to the assets, too. It's people who decide which changes to use and publish.
+  more-03:
+    ja: 問題。Aに復元するとBの履歴も消えるかな？ 保存せずに履歴を見るだけなら、Bの作品も変わるのかな？
+    en: Question. If you restore A, does B disappear from the history? And if you only look at the history without saving, does the B you're working on change?
+  more-04:
+    ja: 復元はAと同じ内容の新しい記録。Bの履歴は残る。閲覧するだけなら今の編集対象は変わらないんだね。
+    en: Restoring makes a new record with the same content as A, and B stays in the history. And just looking doesn't change what I'm editing now.
+  more-05:
+    ja: 今回の予想・操作・観察・判断を書き残そう。会話を最後まで進めても、実験したことにはならないよ。
+    en: Write down what you predicted, did, observed and decided this time. Reading the conversation to the end doesn't mean you did the experiment.
+  more-06:
+    ja: 次の単元ではもっと小さく具体的にお願いして、AIと自分で作っていこう！
+    en: In the next unit, let's make smaller, more specific requests, and build together with the AI!

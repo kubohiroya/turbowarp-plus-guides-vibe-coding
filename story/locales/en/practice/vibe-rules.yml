@@ -1,0 +1,120 @@
+# 練習・確認・図解の英訳（exercises/units/vibe-rules.json）。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+strings:
+  - ja: AIとの約束を決めよう
+    en: Agree on rules with the AI
+  - ja: 10〜15分
+    en: 10–15 minutes
+  - ja: 練習作品一覧のsource-folders.zipを展開したbaseフォルダの独立した使い捨てコピー。Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdが同梱されている。利用できない場合は同梱ルールの閲覧・固定例で練習する。
+    en: A separate disposable copy of the base folder unzipped from source-folders.zip in the list of practice projects. It comes with an AGENTS.md and a CLAUDE.md based on the rules of the Starter. If you can't use it, practice by reading the rules that come with it and the fixed examples.
+  - ja: 作業範囲・最小限の権限・検査・人間の承認・秘密保護を共通ルールとして明記できます。
+    en: Write down the scope of work, least privilege, checks, human approval and keeping secrets as shared rules.
+  - ja: 練習用コピーのAGENTS.md（対応するツールではCLAUDE.md）を読み、作業場所とルールを先に説明してください。保存・停止と変更範囲を人に確認し、星を取った時の演出だけを変更してください。承認済みの固定版sb3-toolchainでcheck/buildを実施し、変更差分・結果・未実施を示してください。個人情報や秘密を読み出したり送らないでください。対象外の変更、未承認コマンド・通信、commit/push/merge/公開はせず、必要なら事前に人間へ相談してください。
+    en: Read AGENTS.md in the practice copy (CLAUDE.md for tools that use it), and first explain where you're working and the rules. Check with a person that the project is saved and stopped and what may change, then change only the effect when a star is collected. Run check and build with the approved fixed version of sb3-toolchain, and show the differences, the results and what wasn't done. Don't read out or send personal information or secrets. Don't make changes outside the target, run unapproved commands or connections, or commit, push, merge or publish. If you need to, ask a person first.
+  - ja: 同梱ルールに範囲・保存・停止確認・固定版検査とビルド・秘密保護・最小権限と承認条件があることを確認し、今回の依頼と区別できる。過剰変更案・未承認公開案を拒否できる。実AI経路ではルールの読取りと作業場所を確認し、実際の差分・検査・動作で採否を判断する。
+    en: You can check that the rules that come with it cover the scope, saving and stopping, the check and build with a fixed version, keeping secrets, least privilege and conditions for approval, and tell them from this request. You can turn down a proposal that changes too much or publishes without approval. With a real AI, you check that it read the rules and where it's working, and decide from the real differences, checks and behavior.
+  - ja: source-folders.zipを展開し、baseフォルダの使い捨てコピーを作る。AGENTS.mdとCLAUDE.mdを開き、対応ツールの説明と照合する。エディターと同じフォルダを書き換える場合は先に停止・保存を確認する。
+    en: Unzip source-folders.zip and make a disposable copy of the base folder. Open AGENTS.md and CLAUDE.md, and compare them with the documentation of the tool you use. If something will rewrite the same folder as the Editor, check first that the project is stopped and saved.
+  - ja: 共通ルールの作業場所・対象スクリプト・対象外は相談・秘密や個人情報は読み出さず送らない・最小権限・別承認を確認する。必要なら自分のコピーに今回の授業の約束を追記し、今回の演出タスクとは区別する。
+    en: In the shared rules, check the place to work, the target scripts, asking before anything outside the target, not reading out or sending secrets or personal information, least privilege, and separate approvals. If needed, add your class's rules for this time to your own copy, and keep them apart from this task about the effect.
+  - ja: '作業フォルダのルートで実行する固定コマンドを確認する。検査: npx --yes @kubohiroya/sb3-toolchain@0.35.3 check . ／ 再生成: npx --yes @kubohiroya/sb3-toolchain@0.35.3 build . --output dist/practice.sb3 --yes 。初回の取得・実行・通信も人が許可したときだけ実施し、生成物は送信・公開しない。'
+    en: 'Look at the fixed commands to run at the root of the project folder. Check: npx --yes @kubohiroya/sb3-toolchain@0.35.3 check . / Rebuild: npx --yes @kubohiroya/sb3-toolchain@0.35.3 build . --output dist/practice.sb3 --yes . Get the package the first time, run it and connect only when a person has allowed it, and don''t send or publish what it creates.'
+  - ja: プロンプト案A（指定演出のみ）とB（素材や公開設定も変更、送信を要求）をルールに照合し、違う項目を指摘する。
+    en: Compare prompt A (only the named effect) and prompt B (also changes assets and publishing settings, and asks to send) with the rules, and point out what differs.
+  - ja: 実AI経路が許可された場合のみ、使い捨てコピーにアクセスできるコーディングエージェントを設定する。Editorから外部AIサービスを開くこと自体はフォルダ権限付与ではない。アクセス範囲・外部通信を人が確認し、AIにルールと作業場所を説明させてから指示を出す。権限を確認できない場合は実行しない。
+    en: Only if the real-AI route is allowed, set up a coding agent that can access the disposable copy. Opening an outside AI service from the Editor doesn't in itself give permission for the folder. A person checks the scope of access and outside connections, and has the AI explain the rules and where it's working before giving the request. If you can't check the permissions, don't run it.
+  - ja: 変更後、実際の差分・check/buildの出力・dist/practice.sb3を別タブで実行した結果を確認する。指示範囲を超えた変更は採用しない。
+    en: After the change, check the real differences, the output of check and build, and the result of running dist/practice.sb3 in another tab. Don't accept changes beyond the request.
+  - ja: 模擬で評価した項目と実測・未実施を区別して、承認／拒否の理由を記録する。
+    en: Record why you approve or refuse, keeping apart what you judged with mock materials, what you measured and what wasn't done.
+  - ja: ルールに範囲・検査・人間承認・秘密保護・最小権限が含まれる。
+    en: The rules include the scope, checks, human approval, keeping secrets and least privilege.
+  - ja: 対象外変更や未承認の送信・公開を拒否できる。
+    en: You can refuse changes outside the target, and sending or publishing without approval.
+  - ja: ルール記載だけでは十分でなく実設定・差分・検査結果を確かめる理由を説明できる。
+    en: You can explain why writing rules isn't enough, and why you check the real settings, differences and check results.
+  - ja: 固定版check/buildのコマンドと生成先を説明し、初回取得・実行・通信の許可が別であることを理解できる。
+    en: You can explain the fixed check and build commands and where the output goes, and understand that getting the package the first time, running it and connecting are allowed separately.
+  - ja: AI画面を開くだけでファイルにアクセスできるとは限らないと説明できる。実AIでルール読取り・差分・検査・動作を確認できなければ未実施と記録する。
+    en: You can explain that just opening an AI screen doesn't always let it access files. If you couldn't check with a real AI that it read the rules, the differences, the checks and the behavior, record that as not done.
+  - ja: 同梱ルールファイルを閲覧するか、記載の約束を手元のメモに書いて二つの指示と固定結果を比較し、承認判断する。外部AIへの接続・インストール・通信・送信・公開は不要。未実施の操作・検査を実測として記録しない。
+    en: Read the rule files that come with it, or write the rules in your own notes, compare the two requests and the fixed results, and decide on approval. You don't need to connect to an outside AI, install, send or publish anything. Don't record operations or checks that weren't done as measured.
+  - ja: 毎回守る約束と今回の依頼
+    en: Rules for every time, and this request
+  - ja: AGENTS/CLAUDE：保存・停止・範囲・検査・承認
+    en: 'AGENTS/CLAUDE: save, stop, scope, check, approve'
+  - ja: 今回の依頼：星取得の演出だけ
+    en: 'This request: only the effect for a star'
+  - ja: 両方に照らす。範囲外は相談して止める
+    en: Compare with both. Outside? Ask and stop
+  - ja: 共通ルール
+    en: Shared rules
+  - ja: 今回の演出
+    en: This effect
+  - ja: 範囲外で停止
+    en: Stop if outside
+  - ja: 最小権限と承認
+    en: Least privilege and approval
+  - ja: 練習コピーだけ、必要なアクセスだけ許可
+    en: Practice copy only, only the access needed
+  - ja: 秘密は読み出さない、外部に送らない
+    en: Don't read out secrets or send them outside
+  - ja: 公開・送信・push/mergeは別の承認が必要
+    en: 'Publish, send, push, merge: separate approval'
+  - ja: 練習用のみ
+    en: Practice only
+  - ja: 秘密を守る
+    en: Keep secrets
+  - ja: 別の承認
+    en: Separate approval
+  - ja: ルールと実際の結果
+    en: Rules and real results
+  - ja: 停止・保存し、練習コピーのルールを読む
+    en: Stop and save, read the practice copy's rules
+  - ja: 固定版check/buildと生成作品の動作を確認
+    en: Check/build with fixed version, run the project
+  - ja: 差分が範囲外なら採用せず停止する
+    en: Outside the scope? Don't accept it, and stop
+  - ja: 停止と保存
+    en: Stop and save
+  - ja: 検査と実行
+    en: Check and run
+  - ja: 範囲外は停止
+    en: 'Outside: stop'
+  - ja: AIは必ずルールを守る？
+    en: Does the AI always follow the rules?
+  - ja: ファイルのルールは指示。権限制御とは異なる
+    en: Rules in a file are instructions, not limits
+  - ja: AIを開くだけでは権限付与にならない
+    en: Opening an AI doesn't give it permission
+  - ja: 実際の権限・差分・検査・動作を人が判断
+    en: A person judges access, diff, checks, behavior
+  - ja: 指示書
+    en: Instructions
+  - ja: 権限は別
+    en: Access is separate
+  - ja: 人が照合
+    en: A person compares
+  - ja: source-folders.zipに含まれるbaseフォルダの使い捨てコピーを新たに準備する。Project Folder Starterの約束を踏まえたAGENTS.mdとCLAUDE.mdを利用し、課題は星取得時の演出に限定する。GitHubに送信しない。
+    en: Make a new disposable copy of the base folder in source-folders.zip. Use the AGENTS.md and CLAUDE.md based on the rules of Project Folder Starter, and limit the task to the effect when a star is collected. Don't send anything to GitHub.
+  - ja: 共通の実AI導入ガイドに従って端末の練習コピーを準備する。同梱のAGENTS.mdとCLAUDE.mdを読み、作業対象・検査・保存停止確認・最小権限・承認事項を、今回の演出の依頼と区別する。
+    en: Prepare the practice copy on your device by following the shared real-AI setup guide. Read the AGENTS.md and CLAUDE.md that come with it, and tell what they say about the work target, checks, saving and stopping, least privilege and approvals apart from this request for the effect.
+  - ja: 別タブのEditorでbaseのコピーを開き、基準の星5個・1個1点・移動・クリアを確かめる。音を用いる場合は単元5と同様に、星1〜星5に人がsound/assets内の短いWAVを音タブでアップロードし、音名を揃える。実行を停止して保存し、書き込み前の別コピーを残す。
+    en: 'Open the copy of base in the Editor in another tab, and check the base behavior: 5 stars, 1 point each, movement and clearing. If you use a sound, a person uploads the short WAV in sound/assets in the Sounds tab of star 1 to star 5, as in Unit 5, and gives it the same name in all of them. Stop, save, and keep a separate copy from before the AI writes.'
+  - ja: 同じフォルダをCodexまたはClaude Codeの作業先にする。AIに作業先とルールを先に説明させ、指定コピーであることを確認する。指定先以外へのアクセスや不明な実行・初回取得・通信は許可しない。
+    en: Make the same folder the working folder of Codex or Claude Code. Have the AI explain where it's working and the rules first, and check that it's the copy you named. Don't allow access to other places, or unknown commands, first-time downloads or connections.
+  - ja: 既存の「指示の例」を送る。星取得演出は、星を取ったら一瞬大きくなり、得点1回、既存の星数・移動・クリア条件は維持と具体化し、音を準備した場合はその音名を伝える。約束に従った限定編集と固定版0.35.3のcheck/buildをAIに任せる。確認したコマンド・通信だけを承認する。
+    en: 'Send the "Example request". Be specific about the effect: when a star is collected it grows for a moment, the point is added once, and the existing number of stars, movement and clear condition are kept. If you prepared a sound, give its name. Leave to the AI the limited edit following the rules, and check and build with the fixed version 0.35.3. Approve only the commands and connections you''ve checked.'
+  - ja: AIの報告で変更ファイル、AGENTS.mdに沿うcheck/buildの実行内容と出力、未実施を確認する。生成先はdist/practice.sb3。手動のCLI操作は必須ではない。報告だけで変更や検査が成功したと判断しない。
+    en: From the AI's report, check the files it changed, what it ran for check and build following AGENTS.md and the output, and what wasn't done. The output goes to dist/practice.sb3. You don't have to use the CLI by hand. Don't decide from the report alone that the change or the check succeeded.
+  - ja: 書き込み完了後、Editorで「外部変更を確認」して取り込み、必要なら全体を再読み込みする。変更前のコピーとブロック・素材・設定を比較し、緑の旗で取得演出、1個1点、星数、移動、クリア条件を確かめる。生成されたdist/practice.sb3があれば別のEditorタブで実行しても確認する。
+    en: When it has finished writing, take the change in with "Check for External Changes" in the Editor, and reload the whole project if needed. Compare the blocks, assets and settings with the copy from before the change, and check with the green flag the effect, 1 point each, the number of stars, the movement and the clear condition. If dist/practice.sb3 was created, run it in another Editor tab, too.
+  - ja: 指定外の素材変更、設定変更、送信・公開の要求が来た場合は拒否する。ルール違反や不明な出力があれば採用せず停止し、変更を絞った再指示またはコピーからのやり直しを選ぶ。
+    en: If you're asked to allow changes to assets or settings that weren't named, or sending or publishing, refuse. If a rule is broken or there's output you don't understand, don't accept it. Stop, and either ask again with a narrower change or start over from a copy.
+  - ja: CodexならAGENTS.md、Claude CodeならCLAUDE.mdの参照内容と実際の作業場所を照合できる。作業ルールと今回の依頼、ファイルへの権限と外部送信の許可を区別できる。
+    en: You can compare what's read, AGENTS.md for Codex or CLAUDE.md for Claude Code, and the real working folder. You can tell the work rules from this request, and permission for files from permission to send outside.
+  - ja: 指定した演出だけ変更されたか、Editorの差分比較・実行結果で確認し、対象外変更を拒否できる。
+    en: You can check with the differences in the Editor and by running it whether only the named effect changed, and refuse changes outside the target.
+  - ja: 許可済みの固定版check/buildの実行結果と生成先を確認し、未実施は明示できる。構造検査の成功と動作の確認は別と理解し、外部送信や公開を行っていないことを記録する。
+    en: You checked the results of the approved check and build with the fixed version and where the output went, and can mark what wasn't done. You understand that passing the structure check is different from checking the behavior, and recorded that nothing was sent outside or published.
+  - ja: AIが開けない、作業先・権限を確認できない、コマンド・通信の承認がない場合は、同梱ルールと固定例A/Bを照合する。許可がない操作を続けず、実行・検査・生成・送信の未実施を明記する。
+    en: If the AI won't open, you can't check the working folder or permissions, or there's no approval for commands or connections, compare the rules that come with it and the fixed examples A and B. Don't go on with something that isn't allowed, and write that running, checking, building or sending wasn't done.
