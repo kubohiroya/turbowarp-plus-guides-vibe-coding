@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {screensFor} from './screen-figures.mjs';
 import {screen} from './ui-svg.mjs';
-import {describe,publish} from './attach-figure.mjs';
+import {describe,publish} from '@kubohiroya/turbowarp-plus-guides-template/src/attach-figure.mjs';
 import {localeArgument,wording} from './locale.mjs';
 const {chromium}=await import('playwright').catch(()=>createRequire(import.meta.url)('playwright'));
 const editor=process.env.PLUS_EDITOR_URL||'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html';
