@@ -26,31 +26,31 @@ figures:
       en: Same starting state, controls and number of tries
 lines:
   motivation-01:
-    ja: 星集めをもっと手ごたえのあるゲームにしたいな。星の個数を増やす案はどう？
-    en: I'd like the star-collecting game to be more of a challenge. How about adding more stars?
+    ja: 星集めを、もっと手ごたえのあるゲームにしてみましょうか。星の個数を増やす案はいかがですか？
+    en: Shall we make the star-collecting game more of a challenge? How about adding more stars?
   motivation-02:
-    ja: ぼくは制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。迷ったら、両方作って比べればいいんだよね。
-    en: I think a shorter time limit would be fun. But we don't know yet which is better to play. If you can't decide, make both and compare them, right?
+    ja: ぼくは制限時間を短くするほうがいいな。早く終わるし。でも、どっちが面白いかは分かんない。
+    en: I'd rather make the time limit shorter. It's over sooner. But I can't tell which is more fun.
   motivation-03:
-    ja: AIに両方まとめて頼んだら早いかも。
-    en: Maybe it'd be quicker to ask the AI for both at once.
+    ja: そうだ、AIに両方まとめて頼んじゃえば早いよ！
+    en: I know, let's ask the AI for both at once. That's quicker!
   motivation-04:
-    ja: それだと、面白くなった理由が星の数なのか時間なのか分かりにくくなるよ。
-    en: Then it's hard to tell whether it got more fun because of the number of stars or the time.
+    ja: お待ちください。それだと、面白くなった理由が、星の数なのか時間なのか分かりにくくなります。迷ったら、両方を別々に作って比べましょう。
+    en: Please wait. Then it is hard to tell whether it got more fun because of the number of stars or the time. If you cannot decide, make both separately and compare them.
   motivation-05:
-    ja: じゃあ予想しよう。星を増やす案と時間を変える案、それぞれ何が難しくなると思う？
-    en: OK, let's predict. If we add stars, or if we change the time, what gets harder in each case?
+    ja: まずは予想です。星を増やす案と時間を変える案、それぞれ何が難しくなると思いますか？
+    en: First, a prediction. If we add stars, or if we change the time, what do you think gets harder in each case?
   feature-01:
-    ja: 基準版Aから、星の個数を5個から6個に変えるBと、制限時間を20秒から15秒に変えるCを分けて試そう。
-    en: From the base version A, let's separately try B, which changes the stars from 5 to 6, and C, which changes the time limit from 20 seconds to 15.
+    ja: 基準版Aから、星の個数を5個から6個に変えるBと、制限時間を20秒から15秒に変えるCを、分けて試しましょう。
+    en: From the base version A, let us separately try B, which changes the stars from 5 to 6, and C, which changes the time limit from 20 seconds to 15.
   feature-02:
-    ja: 枝分かれした作業の流れをブランチというんだね。Aは残したまま、BとCを独立に変えられる。
+    ja: 枝分かれした作業の流れを、ブランチといいます。Aは残したまま、BとCを独立に変えられるんですよ。
     en:
-      - 'A line of work that splits off like that is called a '
+      - "A line of work that splits off like that is called a "
       - span:
           text: branch
           style: keyword
-      - '. A stays as it is, and B and C '
+      - ". A stays as it is, and B and C "
       - span:
           text: can change independently
           style: keyword
@@ -63,41 +63,41 @@ lines:
         ja: 同じAから、別々に一つずつ変える
         en: Change one thing at a time, separately, from the same A
   feature-03:
-    ja: 比較のため、開始状態や操作方法、実行回数は同じにする。変更していいものと、変えないものを指示に書こう。
-    en: To compare them, use the same starting state, controls and number of runs. In the request, write what may change and what must not.
+    ja: アイスの味くらべと同じだ。始め方も、操作も、遊ぶ回数も同じにしないと、ずるいもんね。変えていいものと、変えないものも、お願いに書いとく。
+    en: It's like comparing ice cream flavors. The same start, the same controls, the same number of games, or it's not fair. I'll also write in the request what may change and what must not.
   feature-04:
-    ja: 公平さ、操作のしやすさ、難しさや楽しさも、自分が何を重視するか先に決めよう。
-    en: Fair, easy to control, challenging, fun… Let's decide first which of those matters most to us.
+    ja: とてもよいたとえです。公平さ、操作のしやすさ、難しさや楽しさのうち、自分が何を重視するかも、先に決めておきましょう。
+    en: That is a very good example. Fair, easy to control, challenging, fun... Please also decide first which of those matters most to you.
   feature-05:
-    ja: AIのおすすめは候補の一つ。実際に遊んで、自分の観察結果から決めるんだ。
-    en: What the AI recommends is just one candidate. Play it yourself, and decide from your own observations.
+    ja: えー、AIに「どっちがおすすめ？」って聞けば……って、ダメか。遊んだのはぼくだもんね。おすすめは候補の一つで、決めるのは自分で見た結果だ。
+    en: Aw, can't I ask the AI, "Which do you recommend?" ...No, huh. I'm the one who played it. Its pick is just one candidate, and I decide from what I saw myself.
   feature-06:
-    ja: ブランチを切り替えると作品の中身が変わることがある。先に実行を止め、作業を保存して、残したい変更を記録しよう。
-    en: Switching branches can change what's in the project. Stop it first, save your work, and record any changes you want to keep.
+    ja: はい、ぜひご自分で。なお、ブランチを切り替えると作品の中身が変わることがあります。先に実行を止め、作業を保存して、残したい変更を記録してください。
+    en: Yes, please decide for yourself. Note that switching branches can change what is in the project. Please stop it first, save your work, and record any changes you want to keep.
   feature-07:
-    ja: 未保存や未コミットの変更が残るなら、無理に切り替えない。複製した練習作品で試せるよ。
-    en: If there are unsaved or uncommitted changes, don't force the switch. You can try it in a copy of the practice project.
+    ja: 大事なことなので、もう一度。未保存や未コミットの変更が残るなら、無理に切り替えないでください。複製した練習作品で試せます。
+    en: This is important, so let me say it again. If there are unsaved or uncommitted changes, please do not force the switch. You can try it in a copy of the practice project.
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。別タブのA、B、Cの教材を用意しよう。実際の履歴を使える環境なら、複製したリポジトリでBとCが同じAを起点とすることを確かめる。
-    en: The block here that sets the number of stars to 5 is just a sample. Get A, B and C ready in other tabs. If you can use a real history, check in a copy of the repository that B and C both start from the same A.
+    ja: ここにある星の数を5にするブロックは見本です。別タブで、A、B、Cの教材を用意してください。実際の履歴を使える環境なら、複製したリポジトリで、BとCが同じAを起点とすることを確かめましょう。
+    en: The block here that sets the number of stars to 5 is just a sample. Please get A, B and C ready in other tabs. If you can use a real history, check in a copy of the repository that B and C both start from the same A.
   practice-02:
-    ja: 実AIで試す人は共通の実AI導入ガイドとこの単元の実AI手順を開こう。認証なしなら固定された変更案や対話で比べるよ。実際の送信や切替とは別だね。
-    en: To try it with a real AI, open the shared real-AI setup guide and the real-AI steps for this unit. Without an account, compare the fixed changes and conversations. That's separate from really sending or switching anything.
+    ja: 実AIで試すなら、共通の実AI導入ガイドと、この単元の実AI手順を開いてください。認証なしなら、固定された変更案や対話で比べます。実際の送信や切替とは別のものですよ。
+    en: To try it with a real AI, please open the shared real-AI setup guide and the real-AI steps for this unit. Without an account, compare the fixed changes and conversations. That is separate from really sending or switching anything.
   practice-03:
-    ja: 指示を二つに分けるよ。「Aを基準に星の個数だけ変更し、時間や移動を維持」「Aを基準に制限時間だけ変更し、星の数や移動を維持」。
+    ja: お願いは二つに分けるよ。「Aを基準に星の個数だけ変更し、時間や移動を維持」と、「Aを基準に制限時間だけ変更し、星の数や移動を維持」。
     en: I'll split the request in two. "Starting from A, change only the number of stars, and keep the time and movement." And, "Starting from A, change only the time limit, and keep the number of stars and movement."
   practice-04:
-    ja: BとCの差分をそれぞれAと比べ、指定以外の変更がないか見よう。まず何が違うか予想し、答えは見比べてから。
-    en: Compare the differences of B and of C with A, and see whether anything changed that wasn't asked for. Predict what's different first, and look at the answer after comparing.
+    ja: 上手に分けられましたね。BとCの差分をそれぞれAと比べ、指定以外の変更がないか見てください。まず何が違うか予想し、答えは見比べてからにしましょう。
+    en: You split it very well. Please compare the differences of B and of C with A, and see whether anything changed that was not asked for. Predict what is different first, and look at the answer after comparing.
   practice-05:
-    ja: 毎回初期状態に戻して同じ入力を試す。星の個数、時間、得点、動きやすさを観察して、どの条件を試したか記録しよう。
-    en: Go back to the starting state each time, and try the same input. Watch the number of stars, the time, the score and how easy it is to move, and record which conditions you tried.
+    ja: 毎回最初に戻して、同じように動かしたよ。星の個数、時間、得点、動きやすさ。どの条件で試したかも書いた。
+    en: I went back to the start each time and played it the same way. The number of stars, the time, the score, how easy it is to move. I wrote down which conditions I tried, too.
   practice-06:
-    ja: タイマー等を実行できない場合は、用意された固定差分の値と説明を比較し、その動作は未実施と書こう。
-    en: If you can't run the timer or something else, compare the values and explanations of the fixed changes provided, and write that you didn't try that behavior.
+    ja: ありがとうございます。タイマー等を実行できない場合は、用意された固定差分の値と説明を比較し、その動作は未実施と書いてくださいね。
+    en: Thank you. If you cannot run the timer or something else, please compare the values and explanations of the fixed changes provided, and write that you did not try that behavior.
   practice-07:
-    ja: 私ならB。というだけでは根拠にならないね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」など、自分の観察を書こう。
-    en: Just "I'd pick B" isn't a reason. Let's write what we observed, like "With the same time limit, more stars made it more of a challenge."
+    ja: ぼくはB！ なんとなく！ ……じゃダメだよね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」。これなら見たことが書いてあるでしょ。
+    en: I pick B! Just because! ...That's no good, is it? "With the same time limit, more stars made it more of a challenge." There, that says what I saw.
     figure:
       alt:
         ja: 左はBを開始した画面で、星が六つ、残り時間20。右はCを開始した画面で、星が五つ、残り時間15。
@@ -106,23 +106,23 @@ lines:
         ja: 見比べた結果：Bは星6個・20秒、Cは星5個・15秒
         en: 'The result of the comparison: B has 6 stars and 20 seconds, C has 5 stars and 15 seconds'
   practice-08:
-    ja: 再検証が必要なら保留もできる。採用しない案を消さなくてもいいんだ。
-    en: You can also wait if it needs checking again. You don't have to delete the one you don't choose.
+    ja: 立派な根拠です。再検証が必要なら、保留もできます。採用しない案を消さなくてもいいんですよ。
+    en: That is a fine reason. You can also wait if it needs checking again. You do not have to delete the one you do not choose.
   more-01:
-    ja: うーん、BとCのどちらかしか選べないの？
-    en: Hmm, do we have to choose either B or C?
+    ja: うーん、BとCのどっちかしか選べないの？ 両方食べたい……じゃなくて、両方入れたい。
+    en: Hmm, do I have to choose either B or C? I want to eat both... I mean, put both in.
   more-02:
-    ja: 混ぜることもできるけれど、それは新しい案。両方を混ぜた状態で、もう一度検証が必要だよ。勝手に統合しないでね。
-    en: You can combine them, but that's a new version. You'd need to check it again with both changes in. Don't merge them without asking.
+    ja: 混ぜることもできますが、それは新しい案です。両方を混ぜた状態で、もう一度検証が必要ですよ。勝手に統合しないでくださいね。
+    en: You can combine them, but that is a new version. You would need to check it again with both changes in. Please do not merge them without asking.
   more-03:
-    ja: 問題。「Bの星を増やす変更とCの時間を短くする変更を、最初から一緒に頼むと比較は楽になる」。正しいかな？
-    en: Question. "If you ask for B's extra star and C's shorter time together from the start, it's easier to compare." Is that right?
+    ja: 問題です。「Bの星を増やす変更とCの時間を短くする変更を、最初から一緒に頼むと比較は楽になる」。正しいでしょうか？
+    en: Here is a question. "If you ask for B's extra star and C's shorter time together from the start, it's easier to compare." Is that right?
   more-04:
-    ja: 最初に分けて試す方が、どの変更がどんな影響を与えたか説明しやすいよ。
-    en: If you try them separately first, it's easier to explain which change had which effect.
+    ja: 楽そうに聞こえるけど、まちがい！ 別々に試さないと、どっちの変更が効いたのか説明できなくなるよ。
+    en: It sounds easy, but it's wrong! If you don't try them separately, you can't explain which change had which effect.
   more-05:
-    ja: 今回は比較した条件、実行結果、採用か保留とその理由を残そう。
-    en: This time, let's keep the conditions we compared, the results, and whether we accepted it or are waiting, with the reason.
+    ja: 正解です！ 今回は、比較した条件、実行結果、採用か保留とその理由を残してください。
+    en: Correct! This time, please keep the conditions you compared, the results, and whether you accepted it or are waiting, with the reason.
   more-06:
-    ja: 採用しなかった案も履歴があれば見返せる。会話を進めるだけで検証が済んだことにはならないよ。
-    en: With a history, you can look back at the one you didn't choose, too. Just going through the conversation doesn't mean you've checked it.
+    ja: 採用しなかった案も、履歴があれば見返せます。念のため、会話を進めるだけで検証が済んだことにはなりませんよ。
+    en: With a history, you can look back at the one you did not choose, too. And remember, just going through the conversation does not mean you have checked it.

@@ -28,30 +28,30 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-01
-        text: "できた！ 星集めゲームに終了時の見せ方を工夫したよ。"
+        text: "できたー！ 星集めゲームの終わりの見せ方と、星を取った時の反応を工夫したよ！"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: motivation-02
-        text: "ぼくは星を取った時の反応を工夫した。見た目もいいけど、どんな風に作ったかも発表してみたいな。発表のときは、ちょっとだけ胸を張ってもいいよね。"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: motivation-03
-        text: "AIと作った作品は、見栄えがよければ一番いいのかな？"
+        text: "おめでとうございます！ せっかくですから、どんな風に作ったかも発表してみませんか？ 少し胸を張ってもよいと思いますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: motivation-04
-        text: "どう伝えて、何を確かめて、どんな失敗を直したのかでも、学んだことが分かるよね。"
+        anchor: motivation-03
+        text: "発表かあ……。見た目がよければ一番いいんでしょ？ 見せて終わり、じゃダメ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: motivation-04
+        text: "どう伝えて、何を確かめて、どんな失敗を直したのかでも、学んだことが伝わるんです。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-05
-        text: "じゃあ、自分の作品を発表するとしたら、何を見せると伝わるか考えてみよう。"
+        text: "失敗なら、いっぱいあるよ！ じゃあ、ぼくの作品だと何を見せたら伝わるかな。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,10 +61,10 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-01
-        text: "最初に、どんな人にどんなことを楽しんでもらいたいか、目的を説明する。"
+        text: "最初に、どんな人にどんなことを楽しんでもらいたいか、目的を説明してください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -76,7 +76,7 @@ scenes:
           - span: {text: "お願いした指示", style: keyword}
           - "、"
           - span: {text: "どこをどう変えたか", style: keyword}
-          - "を示そう。"
+          - "を示しましょう。"
         figure:
           asset: figure_vibe_showcase
           alt: "AIとつくった作品を発表しよう：元の作品：変更前、AIへの指示：目的と条件、結果：変更とテストの証拠"
@@ -85,27 +85,27 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-03
-        text: "AIの提案を全部採用したわけじゃないね。不採用にした案と理由も、考えたことの証拠になるよ。"
+        text: "AIの案で、ボツにしたのは黙っといていい？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-04
-        text: "テストは、期待した結果、実行したこと、実際の結果を分けて記録するんだった。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: feature-05
-        text: "公開するときは、使った素材とライセンス、作者や出典の表示を確かめよう。権利が不明なら公開前に調べるか使わない。"
+        text: "ぜひ話してください！ 不採用にした案と理由も、考えたことの証拠になります。テストは、期待した結果、実行したこと、実際の結果を分けて示しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: feature-06
-        text: "名前、メールアドレス、パスワード、APIキーなどが作品や履歴、対話に残っていないかも確認する。"
+        anchor: feature-05
+        text: "公開するときは、使った素材とライセンス、作者や出典の表示を確かめてください。権利が不明なら、公開前に調べるか、使わないでください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: feature-06
+        text: "名前とかメールアドレス、パスワード、APIキーが、作品や履歴、対話に残ってないかも見るんだよね。そこは、めんどくさがらない。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: feature-07
-        text: "学校やサービスのルールに従ってAIを使ったことと範囲を示そう。公開しない発表も選べるし、許可なしで公開しないよ。"
+        text: "はい、そこだけはぜひ。学校やサービスのルールに従って、AIを使ったことと範囲を示しましょう。公開しない発表も選べますし、許可なしで公開はしません。"
         waitFor: advance
     - goto: practice
   practice:
@@ -119,42 +119,42 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。別タブで基準作品か、ここまでの自分の作品の複製を開こう。まず変更する機能を一つ決める。"
+        text: "ここにある星の数を5にするブロックは見本です。別タブで、基準作品か、ここまでの自分の作品の複製を開いてください。まず、変更する機能を一つ決めましょう。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-02
-        text: "例は「星を増やす」「得点表示を変える」「終了時の表示を追加する」。どんな状態なら完成か、変えない部分は何かを書こう。"
+        text: "例えば「星を増やす」「得点表示を変える」「終了時の表示を追加する」です。どんな状態なら完成か、変えない部分は何かも書いてください。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-03
-        text: "共通の実AI導入ガイドとこの単元の実AI手順で、作った指示をAIに送ろう。固定された変更案や自分で編集したものを選んでもいいよ。"
+        text: "共通の実AI導入ガイドとこの単元の実AI手順で、作った指示をAIに送りましょう。固定された変更案や、自分で編集したものを選んでもかまいません。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-04
-        text: "変更前と変更後を比べて、意図しない変更がないか確認。実行して期待した結果を検証する。"
+        text: "変える前と後を比べて、よけいな変更なし。動かして、思ったとおりになるかも確かめたよ。もう体が覚えてるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-05
-        text: "うまく動かないときは、観察した事実を記録して小さく修正する。戻す必要があるなら、第11単元の安全な復元方法を使おう。"
+        text: "すっかり身についていますね。うまく動かないときは、観察した事実を記録して、小さく修正します。戻す必要があるなら、第11単元の安全な復元方法を使ってください。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-06
-        text: "採用の理由とテスト結果をまとめる。保存・コミットは自分で必要な範囲を判断して行い、履歴または固定版を証拠にする。"
+        text: "採用の理由とテスト結果をまとめてください。保存・コミットは自分で必要な範囲を判断して行い、履歴または固定版を証拠にします。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-07
-        text: "発表は、目的と仕様、変更差分、動作結果、失敗と改善、判断の理由、素材とAI使用の情報の順でまとめてみよう。"
+        text: "発表は、目的と仕様、変更差分、動作結果、失敗と改善、判断の理由、素材とAI使用の情報の順にまとめましょう。この順番には深い訳がありまして……長くなるので、やめておきますね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-08
-        text: "素材と個人情報、共有先と許可を確認したらおしまい。公開しないなら「公開未実施」として完成にできるよ。"
+        text: "素材と個人情報、誰に見せるかと許可、全部見た！ 公開しないなら「公開未実施」で完成にしていいんだね。よし、打ち上げだ！"
         waitFor: advance
     - goto: more
   more:
@@ -167,27 +167,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-01
-        text: "質問。提出した作品がきれいでも、テストしたか説明できないときに、学習のすべてが評価できるかな？"
+        text: "打ち上げの前に、質問です。提出した作品がきれいでも、テストしたか説明できないとき、学習のすべてを評価できるでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-02
-        text: "できないね。仕様・変更・検証・判断を説明してもらうと、どう学んだかが分かる。"
+        text: "できない。仕様・変更・検証・判断を話してもらわないと、どう学んだか分からないもん。ケーキだって、見た目じゃ味は分かんないよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-03
-        text: "AIを使わず固定案を評価した人も、自分の予想や観察を根拠に説明していいんだね。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: more-04
-        text: "次は紙芝居の台本をDSLで書く講座や、JavaScriptで独自の拡張を作る講座にも進めるよ。Git、デバッグ、テストプレイも復習してね。"
+        text: "名言ですね！ AIを使わず固定案を評価した場合も、自分の予想や観察を根拠に説明して大丈夫ですよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: more-04
+        text: "次は、紙芝居の台本をDSLで書く講座や、JavaScriptで独自の拡張を作る講座にも進めます。Git、デバッグ、テストプレイの復習もおすすめです。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: more-05
-        text: "AIは心強い相棒だけど、何を作ってどう確かめたか、そして採用するかは自分で決めていこう！"
+        text: "勉強は嫌いだけど、気になるから行っちゃおうかな。AIは頼れる相棒。でも、何を作るか、どう確かめるか、採用するかは、ぼくが決める！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

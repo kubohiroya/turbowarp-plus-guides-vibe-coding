@@ -16,29 +16,29 @@ figures:
       en: Add difficulty and end screen separately
 lines:
   motivation-01:
-    ja: AIに「制限時間と難易度と終了画面をまとめてつくって」とお願いしてみたよ。
-    en: I asked the AI, "Make a time limit, difficulty levels and an end screen, all together."
+    ja: AIに「制限時間と難易度と終了画面をまとめてつくって」ってお願いしたよ。一回で済ませたかったから。
+    en: I asked the AI, "Make a time limit, difficulty levels and an end screen, all together." I wanted to get it done in one go.
   motivation-02:
-    ja: おもちゃ箱をひっくり返したみたい！ 固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わったね。時間切れ後に移動できるのはどの変更が原因かな？
-    en: It's like tipping out a whole toy box! In the fixed example of a big change, the timer, movement, score, difficulty and display all changed at once. Which change lets you move after time is up?
+    ja: おもちゃ箱をひっくり返したようになりましたね……。固定の大変更例では、タイマー、移動、得点、難易度、表示が一度に変わりました。時間切れ後に移動できるのは、どの変更が原因でしょうか？
+    en: It looks like someone tipped out a whole toy box... In the fixed example of a big change, the timer, movement, score, difficulty and display all changed at once. Which change lets you move after time is up?
   motivation-03:
-    ja: 何が原因か追うのが難しい。先に小さな変更を確かめてから次に進むには、どう分ければいい？
-    en: It's hard to trace the cause. How should I split it so that I can check a small change first and then go on?
+    ja: ごちゃごちゃで分かんないよ！ 小さく確かめながら進めるには、どう分ければいいの？
+    en: It's such a mess, I can't tell! How do I split it so I can check as I go?
   feature-01:
-    ja: 作業を管理する小さな課題をIssueと呼ぶよ。今やる理由と対象、完成の確認条件を書くんだ。
-    en: A small task used to manage work is called an Issue. In it, you write why to do it now, what it covers, and how to check that it's done.
+    ja: 作業を管理する小さな課題を、Issueと呼びます。今やる理由と対象、完成の確認条件を書いてください。
+    en: A small task used to manage work is called an Issue. In it, please write why to do it now, what it covers, and how to check that it is done.
   feature-02:
-    ja: まず残り時間を表示してプレイ中に減らし、0でカウントを止める。次に時間切れで終了状態に切り替える。最後に難易度と終了画面を別々に追加する。
+    ja: まず残り時間を表示してプレイ中に減らし、0でカウントを止めます。次に時間切れで終了状態に切り替える。最後に、難易度と終了画面を別々に追加します。
     en:
-      - 'First, '
+      - "First, "
       - span:
           text: show the time left
           style: keyword
-      - ', count it down while playing, and stop counting at 0. Next, '
+      - ", count it down while playing, and stop counting at 0. Next, "
       - span:
           text: switch to the ended state
           style: keyword
-      - ' when time runs out. Finally, add the difficulty and the end screen '
+      - " when time runs out. Finally, add the difficulty and the end screen "
       - span:
           text: separately
           style: keyword
@@ -51,26 +51,26 @@ lines:
         ja: 大きな仕事を小さく分けよう
         en: Split a big job into small ones
   feature-03:
-    ja: 次の課題が先の課題を必要とするときは依存関係があるよ。難易度は時間、終了画面は終了状態を使うものね。
-    en: When the next task needs an earlier one, there's a dependency. The difficulty uses the time, and the end screen uses the ended state.
+    ja: なんでその順番？ ぼく、終了画面から作りたいなあ。
+    en: Why that order? I want to make the end screen first.
   feature-04:
-    ja: 変更を試して問題なければ採用し、記録して次に進む。履歴を残す方法はGit講座で詳しく学べるよ。
-    en: Try each change. If there's no problem, accept it, record it, and go on. The Git course covers keeping a history in detail.
+    ja: 終了画面は終了状態を、難易度は時間を使うからです。先の課題が必要になるこの関係を、依存関係といいます。変更は一つずつ試し、問題なければ採用して記録しましょう。履歴の残し方はGit講座で学べますよ。
+    en: The end screen uses the ended state, and the difficulty uses the time. When a task needs an earlier one like this, it is called a dependency. Please try each change, and if there is no problem, accept it and record it. The Git course covers keeping a history.
   feature-05:
-    ja: ついでに素材を変えるような無関係な掃除は、今回のIssueには入れないようにするね。
-    en: And unrelated tidying up, like changing the assets while we're at it, doesn't go into this Issue.
+    ja: カレーも、ごはんを先に炊かないと食べられないもんね。ついでに素材も変えたいけど……それは今回のIssueには入れない。がまん。
+    en: Right, you can't eat curry if you don't cook the rice first. I'd like to change the assets while we're at it, but... that doesn't go into this Issue. I'll hold back.
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。手元のメモに4つの要望を書いて、先に必要なことから矢印でつなごう。課題ごとに完成条件も1つずつ書いてみて。
-    en: The block here that sets the number of stars to 5 is just a sample. On your own notes, write the four requests, and connect them with arrows starting from what's needed first. Write one condition for "done" for each task as well.
+    ja: ここにある星の数を5にするブロックは見本です。手元のメモに4つの要望を書いて、先に必要なことから矢印でつないでください。課題ごとに、完成条件も1つずつ書いてみましょう。
+    en: The block here that sets the number of stars to 5 is just a sample. In your own notes, please write the four requests, and connect them with arrows starting from what is needed first. Write one condition for "done" for each task as well.
   practice-02:
-    ja: じゃあ最初のIssue。「残り20秒を表示し、プレイ中は減らして0で止める」。時間切れでの終了状態や追加の入力停止は次の課題。既存のクリア判定・移動・得点・素材を維持だね。
-    en: 'So here''s the first Issue: "Show 20 seconds left, count down while playing, and stop at 0." The ended state and stopping input when time is up come in the next task. Keep the existing clear check, movement, score and assets.'
+    ja: 最初のIssueは「残り20秒を表示し、プレイ中は減らして0で止める」。時間切れで終わらせたり、動けなくしたりするのは次。クリア判定・移動・得点・素材は今のまま。小さくて楽！
+    en: 'The first Issue is: "Show 20 seconds left, count down while playing, and stop at 0." Ending the game and stopping input when time is up come next. The clear check, movement, score and assets stay as they are. Small and easy!'
   practice-03:
-    ja: この依頼だけを作ってみよう。「変更したスクリプト、20秒で始まり0未満にならないこと、既存のクリア判定・操作が変化しないことの確認結果を示して」。
-    en: Write the request for just this one. "Show the scripts you changed, and your results from checking that it starts at 20 seconds, never goes below 0, and that the existing clear check and controls don't change."
+    ja: では、この依頼だけを作りましょう。「変更したスクリプト、20秒で始まり0未満にならないこと、既存のクリア判定・操作が変化しないことの確認結果を示して」と書いてください。
+    en: "Then let us write the request for just this one. Please write: \"Show the scripts you changed, and your results from checking that it starts at 20 seconds, never goes below 0, and that the existing clear check and controls don't change.\""
   practice-04:
-    ja: base.sb3と中間版timer-only.sb3を比べよう。追加するのはステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだね。
-    en: Compare base.sb3 with timer-only.sb3, the version in between. The only addition is showing and counting the time on the stage. The blocks of the player and the stars are the same.
+    ja: base.sb3と、中間版のtimer-only.sb3を比べたよ。増えたのは、ステージの時間表示・カウント処理だけ。プレイヤーと星のブロックは同じだ。
+    en: I compared base.sb3 with timer-only.sb3, the version in between. The only addition is showing and counting the time on the stage. The blocks of the player and the stars are the same.
     figure:
       alt:
         ja: timer-only.sb3 のステージの台本。上の緑の旗の台本では「残り時間を20にする」と「タイマー開始を送る」、下の「タイマー開始を受け取ったとき」の台本では帽子が赤い枠で囲まれています。下の台本は1秒ごとに残り時間を1減らします。
@@ -79,8 +79,8 @@ lines:
         ja: timer-only で増えたステージの処理（赤い枠：残り時間を20に・タイマー開始を送る・受け取る台本）
         en: 'What timer-only adds to the stage (red frames: set time left to 20, broadcast start timer, and the script that receives it)'
   practice-05:
-    ja: timer-only.sb3で緑の旗を押し、星を残して20から0秒まで減ることを確認。もう少し待っても0のまま。0秒でもまだプレイ中で、移動と得点は続くよ。
-    en: Click the green flag in timer-only.sb3, leave some stars, and check that it goes from 20 down to 0. Wait a little longer, and it stays at 0. Even at 0 seconds you're still playing, and you can keep moving and scoring.
+    ja: timer-only.sb3で緑の旗を押し、星を残して、20から0秒まで減ることを確認してください。もう少し待っても0のままです。0秒でもまだプレイ中で、移動と得点は続きますよ。
+    en: Please click the green flag in timer-only.sb3, leave some stars, and check that it goes from 20 down to 0. Wait a little longer, and it stays at 0. Even at 0 seconds you are still playing, and you can keep moving and scoring.
     figure:
       alt:
         ja: 左は残り時間が0になった直後で、状態はプレイ中、得点は0。右はその後で星を一つ取り、残り時間0のまま、得点が1になっている。
@@ -89,8 +89,8 @@ lines:
         ja: timer-only.sb3：0秒になっても「プレイ中」で、得点も増える
         en: 'timer-only.sb3: even at 0 seconds the state is "playing", and the score goes up'
   practice-05a:
-    ja: 次に星を全部集めよう。base.sb3と同じようにクリアになり、矢印キーを押しても動かない。時間以外に変更がないことも確認できたね。
-    en: Next, collect all the stars. It clears just like base.sb3, and the arrow keys don't move you any more. That shows nothing changed except the time.
+    ja: 今度は星を全部集めたよ。base.sb3と同じでクリアになって、矢印キーを押しても動かない。変わったのは時間だけだね。
+    en: Now I got all the stars. It clears just like base.sb3, and the arrow keys don't move me any more. Only the time changed.
     figure:
       alt:
         ja: 左は星を全部集めた直後で、状態はクリア、得点は5。右は続けて右矢印を3回押した後で、x座標は変わらない。
@@ -99,8 +99,8 @@ lines:
         ja: 全部集めると「クリア」。その後は矢印キーで動かない
         en: Collect them all and the game is "cleared". After that, the arrow keys don't move you
   practice-05b:
-    ja: 一方、誤例timer-bad-end.sb3は状態による移動・加点の制御まで外しているよ。クリア後も動いてしまうから、時間だけの小変更とは言えない。
-    en: The bad example, timer-bad-end.sb3, also removes the check of the state for moving and scoring. You can still move after clearing, so you can't call it a small change to the time only.
+    ja: 一方、誤例timer-bad-end.sb3は、状態による移動・加点の制御まで外しています。クリア後も動いてしまうので、時間だけの小変更とは言えません。
+    en: The bad example, timer-bad-end.sb3, also removes the check of the state for moving and scoring. You can still move after clearing, so it cannot be called a small change to the time only.
     figure:
       alt:
         ja: timer-bad-end.sb3 のプレイヤーの、右向き矢印キーの台本。「もし演出中＝0なら x座標を5ずつ変える」の「もし」が赤い枠で囲まれています。正常版にある「状態＝プレイ中」の条件がありません。
@@ -109,14 +109,14 @@ lines:
         ja: 誤例の移動の条件は「演出中＝0」だけ（赤い枠）。状態を見ていない
         en: In the bad example, the only condition for moving is "busy = 0" (red frame). It doesn't look at the state
   practice-06:
-    ja: 実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順へ。最初のIssueだけを頼もう。実行できなければ固定の観察例を使い、実測欄は未実施にしてね。
-    en: With a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit. Ask for only the first Issue. If you can't run it, use the fixed observations, and mark the measurements as not done.
+    ja: 実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順へどうぞ。頼むのは、最初のIssueだけです。実行できなければ固定の観察例を使い、実測欄は未実施にしてくださいね。
+    en: With a real AI, please go to the shared real-AI setup guide and the real-AI steps for each unit. Ask for only the first Issue. If you cannot run it, use the fixed observations, and mark the measurements as not done.
   more-01:
-    ja: Issueはたくさん書けばよいのかな？　先に実行できる独立な変更と、順番が必要な変更を考えてみよう。
-    en: Is it better to write lots of Issues? Think about which changes can be done independently first, and which need an order.
+    ja: じゃあ、Issueはいっぱい書いたほうがいいの？ たくさん書くのはやだなあ。
+    en: So is it better to write lots of Issues? I don't want to write lots.
   more-02:
-    ja: 数は重要じゃない。例えば終了画面の表示は終了状態が必要。説明文の誤字を直すだけなら本体と独立して扱えるね。
-    en: The number isn't important. For example, showing an end screen needs the ended state. But just fixing a typo in the description can be handled apart from the game itself.
+    ja: 数は重要ではありませんよ。独立してできる変更か、順番が必要な変更かを考えましょう。例えば終了画面の表示は終了状態が必要ですが、説明文の誤字を直すだけなら本体と独立して扱えます。
+    en: The number is not important. Think about which changes can be done independently, and which need an order. For example, showing an end screen needs the ended state, but just fixing a typo in the description can be handled apart from the game itself.
   more-03:
-    ja: この順で試して、各課題の結果を記録しよう。小さな変更でも、動作を確かめずに完了にしないのが大切だね。
-    en: Let's try them in this order and record the result of each task. Even for a small change, it's important not to call it done without checking how it behaves.
+    ja: ほっとした。じゃあ、この順で試して結果を書くね。小さくても、動かさずに「できた」って言わない。味見しないで出すのと同じだもん。
+    en: What a relief. I'll try them in this order and write down the results. Even if it's small, I won't say "done" without running it. That's like serving food you haven't tasted.

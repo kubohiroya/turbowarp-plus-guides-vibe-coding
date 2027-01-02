@@ -17,28 +17,28 @@ figures:
 lines:
   motivation-01:
     ja: 星を集めたいけど、右に動くのがちょっと遅い。AIに「速くして！」ってお願いしようかな。……ついでに、ぼくの朝の支度も速くしてもらえないかな。
-    en: I want to collect stars, but moving right is a bit slow. Should I ask the AI, "Make it faster!"? …Maybe it could speed up my mornings, too.
+    en: I want to collect stars, but moving right is a bit slow. Should I ask the AI, "Make it faster!"? ...Maybe it could speed up my mornings, too.
   motivation-02:
-    ja: 右と左、どっちを速くしたい？ どれくらい速くするの？
-    en: Which should be faster, right or left? And how much faster?
+    ja: 右と左、どちらを速くしたいですか？ それから、どれくらい速くしますか？
+    en: Which would you like to be faster, right or left? And how much faster?
   motivation-03:
-    ja: 右矢印を1回押したとき、5歩のところを8歩にしたい。左や星のルールはそのままでいいよ。
-    en: When I press the right arrow once, I want 8 steps instead of 5. Left and the star rules can stay as they are.
+    ja: 右矢印を1回押したとき、5歩を8歩にしたい。左とか星のルールは、そのままでいいや。
+    en: When I press the right arrow once, I want 8 steps, not 5. Left and the star rules can stay as they are.
   motivation-04:
-    ja: それなら、どんな結果を予想する？ x座標が何歩変わるか考えてみよう。
-    en: Then what result do you predict? Think about how many steps the x position will change.
+    ja: とても具体的になりましたね。では、どんな結果を予想しますか？ x座標が何歩変わるか、考えてみてください。
+    en: That is very specific now. So what result do you predict? Please think about how many steps the x position will change.
   feature-01:
-    ja: 「速くして」だけだとAIがゲーム全体を速くするかもしれない。目的と、変更する部分を具体的に伝えよう。
+    ja: 「速くして」だけだと、AIがゲーム全体を速くするかもしれません。目的と、変更する部分を具体的に伝えましょう。
     en:
-      - 'If you only say "make it faster", the AI might speed up the whole game. Say your '
+      - 'If you only say "make it faster", the AI might speed up the whole game. Please say your '
       - span:
           text: purpose
           style: keyword
-      - ' and '
+      - " and "
       - span:
           text: which part to change
           style: keyword
-      - ' specifically.'
+      - " specifically."
     figure:
       alt:
         ja: バイブコーディング：AIにお願いしてみよう：目的：速くしたい、対象：星の移動だけ、変更範囲：他の動きは維持
@@ -47,23 +47,23 @@ lines:
         ja: AIにお願いしてみよう
         en: Let's ask the AI
   feature-02:
-    ja: 変更しない部分も伝えれば、見るところが分かるね。星の数や時間、得点のルールもそのままって言うよ。
-    en: If I also say what not to change, I know where to look. I'll say to keep the number of stars, the time and the scoring rules as they are.
+    ja: ラーメンの注文だ！「麺かため、あとはふつう」みたいに、星の数や時間、得点のルールはそのままって言えばいいんだね。
+    en: It's like ordering ramen! "Firm noodles, the rest as usual." So I say to keep the number of stars, the time and the scoring rules as they are.
   feature-03:
-    ja: AIに指示した言葉、AIの説明、実際に変更されたファイルは別のものだよ。説明だけでは確認にならないね。
-    en: What you told the AI, how the AI explains it, and the files that actually changed are three different things. An explanation alone isn't a check.
+    ja: まさにそうです。念のためですが、AIに指示した言葉、AIの説明、実際に変更されたファイルは、別のものです。説明だけでは確認になりません。
+    en: Just like that. Please note that what you told the AI, how the AI explains it, and the files that actually changed are three different things. An explanation alone is not a check.
   feature-04:
-    ja: AIの画面を開くだけで、今編集中の作品ファイルがAIに届くわけでもないんだね。
-    en: And just opening the AI's screen doesn't send it the project file I'm editing, either.
+    ja: AIの画面を開いたら、今いじってる作品も勝手に届くんじゃないの？
+    en: Doesn't the project I'm editing go to the AI by itself when I open the AI's screen?
   feature-05:
-    ja: そう。使うにはサービスの条件や、ファイルへの許可されたアクセスを確認する。今回は固定された模擬AIの対話を使おう。
-    en: Right. To use one, you check the terms of the service and which files it's allowed to access. This time, let's use a fixed conversation with a mock AI.
+    ja: いいえ、届きません。使うには、サービスの条件や、ファイルへの許可されたアクセスを確認します。今回は、固定された模擬AIの対話を使いましょう。
+    en: No, it does not. To use one, you check the terms of the service and which files it is allowed to access. This time, let us use a fixed conversation with a mock AI.
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。別に開いた練習作品Aを使おう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見てね。開始位置を揃え、右矢印を1回押して前後のx座標を記録しよう。
-    en: The block here that sets the number of stars to 5 is just a sample. Use practice project A, opened separately. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit. Start from the same position, press the right arrow once, and record the x position before and after.
+    ja: ここにある星の数を5にするブロックは見本です。別に開いた練習作品Aを使ってください。実AIなら、共通の実AI導入ガイドと各単元の実AI手順を見てくださいね。開始位置を揃え、右矢印を1回押して、前後のx座標を記録しましょう。
+    en: The block here that sets the number of stars to 5 is just a sample. Please use practice project A, opened separately. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit. Start from the same position, press the right arrow once, and record the x position before and after.
   practice-02:
-    ja: Aの予想値は5歩。左・上下の移動、星の個数、時間のルールも確かめてメモするよ。
-    en: I predict 5 steps for A. I'll also check left, up and down, the number of stars and the time rules, and note them.
+    ja: Aの予想は5歩。左と上下の移動、星の数、時間のルールも見るの？ 多いなあ……メモしたよ。
+    en: I predict 5 steps for A. Left, up and down, the number of stars and the time rules, too? That's a lot... OK, noted.
     figure:
       alt:
         ja: 左は開始直後で、プレイヤーのx座標は-210。右は右矢印を1回押した後で、-205。
@@ -72,14 +72,14 @@ lines:
         ja: Aで右矢印を1回：x座標は-210から-205へ、5進む
         en: 'Pressing the right arrow once in A: the x position goes from -210 to -205, 5 steps'
   practice-03:
-    ja: 指示例は「右矢印1回の移動を5歩から8歩に。左・上下、星の数、時間、得点はそのまま。変更箇所と確認方法を教えて」。
-    en: 'A sample request: "Change the distance for one press of the right arrow from 5 steps to 8. Keep left, up and down, the number of stars, the time and the score as they are. Tell me what you changed and how to check it."'
+    ja: 指示例は「右矢印1回の移動を5歩から8歩に。左・上下、星の数、時間、得点はそのまま。変更箇所と確認方法を教えて」です。
+    en: 'A sample request is: "Change the distance for one press of the right arrow from 5 steps to 8. Keep left, up and down, the number of stars, the time and the score as they are. Tell me what you changed and how to check it."'
   practice-04:
-    ja: 模擬AIの回答は「右のスクリプトだけを変更しました」。Bを開いて同じ位置、同じ入力で測定するね。
-    en: The mock AI's answer is, "I changed only the script for right." I'll open B and measure it from the same position with the same input.
+    ja: 模擬AIは「右のスクリプトだけを変更しました」って言ってる。Bを開いて、同じ位置、同じ入力で測るね。
+    en: The mock AI says, "I changed only the script for right." I'll open B and measure it from the same position with the same input.
   practice-05:
-    ja: Bの右のx座標の変化は8？ 左・上下などほかの動きやルールもAと比較し、コードの変化と照らし合わせよう。
-    en: Does the x position change by 8 when you press right in B? Compare left, up, down and the other movements and rules with A too, and match them with the changes in the code.
+    ja: Bの右のx座標の変化は8でしょうか？ 左・上下など、ほかの動きやルールもAと比較し、コードの変化と照らし合わせてください。
+    en: Does the x position change by 8 when you press right in B? Please compare left, up, down and the other movements and rules with A too, and match them with the changes in the code.
     figure:
       alt:
         ja: 練習作品Bのプレイヤーの台本。上は右向き矢印キーの台本で「x座標を8ずつ変える」が赤い枠で囲まれています。下の左向き矢印キーの台本は-5のままです。
@@ -88,8 +88,8 @@ lines:
         ja: Bで変わったのは右の台本の「x座標を8ずつ変える」だけ（赤い枠）
         en: The only thing that changed in B is "change x by 8" in the script for right (red frame)
   practice-06:
-    ja: 今度は別の固定変更案Cを開くよ。右だけ変わったか、それ以外の変更もあるかを見て、記録するね。
-    en: Now I'll open C, another fixed change. I'll see whether only right changed or something else did too, and write it down.
+    ja: 今度は、別の固定変更案Cを開くよ。変わったのは右だけかな？ こっそり他も変えてないか、見張って書いとく。
+    en: Now I'll open C, another fixed change. Did only right change? I'll watch for anything else it changed on the quiet, and write it down.
     figure:
       alt:
         ja: 固定変更案Cのプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。頼んでいない左の変更も入っています。
@@ -98,8 +98,8 @@ lines:
         ja: Cは左の移動も変わっている（赤い枠：8と-8）
         en: 'In C, moving left has changed too (red frames: 8 and -8)'
   practice-07:
-    ja: AIがどの案を良いと言っても、意図しない変更が残っていたら採用しない。BとCの結果を根拠と一緒に説明しよう。
-    en: Whichever one the AI says is good, don't accept it if there are changes you didn't intend. Explain the results for B and C, with your evidence.
+    ja: AIがどの案を良いと言っても、意図しない変更が残っていたら採用しません。BとCの結果を、根拠と一緒に説明してみてください。
+    en: Whichever one the AI says is good, do not accept it if there are changes you did not intend. Please explain the results for B and C, with your evidence.
     figure:
       alt:
         ja: 開始位置-210から左矢印を1回押した後のx座標。Bは-215で、変更前と同じ5歩。Cは-218で、頼んでいない8歩になっている。
@@ -108,17 +108,17 @@ lines:
         ja: 左矢印を1回押した結果：Bは5のまま、Cは8に変わっている
         en: 'The result of pressing the left arrow once: B still moves 5, but C now moves 8'
   more-01:
-    ja: 「もっと速く」と「右矢印1回を5歩から8歩。左などは変えない」。どちらならテストしやすい？ なぜ？
-    en: '"Much faster" or "one press of the right arrow from 5 steps to 8, don''t change left or anything else". Which is easier to test? Why?'
+    ja: 「もっと速く」と「右矢印1回を5歩から8歩。左などは変えない」。どちらがテストしやすいでしょうか？ それは、なぜですか？
+    en: "\"Much faster\" or \"one press of the right arrow from 5 steps to 8, don't change left or anything else\". Which is easier to test? And why?"
   more-02:
-    ja: 後の指示。変わるところと変わらないところが分かって、合格の条件をテストできるからだね。
-    en: The second one. It says what changes and what doesn't, so I can test whether it passes.
+    ja: 後のほう。変わるところと変わらないところが決まってるから、合格かどうかすぐ分かる。「もっと」だと、終わりがないもん。
+    en: The second one. It says what changes and what doesn't, so I can tell right away whether it passes. "Much faster" never ends.
   more-03:
-    ja: 別の変更をするときも、何を変えるか、何を守るか、どう確認するかを書ける？
-    en: For a different change, can you also write what to change, what to keep, and how to check it?
+    ja: 見事な説明です！ 別の変更をするときも、何を変えるか、何を守るか、どう確認するかを書けそうですか？
+    en: That is a splendid explanation! For a different change, could you also write what to change, what to keep, and how to check it?
   more-04:
-    ja: 「星の間隔を60から50にして、個数を5のままに。実行して距離を測る」と依頼してみたい！
-    en: I'd like to ask, "Change the spacing between the stars from 60 to 50 and keep 5 stars. Run it and measure the distance."!
+    ja: 「星の間隔を60から50にして、個数を5のままに。実行して距離を測る」。どう？ 短くてちゃんとしてるでしょ！
+    en: "\"Change the spacing between the stars from 60 to 50 and keep 5 stars. Run it and measure the distance.\" How's that? Short, and it's all there!"
   more-05:
-    ja: 実AIが使えない場合も同じ観察ができるよ。実測しなかったときは固定資料による比較と明示して、実施済みと混ぜないでね。
-    en: You can observe the same things even if you can't use a real AI. If you didn't measure, say that you compared the fixed materials, and don't mix that with things you did.
+    ja: 実AIが使えない場合も、同じ観察ができますよ。実測しなかったときは固定資料による比較と明示して、実施済みと混ぜないでくださいね。
+    en: You can observe the same things even if you cannot use a real AI. If you did not measure, please say that you compared the fixed materials, and do not mix that with things you did.

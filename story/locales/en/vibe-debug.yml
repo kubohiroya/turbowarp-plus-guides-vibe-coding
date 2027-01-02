@@ -17,36 +17,36 @@ figures:
 lines:
   debug-motivation-01:
     ja: おかしいな。星を1個取っただけなのに2点になった！ ぼくの指が二回取ったのかな……そんなわけないか。
-    en: That's odd. I got just one star, and it gave me 2 points! Did my finger take it twice? …No, that can't be it.
+    en: That's odd. I got just one star, and it gave me 2 points! Did my finger take it twice? ...No, that can't be it.
   debug-motivation-02:
-    ja: AIに「バグを直して」とだけ頼んだら、どう直すか分かるかな？
-    en: If we just tell the AI, "Fix the bug," will it know how to fix it?
+    ja: 不具合の気配がしますね。AIに「バグを直して」とだけ頼んだら、どう直すか分かるでしょうか？
+    en: I sense a bug. If you just tell the AI, "Fix the bug," will it know how to fix it?
   debug-motivation-03:
-    ja: バグの症状しか伝えていないね。期待する動作と、再現する手順も必要だと思う。
-    en: That doesn't even say what goes wrong. I think it also needs the behavior we expect and the steps to reproduce it.
+    ja: 短くて楽だけど……お医者さんに「治して」だけ言うのと同じか。ほんとはどうなってほしいかと、どうやったらそうなるかも言わなきゃ。
+    en: It's short and easy, but... it's like only telling a doctor, "Make me well." I also have to say what should happen and how to make it happen again.
   debug-motivation-04:
-    ja: 星をもう1個取ったら、何点になるはず？ 今の異常版ではどうなると予想する？
-    en: If you get one more star, how many points should you have? And what do you predict will happen in this buggy version?
+    ja: まさにそうです。では、星をもう1個取ったら、何点になるはずですか？ 今の異常版ではどうなると予想しますか？
+    en: Exactly. So if you get one more star, how many points should you have? And what do you predict will happen in this buggy version?
   debug-feature-01:
-    ja: 症状は起きた現象。期待は本来の動き。再現手順は同じ現象を起こす操作だよ。原因の仮説は、その現象がなぜ起きるかの予想。
+    ja: 症状は起きた現象、期待は本来の動き、再現手順は同じ現象を起こす操作です。原因の仮説は、その現象がなぜ起きるかの予想です。
     en:
-      - 'The '
+      - "The "
       - span:
           text: symptom
           style: keyword
-      - ' is what happened. The '
+      - " is what happened. The "
       - span:
           text: expected behavior
           style: keyword
-      - ' is what should happen. The '
+      - " is what should happen. The "
       - span:
           text: steps to reproduce
           style: keyword
-      - ' make the same thing happen again. The '
+      - " make the same thing happen again. The "
       - span:
           text: suspected cause
           style: keyword
-      - ' is your guess at why it happens.'
+      - " is your guess at why it happens."
     figure:
       alt:
         ja: AIと一緒にバグを直そう：症状・期待：違いを言葉に、再現手順：同じ現象を起こす、原因の仮説：証拠で検証
@@ -55,23 +55,23 @@ lines:
         ja: AIと一緒にバグを直そう
         en: Fix a bug together with the AI
   debug-feature-02:
-    ja: 星1個で2点、というのは症状。加点処理が複数回実行されたかもしれないね。
-    en: '"One star gives 2 points" is the symptom. Maybe the scoring ran more than once.'
+    ja: 「星1個で2点」が症状。点を足すところが、二回とか動いちゃってるのかも？
+    en: '"One star gives 2 points" is the symptom. Maybe the scoring part runs twice or so?'
   debug-feature-03:
-    ja: でも仮説は証拠で確かめよう。得点を変更するブロックや、関係するイベントを調べる。
-    en: But check a guess with evidence. Look for the blocks that change the score, and the events connected to them.
+    ja: よい仮説ですね！ ただ、仮説は証拠で確かめましょう。得点を変更するブロックや、関係するイベントを調べてください。
+    en: That is a good guess! However, please check a guess with evidence. Look for the blocks that change the score, and the events connected to them.
   debug-feature-04:
-    ja: 移動速度を変える案があっても、得点と関係が分からなければ採用しないよ。
-    en: If someone suggests changing the movement speed, I won't accept it unless it's clear what it has to do with the score.
+    ja: AIが「移動速度を変えましょう」って言ってきたよ。得点と関係あるの？ 分かんないなら、採用しない。
+    en: The AI says, "Let's change the movement speed." What's that got to do with the score? If I can't tell, I won't accept it.
   debug-feature-05:
-    ja: 原因の範囲が絞れたら、必要な部分だけを修正する。直ったように見えても同じテストをやり直すんだ。
-    en: Once you've narrowed down the cause, fix only the part that needs it. Even if it looks fixed, run the same tests again.
+    ja: 賢明です。原因の範囲が絞れたら、必要な部分だけを修正します。念のため、直ったように見えても、同じテストをやり直してくださいね。
+    en: That is wise. Once you have narrowed down the cause, fix only the part that needs it. To be safe, even if it looks fixed, please run the same tests again.
   debug-practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。別タブの二重加点版で開始得点を確認し、星を1個取得。実測値と期待値を書き、同じ条件でもう一度試そう。
-    en: The block here that sets the number of stars to 5 is just a sample. In another tab, open the version that scores twice, check the starting score, and get one star. Write down the measured and expected values, and try again under the same conditions.
+    ja: ここにある星の数を5にするブロックは見本です。別タブの二重加点版で開始得点を確認し、星を1個取ってください。実測値と期待値を書き、同じ条件でもう一度試しましょう。
+    en: The block here that sets the number of stars to 5 is just a sample. In another tab, please open the version that scores twice, check the starting score, and get one star. Write down the measured and expected values, and try again under the same conditions.
   debug-practice-02:
-    ja: 次は得点変数を操作しているスクリプトを見よう。1回の取得で何回加点処理が走るか考え、正常版のコードと比較するよ。
-    en: Next, look at the scripts that use the score variable. I'll work out how many times the scoring runs for one star, and compare it with the code of the good version.
+    ja: 次は、得点変数を操作しているスクリプトを見てください。1回の取得で何回加点処理が走るか考え、正常版のコードと比較しましょう。
+    en: Next, please look at the scripts that use the score variable. Work out how many times the scoring runs for one star, and compare it with the code of the good version.
     figure:
       alt:
         ja: 二重加点版の星1の台本。ずっと繰り返す中の「もし」で、取得済みを1にした後に「得点を1ずつ変える」が二回続き、その二つが赤い枠で囲まれています。正常版では一回だけです。
@@ -80,8 +80,8 @@ lines:
         ja: 二重加点版の星1。得点を変えるブロックが二つ（赤い枠）
         en: Star 1 in the version that scores twice. There are two blocks that change the score (red frames)
   debug-practice-03:
-    ja: 「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」と指示を作ったよ。
-    en: 'Here''s my request: "One star takes the score from 0 to 2. I expect 1. Find out whether the scoring runs more than once for the same star, and suggest the smallest fix."'
+    ja: AIには、こう言うよ。「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」。
+    en: "Here's what I'll tell the AI: \"One star takes the score from 0 to 2. I expect 1. Find out whether the scoring runs more than once for the same star, and suggest the smallest fix.\""
     figure:
       alt:
         ja: 左は開始直後で、得点0、星は五つ。右は星を一つ取った後で、星は四つなのに得点は2。
@@ -90,14 +90,14 @@ lines:
         ja: 二重加点版：星1個で、0点から2点になる
         en: 'The version that scores twice: one star takes the score from 0 to 2'
   debug-practice-04:
-    ja: 星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試そう。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で実AIに頼んでね。
-    en: Keep the number of stars, the spacing, the movement and the time limit, and try the same steps after the fix. Compare the fixed examples, or ask a real AI with the shared real-AI setup guide and the real-AI steps for each unit.
+    ja: 星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試してください。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で、実AIに頼みましょう。
+    en: Please keep the number of stars, the spacing, the movement and the time limit, and try the same steps after the fix. Compare the fixed examples, or ask a real AI with the shared real-AI setup guide and the real-AI steps for each unit.
   debug-practice-05:
-    ja: 無関係な速度変更を含む案は不採用。加点処理の重複に対応する案の差分と理由を見比べるね。
-    en: I won't accept a change that includes an unrelated change of speed. I'll compare the differences and the reason for the one that deals with the double scoring.
+    ja: 関係ない速度まで変える案は、いらない。点を二重に足すのを直す案だけ、差分と理由を見るね。見るのが少ないほうが楽だし。
+    en: I don't want the one that changes the speed as well. I'll only look at the differences and the reason for the one that fixes the double scoring. Less to read, too.
   debug-practice-06:
-    ja: 修正版で同じ手順をもう一度。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてね。
-    en: Go through the same steps again in the fixed version. Check that one star gives 1 point, that nothing is added after 0 seconds, that a restart resets everything, and that moving works as before.
+    ja: 修正版で、同じ手順をもう一度お願いします。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてください。
+    en: Please go through the same steps again in the fixed version. Check that one star gives 1 point, that nothing is added after 0 seconds, that a restart resets everything, and that moving works as before.
     figure:
       alt:
         ja: 左は星を一つ取った後で、得点1、星は四つ。右は二つ目を取った後で、得点2、星は三つ。
@@ -106,20 +106,20 @@ lines:
         ja: 修正版で同じ手順：星1個で1点。2個目で2点
         en: 'The same steps in the fixed version: 1 point after one star, 2 points after two'
   debug-practice-07:
-    ja: 版の名前・期待・実測・合否・原因仮説・確認した差分を残す。実行できないなら観察演習として区別しよう。
-    en: I'll keep the version, the expected and measured values, pass or fail, the suspected cause and the differences I checked. If I can't run it, I'll mark it as an observation exercise.
+    ja: 全部よし！ 版の名前・期待・実測・合否・原因仮説・見た差分、書いといたよ。動かせなかった人は、観察演習って分けて書くんだよね。
+    en: All good! I wrote down the version, the expected and measured values, pass or fail, the suspected cause and the differences I looked at. If you couldn't run it, you mark it as an observation exercise, right?
   debug-more-01:
-    ja: AIが直せないときに、あれこれ試すだけでは何が効いたか分からなくなるね。
-    en: When the AI can't fix it, just trying this and that means we won't know what helped.
+    ja: AIが直せないときは、あれこれ試しまくればいいんじゃない？ ……あ、それだと何が効いたか分かんないか。
+    en: When the AI can't fix it, can't I just try everything? ...Oh, then I won't know what helped.
   debug-more-02:
-    ja: 仮説を一つずつ検証しよう。操作や版をそろえて複数回調べ、観察をもとに次の質問を考えるよ。
-    en: Test one guess at a time. Use the same steps and the same version, check several times, and think of your next question from what you observe.
+    ja: ええ、仮説は一つずつ検証しましょう。操作や版をそろえて複数回調べ、観察をもとに次の質問を考えます。推理小説のようで、わたしはここが一番好きなんです！
+    en: Right, please test one guess at a time. Use the same steps and the same version, check several times, and think of your next question from what you observe. It is like a detective story, and it is my favorite part!
   debug-more-03:
-    ja: では「星を取っても得点が増えない」場合、何を最初に記録する？
-    en: So if getting a star doesn't raise the score, what would you record first?
+    ja: おっと、問題を忘れていました。「星を取っても得点が増えない」場合、何を最初に記録しますか？
+    en: Oh, I almost forgot your question. If getting a star does not raise the score, what would you record first?
   debug-more-04:
-    ja: 初期状態、操作、期待値、実測値、再現する条件だね。得点変更のブロックを見て、仮説を絞るよ。
-    en: The starting state, the steps, the expected value, the measured value, and the conditions that reproduce it. Then I'd look at the blocks that change the score, and narrow down my guess.
+    ja: 最初の状態と、やったことと、期待値、実測値、どうしたらまた起きるか。それから得点を変えるブロックを見て、あやしいところを絞る！
+    en: How it started, what I did, the expected value, the measured value, and how to make it happen again. Then I look at the blocks that change the score, and close in on the culprit!
   debug-more-05:
-    ja: 症状から証拠へ、証拠から仮説へ、最小修正からもう一度検証へ。これがAIとのデバッグだね。
-    en: From symptom to evidence, from evidence to a guess, and from the smallest fix back to checking. That's debugging with an AI.
+    ja: お見事です、名探偵！ 症状から証拠へ、証拠から仮説へ、最小修正からもう一度検証へ。これがAIとのデバッグです。
+    en: Well done, detective! From symptom to evidence, from evidence to a guess, and from the smallest fix back to checking. That is debugging with an AI.

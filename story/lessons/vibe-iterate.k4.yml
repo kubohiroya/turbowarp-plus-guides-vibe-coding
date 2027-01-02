@@ -28,20 +28,20 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
+    - Moko.say:
+        styles: [moko]
+        anchor: motivation-01
+        text: "星を取ったら音が鳴るようにしてもらったよ！ でもこの案、取ったあとすぐに動けないんだ。"
+        waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: motivation-01
-        text: "星を取ったときに音が鳴る演出を考えたよ！ この案を試したら、取ったあとすぐに動けなかった。"
+        anchor: motivation-02
+        text: "それは困りましたね。星を取ったら、何が起きるのが理想でしょうか？ 得点、音、動きに分けて考えてみましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: motivation-02
-        text: "星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。ついでにモコが踊りだしたら、もっと楽しい！"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
         anchor: motivation-03
-        text: "本当にそう動くか、結果を予想して、それから実行してみよう。"
+        text: "得点が増えて、音が鳴って、そのまま動ける。ついでにぼくが踊りだしたら、もっと楽しい！ ……ほんとにそうなるか、予想して動かすんだよね。"
         waitFor: advance
     - goto: feature
   feature:
@@ -54,7 +54,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-01
-        text: "AIは「効果音を追加しました」と答えたけれど、移動も止まるとは言っていないね。"
+        text: "AIは「効果音を追加しました」って言っただけだよ。移動も止まるなんて、聞いてない！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -63,7 +63,7 @@ scenes:
           - span: {text: "AIが説明したこと", style: keyword}
           - "と、"
           - span: {text: "実際の作品の動き", style: keyword}
-          - "は同じとは限らないよ。確認する項目を別々に書こう。"
+          - "は、同じとは限らないんです。確認する項目は、別々に書いておきましょう。"
         figure:
           asset: figure_vibe_iterate
           alt: "バイブコーディング：動かして、もっとよくしよう：AIの説明：何を変えたか、観察：作品はどう動くか、差があれば再度指示"
@@ -72,12 +72,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-03
-        text: "音は鳴るか、得点は1増えるか、直後の右矢印でも8歩進めるか、だね。"
+        text: "音は鳴るか。得点は1増えるか。すぐ右矢印を押しても8歩進むか。この三つ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-04
-        text: "問題を観察したら、その事実をAIに伝えて、もう一度試す。繰り返して作品をよくしていくんだ。"
+        text: "すばらしいです。問題を観察したら、その事実をAIに伝えて、もう一度試します。この繰り返しで作品をよくしていくんです。自動制御の世界でも……あ、それはまた今度。"
         waitFor: advance
     - goto: practice
   practice:
@@ -91,27 +91,27 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。右移動8歩のspeed-8と二つの固定変更案を教材とは別に開こう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼もう。"
+        text: "ここにある星の数を5にするブロックは見本です。右移動8歩のspeed-8と、二つの固定変更案を、教材とは別に開いてください。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼みましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-02
-        text: "お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。"
+        text: "お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。これでどう？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-03
-        text: "星1個を取る前と取った直後の得点、位置を確認するよ。どんな結果になると合格かを書いてみて。"
+        text: "よいお願いです。星1個を取る前と取った直後の、得点と位置を確認します。どんな結果になると合格か、先に書いておいてくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-04
-        text: "案を一つずつ動かすね。星を取ったらすぐ右矢印を1回押して、音、得点、移動距離をメモしよう。"
+        text: "いっぺんにやりたいけど、案は一つずつだよね。星を取ったらすぐ右矢印を1回。音、得点、動いた距離をメモするよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-05
-        text: "正常版では右8歩を維持。長い待機案では得点が遅れ、直後の入力も止まる。待機後の右移動は8歩でも、得点が最終的に1増えても、合格とは言えないよ。"
+        text: "正常版では右8歩を維持します。長い待機案では得点が遅れ、直後の入力も止まります。待機後の右移動が8歩でも、得点が最終的に1増えても、合格とは言えません。"
         figure:
           asset: blocks_iterate_blocking
           alt: "長い待機案の星1の台本。星を取ると「演出中を1にする」で入力を止め、音を最後まで鳴らして「0.75秒待つ」。そのあとでやっと「得点を1ずつ変える」。この三つが赤い枠で囲まれています。"
@@ -120,7 +120,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-06
-        text: "「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」と再指示しよう。"
+        text: "じゃあ、もう一回お願いする。「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」。"
         figure:
           asset: result_vibe_iterate_practice_06
           alt: "左は星に触れた直後、右はすぐに右矢印を押した後。二つの画面でプレイヤーのx座標は同じで、得点は0のまま。"
@@ -129,7 +129,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-07
-        text: "実際の症状、期待、変えない条件が入っているね。正常版を次の案としてもう一度試し、結果を記録しよう。"
+        text: "実際の症状、期待、変えない条件がそろっていますね。正常版を次の案としてもう一度試し、結果を記録してください。"
         figure:
           asset: result_vibe_iterate_practice_07
           alt: "左は星を一つ取った直後で、得点は1。右はすぐに右矢印を1回押した後で、x座標が8増えている。得点は1のまま。"
@@ -146,27 +146,27 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: more-01
-        text: "1回うまくいけば完成にしていいかな？"
+        text: "一回うまくいったよ。もう完成でいいよね？ ね？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-02
-        text: "星が連続して取れたときや、違う位置でも試そう。たまたま1回うまくいくだけでは足りないよ。"
+        text: "お気持ちは分かりますが、星が連続して取れたときや、違う位置でも試しましょう。たまたま1回うまくいくだけでは足りないんです。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-03
-        text: "もし音が聞こえない環境だったら、音の確認は未実施。コードの差分や固定資料を見たことと、実際に聞いたことを混ぜないよ。"
+        text: "はーい。音が聞こえない場所だったら、音の確認は未実施。コードを見ただけなのに「聞いた」って言うのは、食べてないのに「おいしい」って言うのと同じだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-04
-        text: "今回の問題を短く伝え直すなら、どんな事実とお願いが必要だった？ 自分の言葉で説明してね。"
+        text: "そのとおりです。では、今回の問題を短く伝え直すなら、どんな事実とお願いが必要でしたか？ 自分の言葉で説明してみてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-05
-        text: "予想する、動かす、観察する、伝え直す。次に試すときも、変えていい範囲を決めよう！"
+        text: "予想する、動かす、見る、伝え直す。あと、変えていい範囲も決めとく。そのほうが、やり直しが減って楽だもん！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

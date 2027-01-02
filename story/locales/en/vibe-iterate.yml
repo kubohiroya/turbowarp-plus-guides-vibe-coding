@@ -16,28 +16,28 @@ figures:
       en: If they differ, ask again
 lines:
   motivation-01:
-    ja: 星を取ったときに音が鳴る演出を考えたよ！ この案を試したら、取ったあとすぐに動けなかった。
-    en: I thought of playing a sound when you get a star! But when I tried this version, I couldn't move right after getting one.
+    ja: 星を取ったら音が鳴るようにしてもらったよ！ でもこの案、取ったあとすぐに動けないんだ。
+    en: I had it play a sound when you get a star! But with this version, I can't move right after getting one.
   motivation-02:
-    ja: 星を取ったら何が起きるのがいいかな。得点は増えて、音は鳴って、そのまま動けたら楽しそうだよ。ついでにモコが踊りだしたら、もっと楽しい！
-    en: What should happen when you get a star? The score goes up, a sound plays, and you keep moving. That sounds fun. If Moko started dancing too, it'd be even more fun!
+    ja: それは困りましたね。星を取ったら、何が起きるのが理想でしょうか？ 得点、音、動きに分けて考えてみましょう。
+    en: That is a problem. What should ideally happen when you get a star? Let us think about the score, the sound and the movement separately.
   motivation-03:
-    ja: 本当にそう動くか、結果を予想して、それから実行してみよう。
-    en: Let's predict whether it really works that way, and then run it.
+    ja: 得点が増えて、音が鳴って、そのまま動ける。ついでにぼくが踊りだしたら、もっと楽しい！ ……ほんとにそうなるか、予想して動かすんだよね。
+    en: The score goes up, a sound plays, and you keep moving. And if I start dancing, even better! ...So now I predict whether it really works that way, and run it, right?
   feature-01:
-    ja: AIは「効果音を追加しました」と答えたけれど、移動も止まるとは言っていないね。
-    en: The AI said, "I added a sound effect." It didn't say that you'd stop moving too.
+    ja: AIは「効果音を追加しました」って言っただけだよ。移動も止まるなんて、聞いてない！
+    en: The AI just said, "I added a sound effect." Nobody told me that moving would stop, too!
   feature-02:
-    ja: AIが説明したことと、実際の作品の動きは同じとは限らないよ。確認する項目を別々に書こう。
+    ja: AIが説明したことと、実際の作品の動きは、同じとは限らないんです。確認する項目は、別々に書いておきましょう。
     en:
       - span:
           text: What the AI explained
           style: keyword
-      - ' and '
+      - " and "
       - span:
           text: how the project actually behaves
           style: keyword
-      - ' aren''t always the same. Write the things to check separately.'
+      - " are not always the same. Please write the things to check separately."
     figure:
       alt:
         ja: バイブコーディング：動かして、もっとよくしよう：AIの説明：何を変えたか、観察：作品はどう動くか、差があれば再度指示
@@ -46,26 +46,26 @@ lines:
         ja: 動かして、もっとよくしよう
         en: Run it and make it better
   feature-03:
-    ja: 音は鳴るか、得点は1増えるか、直後の右矢印でも8歩進めるか、だね。
-    en: Does the sound play? Does the score go up by 1? Can I still move 8 steps with the right arrow straight after? Those three.
+    ja: 音は鳴るか。得点は1増えるか。すぐ右矢印を押しても8歩進むか。この三つ！
+    en: Does the sound play? Does the score go up by 1? Can I still move 8 steps with the right arrow straight after? Those three!
   feature-04:
-    ja: 問題を観察したら、その事実をAIに伝えて、もう一度試す。繰り返して作品をよくしていくんだ。
-    en: When you observe a problem, tell the AI that fact and try again. You make the project better by repeating this.
+    ja: すばらしいです。問題を観察したら、その事実をAIに伝えて、もう一度試します。この繰り返しで作品をよくしていくんです。自動制御の世界でも……あ、それはまた今度。
+    en: Wonderful. When you observe a problem, tell the AI that fact and try again. You make the project better by repeating this. Automatic control also works by... oh, another time.
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。右移動8歩のspeed-8と二つの固定変更案を教材とは別に開こう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼もう。
-    en: The block here that sets the number of stars to 5 is just a sample. Apart from this lesson, open speed-8, where right moves 8 steps, and the two fixed changes. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit. Add the sound in the Editor first, and then ask the AI.
+    ja: ここにある星の数を5にするブロックは見本です。右移動8歩のspeed-8と、二つの固定変更案を、教材とは別に開いてください。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見て、先にEditorで音を追加してからAIに頼みましょう。
+    en: The block here that sets the number of stars to 5 is just a sample. Apart from this lesson, please open speed-8, where right moves 8 steps, and the two fixed changes. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit. Add the sound in the Editor first, and then ask the AI.
   practice-02:
-    ja: お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。
-    en: 'The request is: "Play a short sound when a star is collected. Arrow movement keeps working while it plays, and the score goes up only once."'
+    ja: お願いは「星を取ると短い音を鳴らす。再生中も矢印移動を続け、得点は1度だけ増える」。これでどう？
+    en: "My request is: \"Play a short sound when a star is collected. Arrow movement keeps working while it plays, and the score goes up only once.\" How's that?"
   practice-03:
-    ja: 星1個を取る前と取った直後の得点、位置を確認するよ。どんな結果になると合格かを書いてみて。
-    en: Check the score and position before getting one star and just after. Write down what result would count as a pass.
+    ja: よいお願いです。星1個を取る前と取った直後の、得点と位置を確認します。どんな結果になると合格か、先に書いておいてくださいね。
+    en: That is a good request. We will check the score and position before getting one star and just after. Please write down first what result would count as a pass.
   practice-04:
-    ja: 案を一つずつ動かすね。星を取ったらすぐ右矢印を1回押して、音、得点、移動距離をメモしよう。
-    en: I'll run the changes one at a time. When I get a star, I'll press the right arrow once straight away, and note the sound, the score and the distance.
+    ja: いっぺんにやりたいけど、案は一つずつだよね。星を取ったらすぐ右矢印を1回。音、得点、動いた距離をメモするよ。
+    en: I'd like to do them all at once, but it's one at a time, right? I get a star, press the right arrow once straight away, and note the sound, the score and the distance.
   practice-05:
-    ja: 正常版では右8歩を維持。長い待機案では得点が遅れ、直後の入力も止まる。待機後の右移動は8歩でも、得点が最終的に1増えても、合格とは言えないよ。
-    en: The good version keeps the 8 steps to the right. In the version with the long wait, the score comes late and input right after stops too. Even if right moves 8 steps after the wait and the score ends up 1 higher, that's not a pass.
+    ja: 正常版では右8歩を維持します。長い待機案では得点が遅れ、直後の入力も止まります。待機後の右移動が8歩でも、得点が最終的に1増えても、合格とは言えません。
+    en: The good version keeps the 8 steps to the right. In the version with the long wait, the score comes late and input right after stops too. Even if right moves 8 steps after the wait and the score ends up 1 higher, that is not a pass.
     figure:
       alt:
         ja: 長い待機案の星1の台本。星を取ると「演出中を1にする」で入力を止め、音を最後まで鳴らして「0.75秒待つ」。そのあとでやっと「得点を1ずつ変える」。この三つが赤い枠で囲まれています。
@@ -74,8 +74,8 @@ lines:
         ja: 長い待機案の星1（赤い枠：演出中を1に・0.75秒待つ・その後の得点）
         en: 'Star 1 in the version with the long wait (red frames: set busy to 1, wait 0.75 seconds, and the score after that)'
   practice-06:
-    ja: 「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」と再指示しよう。
-    en: 'Let''s ask again: "I can''t move when I press an arrow right after getting a star. Let me move while the sound plays. Keep one point per star, 8 steps to the right, and the number of stars."'
+    ja: じゃあ、もう一回お願いする。「星を取った直後に矢印を押すと動けない。音が鳴っても移動できるように。得点1回、右8歩、星の数は維持して」。
+    en: Then I'll ask again. "I can't move when I press an arrow right after getting a star. Let me move while the sound plays. Keep one point per star, 8 steps to the right, and the number of stars."
     figure:
       alt:
         ja: 左は星に触れた直後、右はすぐに右矢印を押した後。二つの画面でプレイヤーのx座標は同じで、得点は0のまま。
@@ -84,8 +84,8 @@ lines:
         ja: 長い待機案：星に触れた直後は、矢印を押しても動かず、得点もまだ0
         en: 'The version with the long wait: just after touching a star, pressing an arrow does nothing, and the score is still 0'
   practice-07:
-    ja: 実際の症状、期待、変えない条件が入っているね。正常版を次の案としてもう一度試し、結果を記録しよう。
-    en: That has the actual symptom, what you expect, and what must not change. Try the good version as the next change, and record the results.
+    ja: 実際の症状、期待、変えない条件がそろっていますね。正常版を次の案としてもう一度試し、結果を記録してください。
+    en: That has the actual symptom, what you expect, and what must not change. Please try the good version as the next change, and record the results.
     figure:
       alt:
         ja: 左は星を一つ取った直後で、得点は1。右はすぐに右矢印を1回押した後で、x座標が8増えている。得点は1のまま。
@@ -94,17 +94,17 @@ lines:
         ja: 正常版：星を取ると得点は1。直後の右矢印でも8進む
         en: 'The good version: the score is 1 after getting a star, and pressing the right arrow straight after moves 8'
   more-01:
-    ja: 1回うまくいけば完成にしていいかな？
-    en: If it works once, can I call it finished?
+    ja: 一回うまくいったよ。もう完成でいいよね？ ね？
+    en: It worked once. So it's finished, right? Right?
   more-02:
-    ja: 星が連続して取れたときや、違う位置でも試そう。たまたま1回うまくいくだけでは足りないよ。
-    en: Try getting stars one after another, and from different positions. Working once by chance isn't enough.
+    ja: お気持ちは分かりますが、星が連続して取れたときや、違う位置でも試しましょう。たまたま1回うまくいくだけでは足りないんです。
+    en: I understand how you feel, but please try getting stars one after another, and from different positions. Working once by chance is not enough.
   more-03:
-    ja: もし音が聞こえない環境だったら、音の確認は未実施。コードの差分や固定資料を見たことと、実際に聞いたことを混ぜないよ。
-    en: If I can't hear sound where I am, then I haven't checked the sound. I won't mix up reading the code changes or the fixed materials with really hearing it.
+    ja: はーい。音が聞こえない場所だったら、音の確認は未実施。コードを見ただけなのに「聞いた」って言うのは、食べてないのに「おいしい」って言うのと同じだね。
+    en: OK... If I can't hear sound where I am, then I haven't checked the sound. Saying "I heard it" after only reading the code is like saying "yum" without a bite.
   more-04:
-    ja: 今回の問題を短く伝え直すなら、どんな事実とお願いが必要だった？ 自分の言葉で説明してね。
-    en: If you told someone about this problem again in a few words, what facts and what request would you need? Explain it in your own words.
+    ja: そのとおりです。では、今回の問題を短く伝え直すなら、どんな事実とお願いが必要でしたか？ 自分の言葉で説明してみてください。
+    en: That is right. Now, if you told someone about this problem again in a few words, what facts and what request would you need? Please explain it in your own words.
   more-05:
-    ja: 予想する、動かす、観察する、伝え直す。次に試すときも、変えていい範囲を決めよう！
-    en: Predict, run, observe, say it again. Next time I try something, I'll also decide how much may change!
+    ja: 予想する、動かす、見る、伝え直す。あと、変えていい範囲も決めとく。そのほうが、やり直しが減って楽だもん！
+    en: Predict, run, look, say it again. And decide how much may change. That way there's less to redo, so it's easier!

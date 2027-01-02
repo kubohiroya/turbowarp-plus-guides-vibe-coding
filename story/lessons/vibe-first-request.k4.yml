@@ -36,17 +36,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-02
-        text: "右と左、どっちを速くしたい？ どれくらい速くするの？"
+        text: "右と左、どちらを速くしたいですか？ それから、どれくらい速くしますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-03
-        text: "右矢印を1回押したとき、5歩のところを8歩にしたい。左や星のルールはそのままでいいよ。"
+        text: "右矢印を1回押したとき、5歩を8歩にしたい。左とか星のルールは、そのままでいいや。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-04
-        text: "それなら、どんな結果を予想する？ x座標が何歩変わるか考えてみよう。"
+        text: "とても具体的になりましたね。では、どんな結果を予想しますか？ x座標が何歩変わるか、考えてみてください。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,11 +60,11 @@ scenes:
         styles: [pura]
         anchor: feature-01
         text:
-          - "「速くして」だけだとAIがゲーム全体を速くするかもしれない。"
+          - "「速くして」だけだと、AIがゲーム全体を速くするかもしれません。"
           - span: {text: "目的", style: keyword}
           - "と、"
           - span: {text: "変更する部分", style: keyword}
-          - "を具体的に伝えよう。"
+          - "を具体的に伝えましょう。"
         figure:
           asset: figure_vibe_first_request
           alt: "バイブコーディング：AIにお願いしてみよう：目的：速くしたい、対象：星の移動だけ、変更範囲：他の動きは維持"
@@ -73,22 +73,22 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-02
-        text: "変更しない部分も伝えれば、見るところが分かるね。星の数や時間、得点のルールもそのままって言うよ。"
+        text: "ラーメンの注文だ！「麺かため、あとはふつう」みたいに、星の数や時間、得点のルールはそのままって言えばいいんだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-03
-        text: "AIに指示した言葉、AIの説明、実際に変更されたファイルは別のものだよ。説明だけでは確認にならないね。"
+        text: "まさにそうです。念のためですが、AIに指示した言葉、AIの説明、実際に変更されたファイルは、別のものです。説明だけでは確認になりません。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-04
-        text: "AIの画面を開くだけで、今編集中の作品ファイルがAIに届くわけでもないんだね。"
+        text: "AIの画面を開いたら、今いじってる作品も勝手に届くんじゃないの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-05
-        text: "そう。使うにはサービスの条件や、ファイルへの許可されたアクセスを確認する。今回は固定された模擬AIの対話を使おう。"
+        text: "いいえ、届きません。使うには、サービスの条件や、ファイルへの許可されたアクセスを確認します。今回は、固定された模擬AIの対話を使いましょう。"
         waitFor: advance
     - goto: practice
   practice:
@@ -102,12 +102,12 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。別に開いた練習作品Aを使おう。実AIなら共通の実AI導入ガイドと各単元の実AI手順を見てね。開始位置を揃え、右矢印を1回押して前後のx座標を記録しよう。"
+        text: "ここにある星の数を5にするブロックは見本です。別に開いた練習作品Aを使ってください。実AIなら、共通の実AI導入ガイドと各単元の実AI手順を見てくださいね。開始位置を揃え、右矢印を1回押して、前後のx座標を記録しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-02
-        text: "Aの予想値は5歩。左・上下の移動、星の個数、時間のルールも確かめてメモするよ。"
+        text: "Aの予想は5歩。左と上下の移動、星の数、時間のルールも見るの？ 多いなあ……メモしたよ。"
         figure:
           asset: result_vibe_first_request_practice_02
           alt: "左は開始直後で、プレイヤーのx座標は-210。右は右矢印を1回押した後で、-205。"
@@ -116,17 +116,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-03
-        text: "指示例は「右矢印1回の移動を5歩から8歩に。左・上下、星の数、時間、得点はそのまま。変更箇所と確認方法を教えて」。"
+        text: "指示例は「右矢印1回の移動を5歩から8歩に。左・上下、星の数、時間、得点はそのまま。変更箇所と確認方法を教えて」です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-04
-        text: "模擬AIの回答は「右のスクリプトだけを変更しました」。Bを開いて同じ位置、同じ入力で測定するね。"
+        text: "模擬AIは「右のスクリプトだけを変更しました」って言ってる。Bを開いて、同じ位置、同じ入力で測るね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-05
-        text: "Bの右のx座標の変化は8？ 左・上下などほかの動きやルールもAと比較し、コードの変化と照らし合わせよう。"
+        text: "Bの右のx座標の変化は8でしょうか？ 左・上下など、ほかの動きやルールもAと比較し、コードの変化と照らし合わせてください。"
         figure:
           asset: blocks_first_request_b
           alt: "練習作品Bのプレイヤーの台本。上は右向き矢印キーの台本で「x座標を8ずつ変える」が赤い枠で囲まれています。下の左向き矢印キーの台本は-5のままです。"
@@ -135,7 +135,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-06
-        text: "今度は別の固定変更案Cを開くよ。右だけ変わったか、それ以外の変更もあるかを見て、記録するね。"
+        text: "今度は、別の固定変更案Cを開くよ。変わったのは右だけかな？ こっそり他も変えてないか、見張って書いとく。"
         figure:
           asset: blocks_first_request_c
           alt: "固定変更案Cのプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。頼んでいない左の変更も入っています。"
@@ -144,7 +144,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-07
-        text: "AIがどの案を良いと言っても、意図しない変更が残っていたら採用しない。BとCの結果を根拠と一緒に説明しよう。"
+        text: "AIがどの案を良いと言っても、意図しない変更が残っていたら採用しません。BとCの結果を、根拠と一緒に説明してみてください。"
         figure:
           asset: result_vibe_first_request_practice_07
           alt: "開始位置-210から左矢印を1回押した後のx座標。Bは-215で、変更前と同じ5歩。Cは-218で、頼んでいない8歩になっている。"
@@ -161,27 +161,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: more-01
-        text: "「もっと速く」と「右矢印1回を5歩から8歩。左などは変えない」。どちらならテストしやすい？ なぜ？"
+        text: "「もっと速く」と「右矢印1回を5歩から8歩。左などは変えない」。どちらがテストしやすいでしょうか？ それは、なぜですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-02
-        text: "後の指示。変わるところと変わらないところが分かって、合格の条件をテストできるからだね。"
+        text: "後のほう。変わるところと変わらないところが決まってるから、合格かどうかすぐ分かる。「もっと」だと、終わりがないもん。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-03
-        text: "別の変更をするときも、何を変えるか、何を守るか、どう確認するかを書ける？"
+        text: "見事な説明です！ 別の変更をするときも、何を変えるか、何を守るか、どう確認するかを書けそうですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-04
-        text: "「星の間隔を60から50にして、個数を5のままに。実行して距離を測る」と依頼してみたい！"
+        text: "「星の間隔を60から50にして、個数を5のままに。実行して距離を測る」。どう？ 短くてちゃんとしてるでしょ！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-05
-        text: "実AIが使えない場合も同じ観察ができるよ。実測しなかったときは固定資料による比較と明示して、実施済みと混ぜないでね。"
+        text: "実AIが使えない場合も、同じ観察ができますよ。実測しなかったときは固定資料による比較と明示して、実施済みと混ぜないでくださいね。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

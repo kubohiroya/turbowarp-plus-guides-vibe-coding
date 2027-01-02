@@ -57,19 +57,19 @@ scenes:
       styles:
       - pura
       anchor: review-diff-motivation-02
-      text: やったね！ でも、その報告だけで作品がどう変わったか分かるかな？
+      text: "星は5個でしたから、合っていそうですね。ところで、その報告だけで、作品がどう変わったか分かるでしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-motivation-03
-      text: あれ？ 星は6個だけど、並びが前より狭い。それに別のスプライトまで変わったみたい。
+      text: "あれ？ 星は6個だけど、並びが前より狭い。それに、別のスプライトまで変わってるっぽいよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-motivation-04
-      text: 星の数を増やすだけなら、間隔やほかの動きは変える必要があるかな？ まず予想を書いてみよう。
+      text: "よく気づきましたね！ 星の数を増やすだけなら、間隔やほかの動きを変える必要はあるでしょうか？ まず、予想を書いてみてください。"
       waitFor: advance
   - goto: feature
   feature:
@@ -107,11 +107,11 @@ scenes:
       text:
         - "AIが何を変えたかは「"
         - span: {text: "差分", style: keyword}
-        - "」で調べよう。"
+        - "」で調べましょう。"
         - span: {text: "差分", style: keyword}
         - "とは、"
         - span: {text: "変更前と変更後", style: keyword}
-        - "で違う部分のことだよ。"
+        - "で違う部分のことです。"
       figure:
         asset: figure_vibe_review_diff
         alt: "AIが書いたコードを読もう：変更前：星の個数 5、変更後：星の個数 6、差分：個数 5 → 6"
@@ -121,25 +121,25 @@ scenes:
       styles:
       - moko
       anchor: review-diff-feature-02
-      text: 文章で見ると5が6になったのは分かるけど、どのブロックに対応しているのかな？
+      text: "5が6になったのは、文字で見れば分かるよ。でも、どのブロックのことなの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-feature-03
-      text: Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できる。コードの場所が分かるね。
+      text: "Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できます。コードの場所が一目で分かるんですよ。わたしは毎日でも眺めていられます。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-feature-04
-      text: 差分では、星の個数も間隔も変わっている。でも、AIの説明には間隔の話がなかった。
+      text: "差分だと、星の個数も間隔も変わってる。でもAIの説明に、間隔の話なんてなかったよ。言ってよ！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-feature-05
-      text: そう。差分は何が変わったかを示す。でも、変更の理由や正しさは、それだけでは証明できない。要求と実行結果を照らし合わせよう。
+      text: "ええ。差分は何が変わったかを示します。ただ、変更の理由や正しさまでは、それだけでは証明できません。要求と実行結果を照らし合わせましょう。"
       waitFor: advance
   - goto: practice
   practice:
@@ -175,25 +175,25 @@ scenes:
       - pura
       anchor: review-diff-practice-01
       point: {block: set, input: VALUE}
-      text: "ここにある星の数を5にするブロックは見本だよ。会話のタブは残して、別タブで練習作品を開こう。固定例は模擬AI応答で、AIへの送信はないよ。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てね。"
+      text: "ここにある星の数を5にするブロックは見本です。会話のタブは残して、別タブで練習作品を開いてください。固定例は模擬AI応答で、AIへの送信はありません。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-practice-02
-      text: 指示はこうするね。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。
+      text: "今度はこう頼むよ。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-practice-03
-      text: 基準版と星の数だけ変えた版を見比べよう。Git対応環境なら、作業コピーのGitパネルからブロック差分を開こう。
+      text: "基準版と、星の数だけ変えた版を見比べてください。Git対応環境なら、作業コピーのGitパネルからブロック差分を開けますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-practice-04
-      text: 次は過剰変更版を読むね。個数5から6、間隔60から50、それ以外のスプライトの変更を一つずつ探そう。
+      text: "次は過剰変更版。まちがい探しだね！ 個数5から6、間隔60から50、それと、別のスプライトも変わってる。"
       figure:
         asset: blocks_review_diff_spacing
         alt: "過剰変更版の星2の台本。はじめの「x座標を-50、y座標を0にする」が赤い枠で囲まれています。星どうしの間隔が60から50に変わっています。"
@@ -203,13 +203,13 @@ scenes:
       styles:
       - pura
       anchor: review-diff-practice-05
-      text: 各版を同じ条件で実行するよ。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してね。
+      text: "各版を、同じ条件で実行しましょう。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-practice-06
-      text: コメントはこうかな。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。
+      text: "コメントはこう。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。頼んでない料理が来たときみたいに、ていねいに。"
       figure:
         asset: blocks_review_diff_player
         alt: "過剰変更版のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。基準版はどちらも5歩です。"
@@ -219,7 +219,7 @@ scenes:
       styles:
       - pura
       anchor: review-diff-practice-07
-      text: 変更の事実と理由、修正の要求が伝わるいいコメントだね。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しよう。
+      text: "変更の事実と理由、修正の要求が伝わる、とてもよいコメントです。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しましょう。"
       waitFor: advance
   - goto: more
   more:
@@ -254,32 +254,32 @@ scenes:
       styles:
       - moko
       anchor: review-diff-more-01
-      text: 差分が小さくても、元の機能が壊れていれば採用できないね。
+      text: "差分がちょっとなら、見なくても採用でいい？ ……あ、元の機能が壊れてたらダメか。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-more-02
-      text: 逆に大きな差分が必要な場合もある。大きいから悪いと決めつけず、理由とテストを確認するよ。
+      text: "そのとおりです。逆に、大きな差分が必要な場合もあります。大きいから悪いと決めつけず、理由とテストを確認してくださいね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-diff-more-03
-      text: では、星の個数だけを6にしても星同士が重なる場合は、何を調べてどんなコメントを書く？
+      text: "では、星の個数だけを6にしても星同士が重なる場合は、何を調べて、どんなコメントを書きますか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-diff-more-04
-      text: 原因を確認して、星が重なったことと再現手順を伝える。間隔変更の必要性は、理由を聞いてから判断するね。
+      text: "なんで重なったか見て、「重なったよ」ってことと、どうやったらそうなるかを書く。間隔を変えていいかは、理由を聞いてから決めるね。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
-  - Moko.say:
+  - Pura.say:
       styles:
-      - moko
+      - pura
       anchor: review-diff-more-05
-      text: AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しよう！
+      text: "申し分ありません。AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しましょう！"
       waitFor: advance
 bubbleStyles:
   pura:

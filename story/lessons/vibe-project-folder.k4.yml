@@ -28,25 +28,25 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-01
-        text: "AIと作品を作るなら、僕もAIも同時に直したほうが早いのかな？"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: motivation-02
-        text: "おやつの最後の一個を二人で取り合うみたいだね。もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？"
+        text: "AIと作るなら、ぼくもAIも同時に直したほうが早いんじゃない？ 二人がかりで、ぱぱっと。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: motivation-03
-        text: "まだ保存していなかった僕の編集が失われたら困るな。どうやって渡せばいいんだろう。"
+        anchor: motivation-02
+        text: "おやつの最後の一個を、二人で取り合うようなものですよ。もしモコとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思いますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: motivation-03
+        text: "えっ、まだ保存してないぼくの分が消えるのはやだ！ じゃあ、どうやって渡せばいいの？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: motivation-04
-        text: "作品をどこに置いているかから考えよう。"
+        text: "ご安心ください。まず、作品をどこに置いているかから考えましょう。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,43 +61,43 @@ scenes:
         anchor: feature-01
         text:
           - span: {text: "SB3", style: keyword}
-          - "は作品をひとまとめにしたファイル。"
+          - "は、作品をひとまとめにしたファイルです。"
           - span: {text: "作品フォルダ", style: keyword}
-          - "は、内容をいくつかのファイルに分けた形式なんだ。"
+          - "は、内容をいくつかのファイルに分けた形式です。"
         figure:
           asset: figure_vibe_project_folder
           alt: "バイブコーディング：AIと作品を共有しよう：SB3：作品を1ファイルにまとめる、作品フォルダ：内容をファイルに分ける"
           caption: "AIと作品を共有しよう"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-02
-        text: "project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があるよ。"
+        text: "project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があります。実に美しい……。"
         waitFor: advance
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: feature-03
-        text: "Editorでブロックを動かしても、保存する前は未保存の編集なんだね。外のフォルダに保存した内容とは違うことがある。"
+        text: "美しいかなあ……。じゃあ、Editorでブロックを動かしても、保存するまでフォルダのほうは変わらないの？"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-04
-        text: "ブラウザ内のOPFSは、ブラウザが管理する保存領域。ローカルフォルダやcloneしたGitリポジトリとは同じ場所じゃないよ。"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: feature-05
-        text: "AIを開くだけで、その領域を読めると思っていたよ。"
+        text: "はい、保存する前は未保存の編集です。また、ブラウザ内のOPFSはブラウザが管理する保存領域で、ローカルフォルダやcloneしたGitリポジトリとは別の場所です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: feature-06
-        text: "使いたいAIや環境の利用条件、実際に許可されたアクセス先を確認してね。作品フォルダの場所や権限を勝手に広げない。"
+        anchor: feature-05
+        text: "AIを開けば、そこも勝手に読んでくれると思ってた。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: feature-06
+        text: "いいえ。使いたいAIや環境の利用条件と、実際に許可されたアクセス先を確認してください。作品フォルダの場所や権限を、勝手に広げてはいけません。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: feature-07
-        text: "パスワードや秘密は渡さない。それに公開やGitHubの更新まで許可する必要はないよね。"
+        text: "パスワードとか秘密は渡さない。公開やGitHubの更新も、許可しなくていいんだよね？"
         waitFor: advance
     - goto: practice
   practice:
@@ -107,21 +107,21 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
+        text: "はい。ここにある星の数を5にするブロックは見本です。教材と練習作品は別に開きましょう。source-folders.zipからbaseを複製し、環境別能力表を見て、固定資料か実AIを選んでください。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
+        anchor: practice-02
+        text: "練習作品を止めて、保存したよ。保存やコミットを忘れてる変更もなし。これで、AIと同時に書いちゃうこともないね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: practice-02
-        text: "練習作品を停止して、編集を保存する。未保存やコミットしていない変更を確認し、AIとの同時書き込みを避けよう。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
         anchor: practice-03
-        text: "依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。"
+        text: "依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」です。今回は、speed-8の固定変更Bでも試せますよ。"
         figure:
           asset: blocks_project_folder_right
           alt: "基準版のプレイヤーの、右向き矢印キーが押されたときの台本。もし演出中が0かつ状態がプレイ中なら、x座標を5ずつ変える。この「x座標を5ずつ変える」が赤い枠で囲まれています。"
@@ -130,12 +130,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-04
-        text: "外からの変更を試すなら、停止・保存済みのAへspeed-8のproject.source.jsonだけをコピー。書き込み終了後、変更反映や「外部変更を確認」を観察しよう。"
+        text: "外からの変更を試すなら、停止・保存済みのAへ、speed-8のproject.source.jsonだけをコピーしてください。書き込み終了後、変更反映や「外部変更を確認」を観察しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-05
-        text: "Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。"
+        text: "Bは、右移動だけが8歩に変わることもあるんだね。全体を読み直さなくても、右8歩、他の方向5歩、星5個のまま。見たよ！"
         figure:
           asset: result_vibe_project_folder_practice_05
           alt: "左は開始位置-210から右矢印を1回押した後で、x座標は-202。右は続けて左矢印を1回押した後で、-207。星はどちらも五つ。"
@@ -144,22 +144,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-06
-        text: "Cは競合の練習専用コピーだよ。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーする。何が失われそうかな？"
+        text: "Cは競合の練習専用コピーです。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーします。何が失われそうでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-07
-        text: "外部変更の通知から「比較して選ぶ…」が利用できれば、両方を見よう。Editorの未保存の9歩を残したまま、ここで止めるよ。上書きや破棄はしない。"
+        text: "ぼくが直した9歩だ！ 外部変更の通知に「比較して選ぶ…」があったら、両方見るね。未保存の9歩は残したまま、ここで止める。上書きも破棄もしない。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-08
-        text: "DではCと別の、停止・保存済みの新しいbaseコピーを使う。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になるよ。"
+        text: "Dでは、Cと別の、停止・保存済みの新しいbaseコピーを使ってください。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-09
-        text: "Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。"
+        text: "Dで「作品全体を再読み込み」したら、星が5個から6個になるかな？ この教材タブは閉じちゃダメ、と。固定資料だけで済ませたら、実機操作は未実施って書くよ。"
         figure:
           asset: result_vibe_project_folder_practice_09
           alt: "左は再読み込みの前で、星が五つ。右は再読み込みして開始した後で、星が六つ、星の目標数は6。"
@@ -173,30 +173,30 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: more-01
-        text: "同じ作品を同時に直さず、どちらがいつ変更するか決めると安心だね。"
+        text: "同時に直さないで、どっちがいつ変えるか決めとけばいいのか。順番こだね。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: more-02
-        text: "問題。Editorで未保存の編集がある状態で、AIがフォルダを書き換えたらすぐ上書きしていい？"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: more-03
-        text: "だめだね。未保存編集を保護して差分を比べる。保存・停止・対象の確認ができるまで外での変更を行わない。"
+        text: "問題です。Editorで未保存の編集がある状態で、AIがフォルダを書き換えました。すぐ上書きしてよいでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: more-04
-        text: "OPFSが外部AIから直接読めるとも決めつけないでね。対応した連携か、許可された練習コピーか、固定資料を使おう。"
+        anchor: more-03
+        text: "ダメ！ 未保存の編集を守って、差分を比べる。保存・停止・対象の確認ができるまで、外から変えさせない。ぼくの9歩がかかってるからね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: more-04
+        text: "頼もしいです！ 大事なことなので、もう一度。OPFSを外部AIが直接読めるとは決めつけないでください。対応した連携か、許可された練習コピーか、固定資料を使いましょう。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: more-05
-        text: "今回のB、C、Dでは何が起きたか、どの操作が実際にできて、どれを資料で確かめたかを分けて記録しよう。"
+        text: "B、C、Dで何が起きたか、ほんとにやったことと、資料で見ただけのことを分けて書いとくね。……手が疲れた、おやつ！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -36,17 +36,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-02
-        text: "AIに「もっと面白くして」と頼んでみたことにしよう。何が変わると予想する？"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: motivation-03
-        text: "ここでは用意された固定の会話例を使うよ。AIが敵を増やす案Aと、星を取ると音が鳴る案Bを返したと考えてみよう。"
+        text: "プリンは具体的でよいですね。では、AIに「もっと面白くして」とだけ頼んだとしましょう。何が変わると予想しますか？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: motivation-03
+        text: "ここでは、用意された固定の会話例を使います。AIが、敵を増やす案Aと、星を取ると音が鳴る案Bを返したと考えてください。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-04
-        text: "ぼくは星を取ったときの演出を楽しくしたかったのに、敵を増やすと遊び方まで変わる。どちらがぼくの目的に合うかな？"
+        text: "ぼくは星を取ったときを楽しくしたかっただけなのに。敵なんか出たら、遊び方まで変わっちゃうよ。じゃあ、ぼくの目的に合うのはBかな？"
         waitFor: advance
     - goto: feature
   feature:
@@ -59,21 +59,21 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-01
-        text: "やりたいことが伝わっていないと、AIも何を変更してよいか判断できないよ。"
+        text: "よい判断ですね。やりたいことが伝わっていないと、AIも何を変更してよいか判断できないんです。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-02
-        text: "お願いには4つの手がかりを入れよう。対象は星取得スクリプト、動作は短い効果音と瞬間的な拡大だね。"
+        text: "お願いには、4つの手がかりを入れましょう。対象は星取得スクリプト、動作は短い効果音と瞬間的な拡大です。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-03
         text:
           - span: {text: "変えない条件", style: keyword}
-          - "は移動、1個1点、星は5個、クリア条件。"
+          - "は、移動、1個1点、星は5個、クリア条件です。では、最後の"
           - span: {text: "完成条件", style: keyword}
-          - "は何かな？"
+          - "は何でしょうか？"
         figure:
           asset: figure_vibe_prompt
           alt: "「いい感じに」を言葉にしよう：変える目的と範囲、変えない条件：既存の動き、完成条件：何を確かめるか"
@@ -82,12 +82,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-04
-        text: "1個を取ったとき、音が1回鳴って星が一瞬大きくなり、得点が1だけ増えること。残りの条件も確かめられるね。"
+        text: "1個取ったら、音が1回鳴って、星が一瞬大きくなって、得点が1だけ増える！ これなら、できたかどうか見れば分かるね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-05
-        text: "人間の意図が要求。動作を詳しくしたものが仕様。その通りか確かめられる基準を受入条件というんだね。"
+        text: "完璧です。人間の意図が要求、動作を詳しくしたものが仕様、確かめる基準が受入条件です。この三つの違いを語ると一晩かかるので、先へ進みましょう。"
         waitFor: advance
     - goto: practice
   practice:
@@ -97,31 +97,31 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。講座とは別のタブで練習作品一覧のbase.sb3を開いて緑の旗を押そう。まず基準版で星の数、移動、1個取ったときの得点、クリア条件を記録してね。"
+        text: "ここにある星の数を5にするブロックは見本です。講座とは別のタブで、練習作品一覧のbase.sb3を開いて緑の旗を押してください。まず基準版で、星の数、移動、1個取ったときの得点、クリア条件を記録しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-02
-        text: "演習の固定提案Aは敵スプライトと衝突条件の追加、Bは星を取る処理の演出追加だよ。どちらの差分を先に詳しく見る？"
+        text: "演習の固定提案Aは敵スプライトと衝突条件の追加、Bは星を取る処理の演出追加です。どちらの差分を先に詳しく見ますか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-03
-        text: "自分の指示を書いてみよう。「星を取る時の演出だけを変更。短い音を1回、一瞬大きくして消す。移動・得点・星数・クリア条件は変えない。変更箇所と確かめ方を示す」。"
+        text: "Bから！ その前に、ぼくの指示を書いたよ。「星を取る時の演出だけを変更。短い音を1回、一瞬大きくして消す。移動・得点・星数・クリア条件は変えない。変更箇所と確かめ方を示す」。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-04
-        text: "練習作品一覧のenemy.sb3とsound.sb3を開き、base.sb3と比べよう。実AIを使うなら共通の実AI導入ガイドと各単元の実AI手順に沿って練習コピーを使うよ。音素材は人が準備してね。"
+        text: "練習作品一覧のenemy.sb3とsound.sb3を開き、base.sb3と比べてください。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順に沿って、練習コピーを使います。音素材は人が準備してくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-05
-        text: "Aの敵や衝突はお願いした変更に含まれていない。Bにも得点ルールなどの余分な変更がないか、差分と動作を確認しよう。"
+        text: "Aの敵とか衝突は、頼んでないやつだ。Bにも、得点ルールみたいな余分な変更がまざってないか、差分と動きを見るね。"
         figure:
           asset: blocks_prompt_enemy
           alt: "enemy.sb3 のプレイヤーに増えた緑の旗の台本。ずっと、もし状態がプレイ中かつ敵に触れたなら、x座標-210、y座標0へ行く。「敵に触れた」と「-210、0へ行く」が赤い枠で囲まれています。"
@@ -130,7 +130,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-06
-        text: "sound.sb3を緑の旗で開始し、星を1個取って音・拡大・1点増加を観察し、星の数や移動とクリア条件も確かめよう。実行できない項目は未実施と記録して、成功扱いにしないでね。"
+        text: "sound.sb3を緑の旗で開始し、星を1個取って、音・拡大・1点増加を観察しましょう。星の数や移動とクリア条件も確かめてください。実行できない項目は未実施と記録し、成功扱いにしないでくださいね。"
         figure:
           asset: result_vibe_prompt_practice_06
           alt: "左は星を取った瞬間で、取った星が大きくなっている。右は少し後で、その星は消え、残りの星は四つ、得点は1。"
@@ -144,25 +144,25 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: more-01
-        text: "指示はできるだけ長く書けばよいのかな？　自分の答えを考えよう。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: more-02
-        text: "長さではなく、目的が明確で完成を確認できることが大切。迷うところはAIから質問してもらって、人間が決めるといいね。"
+        text: "ねえ、お願いって、できるだけ長く書かなきゃダメ？ 作文は苦手なんだけど。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: more-03
-        text: "「もっと見やすく」なら、例えば背景や文字の色のどちらか、変更する部分と変えない部分、読みやすさの確認方法を決められるね。"
+        anchor: more-02
+        text: "長さは関係ありませんよ。目的が明確で、完成を確認できることが大切です。迷うところはAIから質問してもらい、人間が決めるとよいでしょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: more-03
+        text: "よかった。「もっと見やすく」なら、背景か文字の色のどっちか、変えるとこと変えないとこ、あと読みやすいかの確かめ方を決めればいいんだ。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: more-04
-        text: "最初のお願いと書き直したお願いを並べ、採用した案と採用しなかった案の理由を、予想と実際の観察に基づいて説明してみよう。"
+        text: "そのとおりです。最初のお願いと書き直したお願いを並べ、採用した案と採用しなかった案の理由を、予想と実際の観察に基づいて説明してみてください。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
