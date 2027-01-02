@@ -7,6 +7,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {lessonManifest,readCourse} from './lesson-dsl.ts';
 import {localizeCourse,readLocale} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+import template from '@kubohiroya/turbowarp-plus-guides-template/package.json' with {type: 'json'};
+import {buildGlossary} from '@kubohiroya/turbowarp-plus-guides-template/src/specialist-glossary.mjs';
 import {translateScript} from '@kubohiroya/turbowarp-plus-guides-template/src/ui.mjs';
 import {languageLinks,localeArgument,wording,pageLinks} from './locale.mjs';
 import {buildTalkAssets} from './build-talk-assets.mjs';
@@ -130,11 +132,10 @@ if(locale){
     console.log(locale+': generated '+items.length+' talk guides.');
     process.exit();
 }
-await import('./sync-glossary.mjs');
-const {glossaryFiles} = await import('./load-specialist.mjs');
+const glossaryFiles = buildGlossary(root, course, lessons);
 await addGuideNavigation(root, course.id);
 const hash=async p=>createHash('sha256').update(await readFile(p)).digest('hex');
-const sourcePaths=['glossary.lock.json', 'story/terms.tsv', 'scripts/glossary.ts', 'scripts/load-specialist.mjs', 'scripts/specialist-glossary.mjs', 'scripts/sync-glossary.mjs', 'exercises/ds930-references.json','scripts/ds930-references.mjs','docs/'+ds930.document.teacherNotes,'story/assessment-checks.json','scripts/guide-navigation.mjs','scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','exercises/real-ai-guide.json','story/course.json','scripts/build-talk.mjs','scripts/locale.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.svg','moko-think.svg','moko-celebrate.svg'].map(f=>'story/assets/'+f)];
+const sourcePaths=['story/terms.tsv', 'exercises/ds930-references.json','scripts/ds930-references.mjs','docs/'+ds930.document.teacherNotes,'story/assessment-checks.json','scripts/guide-navigation.mjs','scripts/diagram-index-view.mjs',...player.map(file=>'scripts/'+file),'exercises/environment-capabilities.json','exercises/real-ai-guide.json','story/course.json','scripts/build-talk.mjs','scripts/locale.mjs','scripts/build-talk-assets.mjs','scripts/lesson-dsl.ts','scripts/build-diagrams.mjs',...lessons.flatMap(({entry})=>['story/'+entry.source,'story/'+entry.presentation,'exercises/units/'+entry.id+'.json']),...['pura-explain.svg','moko-think.svg','moko-celebrate.svg'].map(f=>'story/assets/'+f)];
 const files=[...glossaryFiles, ...player,'index.json','index.html','environment.html','real-ai.html','diagrams.json','../index.html','../'+ds930.document.teacherNotes,...items.map(i=>i.file),...(await readdir(path.join(output,'assets'))).map(s=>'assets/'+s)];
-await json(path.join(output,'build-manifest.json'),{version:1,issue:'kubohiroya/turbowarp-plus-guides-vibe-coding#1',course:course.id,lessons:items.length,sources:Object.fromEntries(await Promise.all(sourcePaths.map(async p=>[p,await hash(path.join(root,p))]))),files:Object.fromEntries(await Promise.all(files.map(async f=>[f,await hash(path.join(output,f))])))});
+await json(path.join(output,'build-manifest.json'),{version:1,issue:'kubohiroya/turbowarp-plus-guides-vibe-coding#1',course:course.id,lessons:items.length,template:template.version,sources:Object.fromEntries(await Promise.all(sourcePaths.map(async p=>[p,await hash(path.join(root,p))]))),files:Object.fromEntries(await Promise.all(files.map(async f=>[f,await hash(path.join(output,f))])))});
 console.log('Generated '+items.length+' talk guides and 60 diagrams.');

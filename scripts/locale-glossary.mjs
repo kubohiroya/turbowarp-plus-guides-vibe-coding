@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import YAML from 'yaml';
 import {current} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
-import {escape, findTerms, lineAnchor, places} from './glossary.ts';
+import {escape, findTerms, lineAnchor, places} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 
 export async function localeGlossary(root, locale, source, lessons) {
     const words = YAML.parse(await readFile(path.join(root, 'story/locales', locale, 'course.yml'), 'utf8'), {uniqueKeys: true}).terms;
