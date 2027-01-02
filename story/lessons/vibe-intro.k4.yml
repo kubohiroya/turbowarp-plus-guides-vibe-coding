@@ -36,17 +36,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-02
-        text: "星スプライトを1個増やし、クリアに必要な星の目標数も6に直す方法を知っている？"
+        text: "それなら、星スプライトを1個増やして、クリアに必要な星の目標数も6に直します。やり方はご存じですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-03
-        text: "うん。でも言葉でAIにお願いしてみてもできるのかな？"
+        text: "知ってるけど、めんどくさい。言葉でAIにお願いしたら、やってくれないかな？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-04
-        text: "どんな違いが出ると思う？ まずは星が何個になるか予想してみよう。"
+        text: "よい疑問ですね。どんな違いが出ると思いますか？ まずは、星が何個になるか予想してみましょう。"
         waitFor: advance
     - goto: feature
   feature:
@@ -60,9 +60,9 @@ scenes:
         styles: [pura]
         anchor: feature-01
         text:
-          - "やりたいことを言葉にしてAIに伝え、できた作品を試してみる。直感的な試作の方法を"
+          - "やりたいことを言葉にしてAIに伝え、できた作品を試してみる。このような直感的な試作の方法を、"
           - span: {text: "バイブコーディング", style: keyword}
-          - "と呼ぶことがあるよ。"
+          - "と呼ぶことがあります。"
         figure:
           asset: figure_vibe_intro
           alt: "バイブコーディング：バイブコーディングって何？：したいことをAIに伝える、AIの変更を見て動かす、人が採用するか判断"
@@ -71,22 +71,22 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-02
-        text: "アイデアをすぐ試せるんだね。AIが「できました」と言ってくれたら完成？"
+        text: "最高じゃん！ AIが「できました」って言ったら、もう完成？ おやつにしていい？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-03
-        text: "それだけでは分からないよ。AIが作ったコードを見て、動かして、採用するか自分で判断することが必要だよ。"
+        text: "それだけでは、まだ分かりません。AIが作ったコードを見て、動かして、採用するかを自分で判断することが必要です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-04
-        text: "昔からある手でブロックを直す方法も、AIと協力する方法も、最後は自分が確かめるんだね。"
+        text: "えー。手でブロックを直しても、AIに頼んでも、最後に確かめるのはぼくなの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-05
-        text: "AIを起動する必要はないよ。この教材では模擬AIの対話記録を使うから、実サービスの回答ではないんだ。"
+        text: "はい、そこは省けません。念のため、今はAIを起動しなくて大丈夫です。この教材では模擬AIの対話記録を使うので、実サービスの回答ではありません。"
         waitFor: advance
     - goto: practice
   practice:
@@ -100,27 +100,27 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。教材とは別に、星集め練習作品のA（5個）とB（6個）を開こう。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は別に展開したhistory-intro.zipの使い捨てフォルダで試そう。"
+        text: "ここにある星の数を5にするブロックは見本です。教材とは別に、星集め練習作品のA（5個）とB（6個）を開いてください。実AIで試すなら、共通の実AI導入ガイドと各単元の実AI手順へ。復元は、別に展開したhistory-intro.zipの使い捨てフォルダで試しましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-02
-        text: "Aを動かして星の数を数えるよ。予想と実際の結果をメモしよう。"
+        text: "Aを動かして、星を数えるよ。1、2、3……。予想と、ほんとの数もメモしとく。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-03
-        text: "模擬AIへのお願いは「星を5個から6個に。間隔60や他の設定は変えないで」。"
+        text: "模擬AIへのお願いは「星を5個から6個に。間隔60や他の設定は変えないで」です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-04
-        text: "模擬AIの答えは「星スプライトを1個増やし、目標数を5から6に変更しました」。本当に変わったか、Bを動かしてみよう。"
+        text: "模擬AIの答えは「星スプライトを1個増やし、目標数を5から6に変更しました」だって。ほんとかな？ Bを動かしてみる。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-05
-        text: "Bは星6個・目標数6かな？ 間隔60、移動、星1個につき得点1もAと比べて、違いを記録してね。"
+        text: "Bは星6個・目標数6でしょうか？ 間隔60、移動、星1個につき得点1もAと比べて、違いを記録してくださいね。"
         figure:
           asset: result_vibe_intro_practice_05
           alt: "左はAで、星が五つ、星の目標数は5。右はBで、星が六つ、星の目標数は6。"
@@ -129,12 +129,12 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-06
-        text: "Bの編集をしながら、前の版Aを閲覧して比べられる？"
+        text: "Bをいじってる途中でも、前の版Aをのぞいて比べられる？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-07
-        text: "Git 履歴のAの「⋯」から「この版を開く」で閲覧するだけなら、現在の編集対象Bは変えない。使い捨てコピーで復元も試してみよう。"
+        text: "はい。Git 履歴のAの「⋯」から「この版を開く」で閲覧するだけなら、現在の編集対象Bは変わりません。使い捨てコピーで復元も試しましょう。"
         figure:
           asset: result_vibe_intro_practice_07
           alt: "履歴の A の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」がある。"
@@ -143,12 +143,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-08-author
-        text: "配布した履歴には、この練習フォルダだけで使う架空のGit記録者を設定してあるよ。未設定なら実技ページの準備手順を確認しよう。GitHubへのログインは不要だよ。"
+        text: "配布した履歴には、この練習フォルダだけで使う架空のGit記録者を設定してあります。未設定なら、実技ページの準備手順を確認してください。GitHubへのログインは不要です。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-08
-        text: "未保存・未コミットの変更がないか確認しよう。「この版に戻す…」を選び、対象と差分を確認して、自分で「復元してコミット」を押してね。"
+        text: "未保存・未コミットの変更がないか確認してください。「この版に戻す…」を選び、対象と差分を確認して、自分で「復元してコミット」を押します。"
         figure:
           asset: result_vibe_intro_practice_08
           alt: "「この版に戻す…」の画面。変更されるファイルの一覧があり、「復元してコミット」が赤い枠で囲まれている。"
@@ -157,7 +157,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-09
-        text: "「作品を再読込」で再読み込みして動かしたら星は5個かな？ 履歴にはBも残っているか、リモートは変わっていないかを見て記録するよ。"
+        text: "「作品を再読込」で読み直して、動かしたら星は5個かな？ 履歴にBも残ってるか、リモートが変わってないかも見て、書いとくね。"
         figure:
           asset: result_vibe_intro_practice_09
           alt: "履歴のいちばん上に復元のコミットがあり、その下に B: 星を6個に変更、A: 基準の5個 が残っている。"
@@ -166,7 +166,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-10
-        text: "復元UIが見つからない場合は模擬資料の履歴図を読もう。その場合は実機での復元は未実施と記録してね。"
+        text: "復元UIが見つからない場合は、模擬資料の履歴図を読んでください。その場合は「実機での復元は未実施」と記録しましょうね。"
         waitFor: advance
     - goto: more
   more:
@@ -179,32 +179,32 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: more-01
-        text: "AIが作ったものなら、作者になるのはAIなの？"
+        text: "ねえ、AIが作ったなら、作者はAIになるの？ ぼくの名前、入れちゃダメ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-02
-        text: "AIを使ったことは明示しよう。素材の権利も確かめよう。どんな変更を採用し公開するかを決めるのは人間だよ。"
+        text: "まず、AIを使ったことは明示しましょう。素材の権利も確かめてください。どんな変更を採用し公開するかを決めるのは、人間です。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-03
-        text: "問題。Aに復元するとBの履歴も消えるかな？ 保存せずに履歴を見るだけなら、Bの作品も変わるのかな？"
+        text: "では問題です。Aに復元するとBの履歴も消えるでしょうか？ 保存せずに履歴を見るだけなら、Bの作品も変わるでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-04
-        text: "復元はAと同じ内容の新しい記録。Bの履歴は残る。閲覧するだけなら今の編集対象は変わらないんだね。"
+        text: "テストはやだなあ……。えっと、復元はAと同じ中身の新しい記録だから、Bの履歴は残る。見るだけなら、今いじってるのは変わらない！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-05
-        text: "今回の予想・操作・観察・判断を書き残そう。会話を最後まで進めても、実験したことにはならないよ。"
+        text: "大正解です！ 今回の予想・操作・観察・判断を書き残しましょう。念のため、会話を最後まで進めても、実験したことにはなりませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-06
-        text: "次の単元ではもっと小さく具体的にお願いして、AIと自分で作っていこう！"
+        text: "分かったってば。次は、もっと小さく具体的にお願いして、AIに楽させてもらおうっと！"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

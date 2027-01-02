@@ -28,30 +28,30 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-01
-        text: "AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。"
+        text: "AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。やった、寝ててよかった！"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: motivation-02
-        text: "よかったね。でも、お願いしていない部分まで変えていないかな？ 頼んでないのに部屋が片づいてたら、それはそれでこわいし。"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: motivation-03
-        text: "終了の画面が出たら合格じゃないの？"
+        text: "それは何よりです。でも、お願いしていない部分まで変えていないでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: motivation-04
-        text: "プレイ中の移動や星の得点は変えない約束だったよね。どこを見れば安心して採用できるか予想してみよう。"
+        anchor: motivation-03
+        text: "えー、終了の画面が出たら合格じゃないの？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: motivation-04
+        text: "プレイ中の移動や星の得点は変えない、という約束でしたね。どこを見れば安心して採用できるか、予想してみてください。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: motivation-05
-        text: "そうか。結果だけじゃなく、変更したブロックと試した動作も見ないとね。"
+        text: "あ、頼んでないのに部屋が片づいてたら、ちょっとこわいもんね。変わったブロックと、動かしたときの様子も見なきゃ。"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,10 +61,10 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-01
-        text: "やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめよう。"
+        text: "やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -75,36 +75,36 @@ scenes:
           - span: {text: "ブランチ", style: keyword}
           - "は変更する作業の流れ、"
           - span: {text: "PR", style: keyword}
-          - "は変更を取り込んでほしいという提案だね。"
+          - "は変更を取り込んでほしいという提案です。"
         figure:
           asset: figure_vibe_pr_review
           alt: "AIに仕事を任せてレビューしよう：Issue：仕事の内容、ブランチ：変更の作業場所、PR：取り込みを提案する"
           caption: "AIに仕事を任せてレビューしよう"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-03
-        text: "エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合がある。権限によって出来ることは違うよ。"
+        text: "エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合があります。権限によって出来ることは違いますので、ご注意くださいね。"
         waitFor: advance
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: feature-04
-        text: "CIは自動検査・ビルドを行う仕組み。緑の合格表示は、その検査に通ったという意味なんだ。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: feature-05
-        text: "CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれない。"
+        text: "CIってやつが緑なら合格だよね？ 自動で検査とビルドをしてくれるんでしょ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: feature-06
-        text: "レビューは、Issueに書いた条件、変更、検査の結果、実際の動作を照らし合わせることだね。"
+        anchor: feature-05
+        text: "緑は、その検査に通ったという意味です。CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれません。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: feature-06
+        text: "じゃあレビューって、Issueの条件と、変更と、検査の結果と、ほんとの動きを並べて見ることか。四つもある……。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: feature-07
-        text: "マージは変更を取り込む操作。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出そう。"
+        text: "四つあるから安心なんです。マージは変更を取り込む操作です。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出しましょう。"
         waitFor: advance
     - goto: practice
   practice:
@@ -118,22 +118,22 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできるよ。認証なしなら模擬PRと固定CIを使おう。実際の送信やCI実行とは別だね。"
+        text: "ここにある星の数を5にするブロックは見本です。共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできます。認証なしなら、模擬PRと固定CIを使ってください。実際の送信やCI実行とは別のものです。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-02
-        text: "開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3だよ。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」。"
+        text: "開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3です。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」です。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-03
-        text: "AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。緑の旗で表示が消え、次の結果を正しく表示することも確認条件にしよう。許可のないpushやmergeはしない。"
+        text: "AIへの指示には、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告を書きます。緑の旗で表示が消え、次の結果を正しく表示することも確認条件です。許可のないpushやmergeはしません。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-04
-        text: "まず、固定されたPRの差分を読み、終了画面以外のコードまで変えた案がないか探そう。その理由も考えてね。"
+        text: "固定されたPRの差分を読んだよ。片方だけ、終了画面じゃないコードまで変わってる！ なんで？ 頼んでないのに。"
         figure:
           asset: blocks_pr_review_overchange
           alt: "end-screen-overchange.sb3 のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」が赤い枠で囲まれています。左向き矢印キーは-5のままで、Issueは終了表示だけです。"
@@ -142,12 +142,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-05
-        text: "CIの記録を読み、何を検査したかと、何が未確認かを分けて書く。報告だけでなく、実際の検査結果が証拠だよ。"
+        text: "よく見つけましたね。次はCIの記録を読み、何を検査したかと、何が未確認かを分けて書いてください。報告だけでなく、実際の検査結果が証拠です。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-06
-        text: "提案のSB3を別タブで開こう。緑の旗で結果表示が隠れるか、移動と得点が正常かを確認。星を残して時間切れまで待つとTIME UPが出るね。"
+        text: "提案のSB3を別タブで開いて、緑の旗。結果の表示は隠れて、移動と得点も普通。星を残して待ってたら、時間切れでTIME UPが出た！"
         figure:
           asset: result_vibe_pr_review_practice_06
           alt: "左は開始直後で、結果の表示はなく、残り時間20。右は星を残して0秒になった後で、TIME UP の表示が出ている。"
@@ -156,7 +156,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-07
-        text: "TIME UPの直後に再び緑の旗を押そう。20秒・0点・プレイ中に戻り、古いTIME UPが消える？　続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめてね。"
+        text: "TIME UPの直後に、再び緑の旗を押してください。20秒・0点・プレイ中に戻り、古いTIME UPは消えますか？ 続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめましょう。"
         figure:
           asset: result_vibe_pr_review_practice_07
           alt: "左は TIME UP の直後に緑の旗を押した画面で、20秒、0点、プレイ中に戻り、結果の表示は消えている。右は星を五つ集めた後で、CLEAR の表示が出ている。"
@@ -165,22 +165,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: practice-07a
-        text: "クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかな。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが回帰テストだね。"
+        text: "念のため、クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかも見てください。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが、回帰テストです。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-07b
-        text: "期待と実際の観察を記録したら採否を決めよう。実際に試せない動作は未実施。余計な変更や回帰する不具合があれば修正要求を書くよ。"
+        text: "期待と実際の観察を記録したら、採否を決めましょう。実際に試せない動作は未実施とします。余計な変更や回帰する不具合があれば、修正要求を書いてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-08
-        text: "修正要求の例は「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残る場合も報告しよう。"
+        text: "じゃあ、こう書く。「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残ってたら、それも言うね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-09
-        text: "もし更新されたPRなら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認しよう。"
+        text: "申し分のない修正要求です。PRが更新されたら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認してくださいね。"
         waitFor: advance
     - goto: more
   more:
@@ -190,30 +190,30 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: more-01
-        text: "問題。自動検査に合格したけれど、Issueにない変更があった。すぐマージする？"
+        text: "問題です。自動検査に合格したけれど、Issueにない変更がありました。すぐマージしますか？"
         waitFor: advance
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: more-02
-        text: "しないよ。何が変わったかを確認し、修正を求める。検査の限界も考えよう。"
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        anchor: more-03
-        text: "公開PRは接続なしでも読める場合があるよ。確認済みの印は送信とは別。実際の送信は環境別能力表で権限を確かめてね。"
+        text: "しない！ 何が変わったか見て、直してもらう。検査は、見てないところのことは教えてくれないもんね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
-        anchor: more-04
-        text: "レビューの練習は紙やメモだけでもできる。送信やマージをしなくても、根拠を示して判断できたら学べたことになるね。"
+        anchor: more-03
+        text: "大正解です。ちなみに、公開PRは接続なしでも読める場合があります。確認済みの印は送信とは別です。実際の送信は、環境別能力表で権限を確かめてからにしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: more-04
+        text: "送信もマージもしなくていいなら、紙のメモだけでもレビューの練習になる？ 理由を言えれば合格？"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: more-05
-        text: "最後は人間が採否とマージを決めよう。"
+        text: "はい、根拠を示して判断できたら、学べたことになります。最後は、人間が採否とマージを決めましょう。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -17,18 +17,18 @@ figures:
 lines:
   review-diff-motivation-01:
     ja: AIに「星を1個増やして」と頼んだら、「星を6個にしました」と返ってきたよ。1個増やすのと6個にするのは同じ……かな？ 数え直そう。
-    en: I asked the AI, "Add one star," and it answered, "I made it 6 stars." Is adding one the same as making it 6? …Let me count again.
+    en: I asked the AI, "Add one star," and it answered, "I made it 6 stars." Is adding one the same as making it 6? ...Let me count again.
   review-diff-motivation-02:
-    ja: やったね！ でも、その報告だけで作品がどう変わったか分かるかな？
-    en: Great! But does that report alone tell you how the project changed?
+    ja: 星は5個でしたから、合っていそうですね。ところで、その報告だけで、作品がどう変わったか分かるでしょうか？
+    en: There were 5 stars, so it sounds right. But does that report alone tell you how the project changed?
   review-diff-motivation-03:
-    ja: あれ？ 星は6個だけど、並びが前より狭い。それに別のスプライトまで変わったみたい。
+    ja: あれ？ 星は6個だけど、並びが前より狭い。それに、別のスプライトまで変わってるっぽいよ。
     en: Huh? There are 6 stars, but they're closer together than before. And it looks like another sprite changed too.
   review-diff-motivation-04:
-    ja: 星の数を増やすだけなら、間隔やほかの動きは変える必要があるかな？ まず予想を書いてみよう。
-    en: If you're only adding a star, does the spacing or any other behavior need to change? Write down your prediction first.
+    ja: よく気づきましたね！ 星の数を増やすだけなら、間隔やほかの動きを変える必要はあるでしょうか？ まず、予想を書いてみてください。
+    en: You noticed that well! If you are only adding a star, does the spacing or any other behavior need to change? Please write down your prediction first.
   review-diff-feature-01:
-    ja: AIが何を変えたかは「差分」で調べよう。差分とは、変更前と変更後で違う部分のことだよ。
+    ja: AIが何を変えたかは「差分」で調べましょう。差分とは、変更前と変更後で違う部分のことです。
     en:
       - To find out what the AI changed, look at the "
       - span:
@@ -38,7 +38,7 @@ lines:
       - span:
           text: diff
           style: keyword
-      - ' shows what''s different '
+      - " shows what is different "
       - span:
           text: before and after a change
           style: keyword
@@ -51,29 +51,29 @@ lines:
         ja: AIが書いたコードを読もう
         en: Read the code the AI wrote
   review-diff-feature-02:
-    ja: 文章で見ると5が6になったのは分かるけど、どのブロックに対応しているのかな？
-    en: As text, I can see that 5 became 6. But which block does that match?
+    ja: 5が6になったのは、文字で見れば分かるよ。でも、どのブロックのことなの？
+    en: As text, I can see that 5 became 6. But which block is it?
   review-diff-feature-03:
-    ja: Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できる。コードの場所が分かるね。
-    en: If you open a supported project folder in Plus Editor, you can see the block differences for each sprite, so you know where the code is.
+    ja: Plus Editorで対応する作品フォルダを開くと、スプライトごとのブロック差分を確認できます。コードの場所が一目で分かるんですよ。わたしは毎日でも眺めていられます。
+    en: If you open a supported project folder in Plus Editor, you can see the block differences for each sprite, so you know at a glance where the code is. I could look at them every day.
   review-diff-feature-04:
-    ja: 差分では、星の個数も間隔も変わっている。でも、AIの説明には間隔の話がなかった。
-    en: The diff shows that both the number of stars and the spacing changed. But the AI's explanation didn't mention the spacing.
+    ja: 差分だと、星の個数も間隔も変わってる。でもAIの説明に、間隔の話なんてなかったよ。言ってよ！
+    en: The diff shows that both the number of stars and the spacing changed. But the AI never mentioned the spacing. It should've told me!
   review-diff-feature-05:
-    ja: そう。差分は何が変わったかを示す。でも、変更の理由や正しさは、それだけでは証明できない。要求と実行結果を照らし合わせよう。
-    en: Right. A diff shows what changed. But it can't prove the reason for a change, or that it's correct. Compare it with the request and with what happens when you run it.
+    ja: ええ。差分は何が変わったかを示します。ただ、変更の理由や正しさまでは、それだけでは証明できません。要求と実行結果を照らし合わせましょう。
+    en: Yes. A diff shows what changed. However, it cannot prove the reason for a change, or that it is correct. Please compare it with the request and with what happens when you run it.
   review-diff-practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。会話のタブは残して、別タブで練習作品を開こう。固定例は模擬AI応答で、AIへの送信はないよ。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てね。
-    en: The block here that sets the number of stars to 5 is just a sample. Keep the conversation tab, and open the practice projects in another tab. The fixed examples are answers from a mock AI, and nothing is sent to an AI. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit.
+    ja: ここにある星の数を5にするブロックは見本です。会話のタブは残して、別タブで練習作品を開いてください。固定例は模擬AI応答で、AIへの送信はありません。実AIを使うなら、共通の実AI導入ガイドと各単元の実AI手順を見てくださいね。
+    en: The block here that sets the number of stars to 5 is just a sample. Please keep the conversation tab, and open the practice projects in another tab. The fixed examples are answers from a mock AI, and nothing is sent to an AI. For a real AI, see the shared real-AI setup guide and the real-AI steps for each unit.
   review-diff-practice-02:
-    ja: 指示はこうするね。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。
-    en: 'My request will be: "Change only the number of stars, from 5 to 6. Don''t change the spacing of 60 or any other sprite. Tell me what you changed and how to check it."'
+    ja: 今度はこう頼むよ。「星の個数だけ5から6へ。間隔60や他のスプライトは変えない。変更箇所と確かめ方を教えて」。
+    en: "This time I'll ask like this: \"Change only the number of stars, from 5 to 6. Don't change the spacing of 60 or any other sprite. Tell me what you changed and how to check it.\""
   review-diff-practice-03:
-    ja: 基準版と星の数だけ変えた版を見比べよう。Git対応環境なら、作業コピーのGitパネルからブロック差分を開こう。
-    en: Compare the base version with the one where only the number of stars changed. If you can use Git, open the block differences from the Git panel of your working copy.
+    ja: 基準版と、星の数だけ変えた版を見比べてください。Git対応環境なら、作業コピーのGitパネルからブロック差分を開けますよ。
+    en: Please compare the base version with the one where only the number of stars changed. If you can use Git, open the block differences from the Git panel of your working copy.
   review-diff-practice-04:
-    ja: 次は過剰変更版を読むね。個数5から6、間隔60から50、それ以外のスプライトの変更を一つずつ探そう。
-    en: 'Next I''ll read the version that changes too much. Let''s find each change: 5 to 6 stars, spacing 60 to 50, and the changes in other sprites.'
+    ja: 次は過剰変更版。まちがい探しだね！ 個数5から6、間隔60から50、それと、別のスプライトも変わってる。
+    en: Next is the version that changes too much. Spot the difference! 5 to 6 stars, spacing 60 to 50, and another sprite changed too.
     figure:
       alt:
         ja: 過剰変更版の星2の台本。はじめの「x座標を-50、y座標を0にする」が赤い枠で囲まれています。星どうしの間隔が60から50に変わっています。
@@ -82,11 +82,11 @@ lines:
         ja: 過剰変更版の星2は x座標が-50（赤い枠）。基準版は-60
         en: In the version that changes too much, star 2 is at x -50 (red frame). In the base version it's at -60
   review-diff-practice-05:
-    ja: 各版を同じ条件で実行するよ。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してね。
-    en: Run each version under the same conditions. Record your predictions and measurements of how the number of stars, the spacing and the existing controls changed.
+    ja: 各版を、同じ条件で実行しましょう。星の数、間隔、既存の操作がどう変わったか、予想と実測を記録してくださいね。
+    en: Please run each version under the same conditions. Record your predictions and measurements of how the number of stars, the spacing and the existing controls changed.
   review-diff-practice-06:
-    ja: コメントはこうかな。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。
-    en: How about this comment? "6 stars is what I asked for. The spacing of 50 and the change to another sprite are not. Please put the spacing back to 60, undo the extra changes, and try it again."
+    ja: コメントはこう。「個数6は要求どおり。間隔50と別のスプライト変更は要求外。間隔60へ戻して余分な変更を取り消し、再度試してください」。頼んでない料理が来たときみたいに、ていねいに。
+    en: Here's my comment. "6 stars is what I asked for. The spacing of 50 and the change to another sprite are not. Please put the spacing back to 60, undo the extra changes, and try it again." Nice and polite, like when the wrong dish comes.
     figure:
       alt:
         ja: 過剰変更版のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」と、左向き矢印キーの「x座標を-8ずつ変える」が赤い枠で囲まれています。基準版はどちらも5歩です。
@@ -95,20 +95,20 @@ lines:
         ja: 要求外の「別のスプライト」の変更（赤い枠：右8・左-8）
         en: 'The change to another sprite that nobody asked for (red frames: 8 to the right, -8 to the left)'
   review-diff-practice-07:
-    ja: 変更の事実と理由、修正の要求が伝わるいいコメントだね。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しよう。
-    en: That's a good comment. It gives the facts, the reasons and what to fix. If you can't open the differences yourself, compare the fixed ones, and record that you didn't use Git.
+    ja: 変更の事実と理由、修正の要求が伝わる、とてもよいコメントです。実際に差分を開けない場合は、固定差分の比較をして、Git操作は未実施と記録しましょう。
+    en: That is a very good comment. It gives the facts, the reasons and what to fix. If you cannot open the differences yourself, please compare the fixed ones, and record that you did not use Git.
   review-diff-more-01:
-    ja: 差分が小さくても、元の機能が壊れていれば採用できないね。
-    en: Even if the differences are small, I can't accept them if they break something that worked.
+    ja: 差分がちょっとなら、見なくても採用でいい？ ……あ、元の機能が壊れてたらダメか。
+    en: If the differences are tiny, can I accept them without looking? ...Oh, not if they break something that worked.
   review-diff-more-02:
-    ja: 逆に大きな差分が必要な場合もある。大きいから悪いと決めつけず、理由とテストを確認するよ。
-    en: And sometimes a big change is needed. Don't assume it's bad because it's big. Check the reason and the tests.
+    ja: そのとおりです。逆に、大きな差分が必要な場合もあります。大きいから悪いと決めつけず、理由とテストを確認してくださいね。
+    en: That is right. And sometimes a big change is needed. Please do not assume it is bad because it is big. Check the reason and the tests.
   review-diff-more-03:
-    ja: では、星の個数だけを6にしても星同士が重なる場合は、何を調べてどんなコメントを書く？
+    ja: では、星の個数だけを6にしても星同士が重なる場合は、何を調べて、どんなコメントを書きますか？
     en: So what if you change only the number of stars to 6, but the stars overlap? What would you look into, and what comment would you write?
   review-diff-more-04:
-    ja: 原因を確認して、星が重なったことと再現手順を伝える。間隔変更の必要性は、理由を聞いてから判断するね。
-    en: I'd check the cause, and tell them that the stars overlapped and how to reproduce it. I'd ask for the reason before deciding whether the spacing needs to change.
+    ja: なんで重なったか見て、「重なったよ」ってことと、どうやったらそうなるかを書く。間隔を変えていいかは、理由を聞いてから決めるね。
+    en: I'd look at why, and write that they overlapped and how to make it happen. I'd ask for the reason before deciding whether the spacing can change.
   review-diff-more-05:
-    ja: AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しよう！
-    en: Let's compare three things, the AI's report, the differences and the result of running it, and accept only the changes we're satisfied with!
+    ja: 申し分ありません。AIの報告と差分、実行結果の三つを照らし合わせて、納得した変更だけを採用しましょう！
+    en: I could not ask for more. Let us compare three things, the AI's report, the differences and the result of running it, and accept only the changes we are satisfied with!

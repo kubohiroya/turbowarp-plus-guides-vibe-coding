@@ -18,29 +18,29 @@ figures:
       en: 'Project folder: split into files'
 lines:
   motivation-01:
-    ja: AIと作品を作るなら、僕もAIも同時に直したほうが早いのかな？
-    en: If I'm making a project with an AI, wouldn't it be quicker if we both edited it at the same time?
+    ja: AIと作るなら、ぼくもAIも同時に直したほうが早いんじゃない？ 二人がかりで、ぱぱっと。
+    en: If I'm making it with an AI, isn't it quicker if we both edit at the same time? Two of us, done in a flash.
   motivation-02:
-    ja: おやつの最後の一個を二人で取り合うみたいだね。もしプラとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思う？
-    en: That's like two people reaching for the last cookie. If you and the AI saved the same script with different contents, which one do you think would be left?
+    ja: おやつの最後の一個を、二人で取り合うようなものですよ。もしモコとAIが同じスクリプトを違う内容で保存したら、どちらが残ると思いますか？
+    en: That is like two people reaching for the last cookie. If you and the AI saved the same script with different contents, which one do you think would be left?
   motivation-03:
-    ja: まだ保存していなかった僕の編集が失われたら困るな。どうやって渡せばいいんだろう。
-    en: I'd hate to lose edits I hadn't saved yet. How should I hand the project over?
+    ja: えっ、まだ保存してないぼくの分が消えるのはやだ！ じゃあ、どうやって渡せばいいの？
+    en: What? I don't want to lose my unsaved part! So how do I hand it over?
   motivation-04:
-    ja: 作品をどこに置いているかから考えよう。
-    en: Let's start with where your project is kept.
+    ja: ご安心ください。まず、作品をどこに置いているかから考えましょう。
+    en: Please do not worry. Let us start with where your project is kept.
   feature-01:
-    ja: SB3は作品をひとまとめにしたファイル。作品フォルダは、内容をいくつかのファイルに分けた形式なんだ。
+    ja: SB3は、作品をひとまとめにしたファイルです。作品フォルダは、内容をいくつかのファイルに分けた形式です。
     en:
-      - 'An '
+      - "An "
       - span:
           text: SB3
           style: keyword
-      - ' is a file with the whole project packed into one. A '
+      - " is a file with the whole project packed into one. A "
       - span:
           text: project folder
           style: keyword
-      - ' has the contents split into several files.'
+      - " has the contents split into several files."
     figure:
       alt:
         ja: バイブコーディング：AIと作品を共有しよう：SB3：作品を1ファイルにまとめる、作品フォルダ：内容をファイルに分ける
@@ -49,32 +49,32 @@ lines:
         ja: AIと作品を共有しよう
         en: Share your project with an AI
   feature-02:
-    ja: project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があるよ。
-    en: project.source.json has the project data, assets has the images and sounds, and sb3-source.json has the information for exporting an SB3.
+    ja: project.source.jsonには作品データ、assetsには画像や音、sb3-source.jsonにはSB3書き出しに関わる情報があります。実に美しい……。
+    en: project.source.json has the project data, assets has the images and sounds, and sb3-source.json has the information for exporting an SB3. How beautiful...
   feature-03:
-    ja: Editorでブロックを動かしても、保存する前は未保存の編集なんだね。外のフォルダに保存した内容とは違うことがある。
-    en: So even if I move blocks in the Editor, those are unsaved edits until I save. They can differ from what's in the folder outside.
+    ja: 美しいかなあ……。じゃあ、Editorでブロックを動かしても、保存するまでフォルダのほうは変わらないの？
+    en: Beautiful? If you say so... So if I move blocks in the Editor, the folder doesn't change until I save?
   feature-04:
-    ja: ブラウザ内のOPFSは、ブラウザが管理する保存領域。ローカルフォルダやcloneしたGitリポジトリとは同じ場所じゃないよ。
-    en: OPFS, inside the browser, is storage that the browser manages. It isn't the same place as a local folder or a cloned Git repository.
+    ja: はい、保存する前は未保存の編集です。また、ブラウザ内のOPFSはブラウザが管理する保存領域で、ローカルフォルダやcloneしたGitリポジトリとは別の場所です。
+    en: That is right, they are unsaved edits until you save. Also, OPFS, inside the browser, is storage that the browser manages. It is not the same place as a local folder or a cloned Git repository.
   feature-05:
-    ja: AIを開くだけで、その領域を読めると思っていたよ。
-    en: I thought an AI could read it as soon as I opened the AI.
+    ja: AIを開けば、そこも勝手に読んでくれると思ってた。
+    en: I thought the AI would just read that too, once I opened it.
   feature-06:
-    ja: 使いたいAIや環境の利用条件、実際に許可されたアクセス先を確認してね。作品フォルダの場所や権限を勝手に広げない。
-    en: Check the terms of the AI and the environment you want to use, and what you've actually allowed it to access. Don't widen the project folder's location or its permissions without asking.
+    ja: いいえ。使いたいAIや環境の利用条件と、実際に許可されたアクセス先を確認してください。作品フォルダの場所や権限を、勝手に広げてはいけません。
+    en: No. Please check the terms of the AI and the environment you want to use, and what you have actually allowed it to access. Do not widen the project folder's location or its permissions without asking.
   feature-07:
-    ja: パスワードや秘密は渡さない。それに公開やGitHubの更新まで許可する必要はないよね。
-    en: I won't hand over passwords or secrets. And there's no need to allow publishing or updating GitHub as well, right?
+    ja: パスワードとか秘密は渡さない。公開やGitHubの更新も、許可しなくていいんだよね？
+    en: I won't hand over passwords or secrets. And I don't have to allow publishing or updating GitHub either, right?
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。教材と練習作品は別に開こう。source-folders.zipからbaseを複製するよ。環境別能力表を見て固定資料か実AIを選ぼう。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。
-    en: The block here that sets the number of stars to 5 is just a sample. Open the lesson and the practice project separately. Copy base from source-folders.zip. Look at the table of what each environment can do, and choose the fixed materials or a real AI. For a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit.
+    ja: はい。ここにある星の数を5にするブロックは見本です。教材と練習作品は別に開きましょう。source-folders.zipからbaseを複製し、環境別能力表を見て、固定資料か実AIを選んでください。実AIは共通の実AI導入ガイドと各単元の実AI手順へ。
+    en: That is right. The block here that sets the number of stars to 5 is just a sample. Open the lesson and the practice project separately. Please copy base from source-folders.zip, look at the table of what each environment can do, and choose the fixed materials or a real AI. For a real AI, go to the shared real-AI setup guide and the real-AI steps for each unit.
   practice-02:
-    ja: 練習作品を停止して、編集を保存する。未保存やコミットしていない変更を確認し、AIとの同時書き込みを避けよう。
-    en: I'll stop the practice project and save my edits. I'll check for unsaved or uncommitted changes, so the AI and I don't write at the same time.
+    ja: 練習作品を止めて、保存したよ。保存やコミットを忘れてる変更もなし。これで、AIと同時に書いちゃうこともないね。
+    en: I stopped the practice project and saved it. Nothing left unsaved or uncommitted. Now the AI and I won't write at the same time.
   practice-03:
-    ja: 依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」。今回はspeed-8の固定変更Bでも試せるよ。
-    en: 'The request is: "Change only the block for moving right, from 5 to 8. Don''t change anything else. Explain what you changed. Don''t sync, publish or merge." You can also try it this time with the fixed change B, speed-8.'
+    ja: 依頼は「右移動のブロックだけ5から8。ほかは変えない。変更箇所を説明して。同期・公開・マージはしない」です。今回は、speed-8の固定変更Bでも試せますよ。
+    en: "The request is: \"Change only the block for moving right, from 5 to 8. Don't change anything else. Explain what you changed. Don't sync, publish or merge.\" You can also try it this time with the fixed change B, speed-8."
     figure:
       alt:
         ja: 基準版のプレイヤーの、右向き矢印キーが押されたときの台本。もし演出中が0かつ状態がプレイ中なら、x座標を5ずつ変える。この「x座標を5ずつ変える」が赤い枠で囲まれています。
@@ -83,11 +83,11 @@ lines:
         ja: 変えてよいのは右移動の「x座標を5ずつ変える」だけ（赤い枠）
         en: The only thing that may change is "change x by 5" for moving right (red frame)
   practice-04:
-    ja: 外からの変更を試すなら、停止・保存済みのAへspeed-8のproject.source.jsonだけをコピー。書き込み終了後、変更反映や「外部変更を確認」を観察しよう。
-    en: To try a change from outside, copy only project.source.json from speed-8 into A, which is stopped and saved. After it's written, watch how the change comes in, or use "Check for External Changes".
+    ja: 外からの変更を試すなら、停止・保存済みのAへ、speed-8のproject.source.jsonだけをコピーしてください。書き込み終了後、変更反映や「外部変更を確認」を観察しましょう。
+    en: To try a change from outside, please copy only project.source.json from speed-8 into A, which is stopped and saved. After it is written, watch how the change comes in, or use "Check for External Changes".
   practice-05:
-    ja: Bは右移動だけが8歩に部分反映される場合があるよ。全体を再読み込みせず、右8歩、他の方向5歩、星5個のままかを確かめよう。
-    en: In B, sometimes only moving right is updated to 8 steps. Without reloading everything, check that right moves 8, the other directions 5, and there are still 5 stars.
+    ja: Bは、右移動だけが8歩に変わることもあるんだね。全体を読み直さなくても、右8歩、他の方向5歩、星5個のまま。見たよ！
+    en: "In B, sometimes only moving right changes to 8 steps. Without reloading everything: right is 8, the other directions 5, and still 5 stars. I checked!"
     figure:
       alt:
         ja: 左は開始位置-210から右矢印を1回押した後で、x座標は-202。右は続けて左矢印を1回押した後で、-207。星はどちらも五つ。
@@ -96,17 +96,17 @@ lines:
         ja: 反映後のB：右は8歩、左は5歩、星は5個のまま
         en: 'B after the change came in: right moves 8 steps, left moves 5, and there are still 5 stars'
   practice-06:
-    ja: Cは競合の練習専用コピーだよ。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーする。何が失われそうかな？
-    en: C is a copy just for practicing conflicts. I change B's 8 steps to the right to 9 in the Editor, don't save, and copy only project.source.json from six-stars in from outside. What do you think I could lose?
+    ja: Cは競合の練習専用コピーです。Bの右8歩をEditor内で9歩に編集し、保存せず、外からsix-starsのproject.source.jsonだけをコピーします。何が失われそうでしょうか？
+    en: C is a copy just for practicing conflicts. Change B's 8 steps to the right to 9 in the Editor, do not save, and copy only project.source.json from six-stars in from outside. What do you think could be lost?
   practice-07:
-    ja: 外部変更の通知から「比較して選ぶ…」が利用できれば、両方を見よう。Editorの未保存の9歩を残したまま、ここで止めるよ。上書きや破棄はしない。
-    en: If the notice about external changes offers "Compare and Choose…", let's look at both. Keep your unsaved 9 steps in the Editor, and stop here. Don't overwrite or discard anything.
+    ja: ぼくが直した9歩だ！ 外部変更の通知に「比較して選ぶ…」があったら、両方見るね。未保存の9歩は残したまま、ここで止める。上書きも破棄もしない。
+    en: My 9 steps! If the notice about external changes offers "Compare and Choose…", I'll look at both. I'll keep my unsaved 9 steps and stop here. No overwriting, no discarding.
   practice-08:
-    ja: DではCと別の、停止・保存済みの新しいbaseコピーを使う。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になるよ。
-    en: For D, I use a new copy of base, separate from C, that's stopped and saved. When I copy in only project.source.json from six-stars, a star sprite is added, so the whole project has to be reloaded.
+    ja: Dでは、Cと別の、停止・保存済みの新しいbaseコピーを使ってください。six-starsのproject.source.jsonだけを外からコピーすると、星スプライトの追加で全体の再読み込みが必要になります。
+    en: For D, please use a new copy of base, separate from C, that is stopped and saved. When you copy in only project.source.json from six-stars, a star sprite is added, so the whole project has to be reloaded.
   practice-09:
-    ja: Dの「作品全体を再読み込み」で星が5個から6個になるか確認。この教材タブは閉じないよ。固定資料だけなら実機操作は未実施と記録しよう。
-    en: In D, use "Reload Whole Project" and check that the stars go from 5 to 6. Don't close this lesson tab. If you only used the fixed materials, record that you didn't do it on a real machine.
+    ja: Dで「作品全体を再読み込み」したら、星が5個から6個になるかな？ この教材タブは閉じちゃダメ、と。固定資料だけで済ませたら、実機操作は未実施って書くよ。
+    en: In D, if I use "Reload Whole Project", do the stars go from 5 to 6? And I mustn't close this lesson tab. If I only use the fixed materials, I'll write that I didn't do it on a real machine.
     figure:
       alt:
         ja: 左は再読み込みの前で、星が五つ。右は再読み込みして開始した後で、星が六つ、星の目標数は6。
@@ -115,17 +115,17 @@ lines:
         ja: 再読み込みの前と後：星が5個から6個になる
         en: 'Before and after reloading: the stars go from 5 to 6'
   more-01:
-    ja: 同じ作品を同時に直さず、どちらがいつ変更するか決めると安心だね。
-    en: It's safer to agree on who changes what and when, instead of fixing the same project at the same time.
+    ja: 同時に直さないで、どっちがいつ変えるか決めとけばいいのか。順番こだね。
+    en: So we don't fix it at the same time. We agree on who changes what and when. We take turns.
   more-02:
-    ja: 問題。Editorで未保存の編集がある状態で、AIがフォルダを書き換えたらすぐ上書きしていい？
-    en: Question. There are unsaved edits in the Editor, and the AI rewrites the folder. Is it OK to overwrite straight away?
+    ja: 問題です。Editorで未保存の編集がある状態で、AIがフォルダを書き換えました。すぐ上書きしてよいでしょうか？
+    en: Here is a question. There are unsaved edits in the Editor, and the AI rewrites the folder. Is it OK to overwrite straight away?
   more-03:
-    ja: だめだね。未保存編集を保護して差分を比べる。保存・停止・対象の確認ができるまで外での変更を行わない。
-    en: No. Protect the unsaved edits and compare the differences. Don't make changes from outside until you've saved, stopped and checked the target.
+    ja: ダメ！ 未保存の編集を守って、差分を比べる。保存・停止・対象の確認ができるまで、外から変えさせない。ぼくの9歩がかかってるからね。
+    en: No! Protect the unsaved edits and compare the differences. Nobody changes anything from outside until I've saved, stopped and checked the target. My 9 steps are at stake.
   more-04:
-    ja: OPFSが外部AIから直接読めるとも決めつけないでね。対応した連携か、許可された練習コピーか、固定資料を使おう。
-    en: And don't assume an outside AI can read OPFS directly. Use a supported connection, a practice copy you've allowed, or the fixed materials.
+    ja: 頼もしいです！ 大事なことなので、もう一度。OPFSを外部AIが直接読めるとは決めつけないでください。対応した連携か、許可された練習コピーか、固定資料を使いましょう。
+    en: "Very reassuring! This is important, so let me say it again: please do not assume an outside AI can read OPFS directly. Use a supported connection, a practice copy you have allowed, or the fixed materials."
   more-05:
-    ja: 今回のB、C、Dでは何が起きたか、どの操作が実際にできて、どれを資料で確かめたかを分けて記録しよう。
-    en: Let's write down what happened in B, C and D, keeping apart what we really did and what we checked in the materials.
+    ja: B、C、Dで何が起きたか、ほんとにやったことと、資料で見ただけのことを分けて書いとくね。……手が疲れた、おやつ！
+    en: I'll write down what happened in B, C and D, and keep what I really did apart from what I only saw in the materials. ...My hand's tired. Snack!

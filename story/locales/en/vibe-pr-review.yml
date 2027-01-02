@@ -20,39 +20,39 @@ figures:
       en: 'PR: a proposal to take it in'
 lines:
   motivation-01:
-    ja: AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。
-    en: I gave the AI the job of making an end screen for the game, and it reported, "Finished! The tests passed, too!"
+    ja: AIに「ゲーム終了画面を作る」仕事を任せたら、「完成しました！ テストも合格！」って報告がきたよ。やった、寝ててよかった！
+    en: I gave the AI the job of making an end screen for the game, and it reported, "Finished! The tests passed, too!" Yay, and I got to nap!
   motivation-02:
-    ja: よかったね。でも、お願いしていない部分まで変えていないかな？ 頼んでないのに部屋が片づいてたら、それはそれでこわいし。
-    en: That's good. But did it change parts we didn't ask about? If my room got tidied without my asking, that'd be a little scary, too.
+    ja: それは何よりです。でも、お願いしていない部分まで変えていないでしょうか？
+    en: I am glad to hear it. But did it perhaps change parts you did not ask about?
   motivation-03:
-    ja: 終了の画面が出たら合格じゃないの？
-    en: Doesn't it pass if the end screen appears?
+    ja: えー、終了の画面が出たら合格じゃないの？
+    en: Aw, doesn't it pass if the end screen appears?
   motivation-04:
-    ja: プレイ中の移動や星の得点は変えない約束だったよね。どこを見れば安心して採用できるか予想してみよう。
-    en: We agreed not to change the movement during play or the points for stars. Predict where you'd need to look before you could accept it.
+    ja: プレイ中の移動や星の得点は変えない、という約束でしたね。どこを見れば安心して採用できるか、予想してみてください。
+    en: You agreed not to change the movement during play or the points for stars. Please predict where you would need to look before you could accept it.
   motivation-05:
-    ja: そうか。結果だけじゃなく、変更したブロックと試した動作も見ないとね。
-    en: I see. I need to look at the blocks that changed and the behavior I tried, not just the result.
+    ja: あ、頼んでないのに部屋が片づいてたら、ちょっとこわいもんね。変わったブロックと、動かしたときの様子も見なきゃ。
+    en: Oh, it'd be a little scary if my room got tidied without my asking. I need to look at the blocks that changed, and at how it runs, too.
   feature-01:
-    ja: やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめよう。
-    en: Write what needs doing in one Issue, use a separate branch for the work, and put the change you propose into a PR.
+    ja: やるべきことを一つのIssueに書き、作業用のブランチを分け、変更を提案するPRにまとめましょう。
+    en: Please write what needs doing in one Issue, use a separate branch for the work, and put the change you propose into a PR.
   feature-02:
-    ja: Issueは仕事の内容、ブランチは変更する作業の流れ、PRは変更を取り込んでほしいという提案だね。
+    ja: Issueは仕事の内容、ブランチは変更する作業の流れ、PRは変更を取り込んでほしいという提案です。
     en:
-      - 'So the '
+      - "The "
       - span:
           text: Issue
           style: keyword
-      - ' says what the job is, the '
+      - " says what the job is, the "
       - span:
           text: branch
           style: keyword
-      - ' is the line of work where it''s changed, and the '
+      - " is the line of work where it is changed, and the "
       - span:
           text: PR
           style: keyword
-      - ' is a proposal asking to take the change in.'
+      - " is a proposal asking to take the change in."
     figure:
       alt:
         ja: AIに仕事を任せてレビューしよう：Issue：仕事の内容、ブランチ：変更の作業場所、PR：取り込みを提案する
@@ -61,32 +61,32 @@ lines:
         ja: AIに仕事を任せてレビューしよう
         en: Give the AI a job and review it
   feature-03:
-    ja: エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合がある。権限によって出来ることは違うよ。
-    en: An agent may be able to read instructions, then edit, check, build and report in a place where it's allowed to work. What it can do depends on its permissions.
+    ja: エージェントは指示を読んで、許可された作業場所で編集、検査、ビルド、報告をできる場合があります。権限によって出来ることは違いますので、ご注意くださいね。
+    en: An agent may be able to read instructions, then edit, check, build and report in a place where it is allowed to work. Please note that what it can do depends on its permissions.
   feature-04:
-    ja: CIは自動検査・ビルドを行う仕組み。緑の合格表示は、その検査に通ったという意味なんだ。
-    en: CI is a system that checks and builds automatically. A green pass means that it passed those checks.
+    ja: CIってやつが緑なら合格だよね？ 自動で検査とビルドをしてくれるんでしょ。
+    en: If that CI thing is green, it passes, right? It checks and builds automatically, doesn't it?
   feature-05:
-    ja: CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれない。
-    en: Even if CI passes, it might have changed something besides the end screen, or have a bug that the checks don't cover.
+    ja: 緑は、その検査に通ったという意味です。CIが合格でも、終了画面以外を変えてしまう問題や、検査にない不具合があるかもしれません。
+    en: Green means that it passed those checks. Even if CI passes, it might have changed something besides the end screen, or have a bug that the checks do not cover.
   feature-06:
-    ja: レビューは、Issueに書いた条件、変更、検査の結果、実際の動作を照らし合わせることだね。
-    en: So a review compares the conditions in the Issue, the changes, the results of the checks and the actual behavior.
+    ja: じゃあレビューって、Issueの条件と、変更と、検査の結果と、ほんとの動きを並べて見ることか。四つもある……。
+    en: So a review means putting the conditions in the Issue, the changes, the results of the checks and the actual behavior side by side. That's four things...
   feature-07:
-    ja: マージは変更を取り込む操作。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出そう。
-    en: Merging takes the change in. Pushing, sending a PR, merging and publishing need separate permissions, and a person gives the ones that are needed.
+    ja: 四つあるから安心なんです。マージは変更を取り込む操作です。push、PR送信、マージ、公開の権限は区別して、人間が必要な許可を出しましょう。
+    en: Having four is what makes it safe. Merging takes the change in. Pushing, sending a PR, merging and publishing need separate permissions, and a person gives the ones that are needed.
   practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできるよ。認証なしなら模擬PRと固定CIを使おう。実際の送信やCI実行とは別だね。
-    en: The block here that sets the number of stars to 5 is just a sample. With the shared real-AI setup guide and the real-AI steps for this unit, you can review a change on your own computer. Without an account, use the mock PR and the fixed CI. That's separate from really sending a PR or running CI.
+    ja: ここにある星の数を5にするブロックは見本です。共通の実AI導入ガイドとこの単元の実AI手順で、手元の変更をレビューできます。認証なしなら、模擬PRと固定CIを使ってください。実際の送信やCI実行とは別のものです。
+    en: The block here that sets the number of stars to 5 is just a sample. With the shared real-AI setup guide and the real-AI steps for this unit, you can review a change on your own computer. Without an account, please use the mock PR and the fixed CI. That is separate from really sending a PR or running CI.
   practice-02:
-    ja: 開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3だよ。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」。
+    ja: 開始mainはtimer.sb3、提案はend-screen.sb3とend-screen-overchange.sb3です。Issueは「クリアと時間切れを表示する。他のルールと操作は維持する」です。
     en: 'The starting main is timer.sb3, and the proposals are end-screen.sb3 and end-screen-overchange.sb3. The Issue is: "Show whether the game was cleared or time ran out. Keep the other rules and controls."'
   practice-03:
-    ja: AIへの指示は、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告。緑の旗で表示が消え、次の結果を正しく表示することも確認条件にしよう。許可のないpushやmergeはしない。
-    en: 'In the request to the AI, I''ll put the Issue, the working branch, what it may change, check and build, and testing and reporting. Another condition to check: the display disappears with the green flag, and the next result shows correctly. No push or merge without permission.'
+    ja: AIへの指示には、対象Issue、作業ブランチ、変更してよい範囲、check/build、検証と報告を書きます。緑の旗で表示が消え、次の結果を正しく表示することも確認条件です。許可のないpushやmergeはしません。
+    en: "In the request to the AI, please put the Issue, the working branch, what it may change, check and build, and testing and reporting. Another condition to check: the display disappears with the green flag, and the next result shows correctly. No push or merge without permission."
   practice-04:
-    ja: まず、固定されたPRの差分を読み、終了画面以外のコードまで変えた案がないか探そう。その理由も考えてね。
-    en: First, read the differences of the fixed PRs, and look for one that changed code besides the end screen. Think about why, too.
+    ja: 固定されたPRの差分を読んだよ。片方だけ、終了画面じゃないコードまで変わってる！ なんで？ 頼んでないのに。
+    en: I read the differences of the fixed PRs. One of them changed code besides the end screen! Why? Nobody asked for that.
     figure:
       alt:
         ja: end-screen-overchange.sb3 のプレイヤーの台本。右向き矢印キーの「x座標を8ずつ変える」が赤い枠で囲まれています。左向き矢印キーは-5のままで、Issueは終了表示だけです。
@@ -95,11 +95,11 @@ lines:
         ja: 終了画面と関係ない右移動の変更（赤い枠：8）
         en: 'A change to moving right that has nothing to do with the end screen (red frame: 8)'
   practice-05:
-    ja: CIの記録を読み、何を検査したかと、何が未確認かを分けて書く。報告だけでなく、実際の検査結果が証拠だよ。
-    en: I'll read the CI record, and write separately what was checked and what wasn't. The evidence is the actual results of the checks, not just the report.
+    ja: よく見つけましたね。次はCIの記録を読み、何を検査したかと、何が未確認かを分けて書いてください。報告だけでなく、実際の検査結果が証拠です。
+    en: You found it well. Next, please read the CI record, and write separately what was checked and what was not. The evidence is the actual results of the checks, not just the report.
   practice-06:
-    ja: 提案のSB3を別タブで開こう。緑の旗で結果表示が隠れるか、移動と得点が正常かを確認。星を残して時間切れまで待つとTIME UPが出るね。
-    en: Open the proposed SB3 in another tab. Check that the green flag hides the result display, and that moving and scoring work. Leave some stars and wait until time runs out, and TIME UP appears.
+    ja: 提案のSB3を別タブで開いて、緑の旗。結果の表示は隠れて、移動と得点も普通。星を残して待ってたら、時間切れでTIME UPが出た！
+    en: I opened the proposed SB3 in another tab and clicked the green flag. The result display is hidden, and moving and scoring are normal. I left some stars and waited, and TIME UP appeared!
     figure:
       alt:
         ja: 左は開始直後で、結果の表示はなく、残り時間20。右は星を残して0秒になった後で、TIME UP の表示が出ている。
@@ -108,8 +108,8 @@ lines:
         ja: 緑の旗の直後は結果が隠れ、0秒で TIME UP が出る
         en: Just after the green flag the result is hidden, and at 0 seconds TIME UP appears
   practice-07:
-    ja: TIME UPの直後に再び緑の旗を押そう。20秒・0点・プレイ中に戻り、古いTIME UPが消える？　続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめてね。
-    en: Click the green flag again right after TIME UP. Does it go back to 20 seconds, 0 points and playing, and does the old TIME UP disappear? Then collect the 5 stars in time, and check that the display changes to CLEAR.
+    ja: TIME UPの直後に、再び緑の旗を押してください。20秒・0点・プレイ中に戻り、古いTIME UPは消えますか？ 続けて今度は時間内に星を5個集め、表示がCLEARへ変わるかも確かめましょう。
+    en: Please click the green flag again right after TIME UP. Does it go back to 20 seconds, 0 points and playing, and does the old TIME UP disappear? Then collect the 5 stars in time, and check that the display changes to CLEAR.
     figure:
       alt:
         ja: 左は TIME UP の直後に緑の旗を押した画面で、20秒、0点、プレイ中に戻り、結果の表示は消えている。右は星を五つ集めた後で、CLEAR の表示が出ている。
@@ -118,29 +118,29 @@ lines:
         ja: TIME UP の後の再開始：古い表示が消え、次は CLEAR が出る
         en: 'Starting again after TIME UP: the old display disappears, and CLEAR appears next'
   practice-07a:
-    ja: クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかな。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが回帰テストだね。
-    en: Does it also hide the display when you start again after clearing, and show TIME UP the next time time runs out? Checking that no old result stays during play and that the next result isn't wrong is a regression test.
+    ja: 念のため、クリア後の再開始でも表示が隠れ、次の時間切れでTIME UPになるかも見てください。プレイ中に古い結果が残ったり、次の結果が間違ったりしないことを確かめるのが、回帰テストです。
+    en: To be safe, please also see whether the display is hidden when you start again after clearing, and shows TIME UP the next time time runs out. Checking that no old result stays during play and that the next result is not wrong is a regression test.
   practice-07b:
-    ja: 期待と実際の観察を記録したら採否を決めよう。実際に試せない動作は未実施。余計な変更や回帰する不具合があれば修正要求を書くよ。
-    en: When you've recorded what you expected and what you observed, decide whether to accept it. If you can't try something, it's not done. If there's an extra change or something that used to work is broken, write a request to fix it.
+    ja: 期待と実際の観察を記録したら、採否を決めましょう。実際に試せない動作は未実施とします。余計な変更や回帰する不具合があれば、修正要求を書いてください。
+    en: When you have recorded what you expected and what you observed, please decide whether to accept it. If you cannot try something, it is not done. If there is an extra change or something that used to work is broken, write a request to fix it.
   practice-08:
-    ja: 修正要求の例は「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残る場合も報告しよう。
-    en: 'For example: "The speed to the right has changed from 5 to 8. Please put it back to the base value, and update the differences and test results." Report it if an old display stays, too.'
+    ja: じゃあ、こう書く。「右の移動速度が5から8に変わっています。基準に戻して、差分とテスト結果を更新してください」。古い表示が残ってたら、それも言うね。
+    en: "Then I'll write this: \"The speed to the right has changed from 5 to 8. Please put it back to the base value, and update the differences and test results.\" If an old display stays, I'll say so too."
   practice-09:
-    ja: もし更新されたPRなら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認しよう。
-    en: If the PR is updated, don't reuse the record of the earlier pass. Check again for the differences that changed.
+    ja: 申し分のない修正要求です。PRが更新されたら、前に合格した記録をそのまま使わず、変わった差分に対してもう一度確認してくださいね。
+    en: That is a perfect request. If the PR is updated, please do not reuse the record of the earlier pass. Check again for the differences that changed.
   more-01:
-    ja: 問題。自動検査に合格したけれど、Issueにない変更があった。すぐマージする？
-    en: Question. It passed the automatic checks, but there was a change that isn't in the Issue. Do you merge it right away?
+    ja: 問題です。自動検査に合格したけれど、Issueにない変更がありました。すぐマージしますか？
+    en: Here is a question. It passed the automatic checks, but there was a change that is not in the Issue. Do you merge it right away?
   more-02:
-    ja: しないよ。何が変わったかを確認し、修正を求める。検査の限界も考えよう。
-    en: No. I check what changed, and ask for a fix. And I think about the limits of the checks.
+    ja: しない！ 何が変わったか見て、直してもらう。検査は、見てないところのことは教えてくれないもんね。
+    en: No! I look at what changed, and ask for a fix. The checks won't tell me about places they don't look at.
   more-03:
-    ja: 公開PRは接続なしでも読める場合があるよ。確認済みの印は送信とは別。実際の送信は環境別能力表で権限を確かめてね。
-    en: You can sometimes read a public PR without connecting. Marking something as reviewed isn't the same as sending it. Before you really send anything, check the permissions in the table of what each environment can do.
+    ja: 大正解です。ちなみに、公開PRは接続なしでも読める場合があります。確認済みの印は送信とは別です。実際の送信は、環境別能力表で権限を確かめてからにしましょう。
+    en: Exactly right. By the way, you can sometimes read a public PR without connecting. Marking something as reviewed is not the same as sending it. Before you really send anything, please check the permissions in the table of what each environment can do.
   more-04:
-    ja: レビューの練習は紙やメモだけでもできる。送信やマージをしなくても、根拠を示して判断できたら学べたことになるね。
-    en: You can practice reviewing with just paper or notes. Even without sending or merging, you've learned something if you can decide and show your evidence.
+    ja: 送信もマージもしなくていいなら、紙のメモだけでもレビューの練習になる？ 理由を言えれば合格？
+    en: If I don't have to send or merge, can I practice reviewing with just paper notes? Do I pass if I can give my reasons?
   more-05:
-    ja: 最後は人間が採否とマージを決めよう。
-    en: In the end, let a person decide whether to accept it and merge it.
+    ja: はい、根拠を示して判断できたら、学べたことになります。最後は、人間が採否とマージを決めましょう。
+    en: Yes, you have learned something if you can decide and show your evidence. In the end, let a person decide whether to accept it and merge it.

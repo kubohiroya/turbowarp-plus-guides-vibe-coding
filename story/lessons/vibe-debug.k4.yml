@@ -57,19 +57,19 @@ scenes:
       styles:
       - pura
       anchor: debug-motivation-02
-      text: AIに「バグを直して」とだけ頼んだら、どう直すか分かるかな？
+      text: "不具合の気配がしますね。AIに「バグを直して」とだけ頼んだら、どう直すか分かるでしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: debug-motivation-03
-      text: バグの症状しか伝えていないね。期待する動作と、再現する手順も必要だと思う。
+      text: "短くて楽だけど……お医者さんに「治して」だけ言うのと同じか。ほんとはどうなってほしいかと、どうやったらそうなるかも言わなきゃ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-motivation-04
-      text: 星をもう1個取ったら、何点になるはず？ 今の異常版ではどうなると予想する？
+      text: "まさにそうです。では、星をもう1個取ったら、何点になるはずですか？ 今の異常版ではどうなると予想しますか？"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,13 +106,13 @@ scenes:
       anchor: debug-feature-01
       text:
         - span: {text: "症状", style: keyword}
-        - "は起きた現象。"
+        - "は起きた現象、"
         - span: {text: "期待", style: keyword}
-        - "は本来の動き。"
+        - "は本来の動き、"
         - span: {text: "再現手順", style: keyword}
-        - "は同じ現象を起こす操作だよ。"
+        - "は同じ現象を起こす操作です。"
         - span: {text: "原因の仮説", style: keyword}
-        - "は、その現象がなぜ起きるかの予想。"
+        - "は、その現象がなぜ起きるかの予想です。"
       figure:
         asset: figure_vibe_debug
         alt: "AIと一緒にバグを直そう：症状・期待：違いを言葉に、再現手順：同じ現象を起こす、原因の仮説：証拠で検証"
@@ -122,25 +122,25 @@ scenes:
       styles:
       - moko
       anchor: debug-feature-02
-      text: 星1個で2点、というのは症状。加点処理が複数回実行されたかもしれないね。
+      text: "「星1個で2点」が症状。点を足すところが、二回とか動いちゃってるのかも？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-feature-03
-      text: でも仮説は証拠で確かめよう。得点を変更するブロックや、関係するイベントを調べる。
+      text: "よい仮説ですね！ ただ、仮説は証拠で確かめましょう。得点を変更するブロックや、関係するイベントを調べてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: debug-feature-04
-      text: 移動速度を変える案があっても、得点と関係が分からなければ採用しないよ。
+      text: "AIが「移動速度を変えましょう」って言ってきたよ。得点と関係あるの？ 分かんないなら、採用しない。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-feature-05
-      text: 原因の範囲が絞れたら、必要な部分だけを修正する。直ったように見えても同じテストをやり直すんだ。
+      text: "賢明です。原因の範囲が絞れたら、必要な部分だけを修正します。念のため、直ったように見えても、同じテストをやり直してくださいね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -171,18 +171,18 @@ scenes:
 
               3 '
             - variable: practice_title
-  - Moko.say:
+  - Pura.say:
       styles:
-      - moko
+      - pura
       anchor: debug-practice-01
       point: {block: set, input: VALUE}
-      text: "ここにある星の数を5にするブロックは見本だよ。別タブの二重加点版で開始得点を確認し、星を1個取得。実測値と期待値を書き、同じ条件でもう一度試そう。"
+      text: "ここにある星の数を5にするブロックは見本です。別タブの二重加点版で開始得点を確認し、星を1個取ってください。実測値と期待値を書き、同じ条件でもう一度試しましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-practice-02
-      text: 次は得点変数を操作しているスクリプトを見よう。1回の取得で何回加点処理が走るか考え、正常版のコードと比較するよ。
+      text: "次は、得点変数を操作しているスクリプトを見てください。1回の取得で何回加点処理が走るか考え、正常版のコードと比較しましょう。"
       figure:
         asset: blocks_debug_double
         alt: "二重加点版の星1の台本。ずっと繰り返す中の「もし」で、取得済みを1にした後に「得点を1ずつ変える」が二回続き、その二つが赤い枠で囲まれています。正常版では一回だけです。"
@@ -192,7 +192,7 @@ scenes:
       styles:
       - moko
       anchor: debug-practice-03
-      text: 「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」と指示を作ったよ。
+      text: "AIには、こう言うよ。「0点から星1個で2点になる。期待は1点。同じ取得で加点処理が複数回動くか調べ、最小修正を提案して」。"
       figure:
         asset: result_vibe_debug_debug_practice_03
         alt: "左は開始直後で、得点0、星は五つ。右は星を一つ取った後で、星は四つなのに得点は2。"
@@ -202,19 +202,19 @@ scenes:
       styles:
       - pura
       anchor: debug-practice-04
-      text: 星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試そう。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で実AIに頼んでね。
+      text: "星数・間隔・移動・時間制限を保ち、修正後に同じ手順を試してください。固定例で比較するか、共通の実AI導入ガイドと各単元の実AI手順で、実AIに頼みましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: debug-practice-05
-      text: 無関係な速度変更を含む案は不採用。加点処理の重複に対応する案の差分と理由を見比べるね。
+      text: "関係ない速度まで変える案は、いらない。点を二重に足すのを直す案だけ、差分と理由を見るね。見るのが少ないほうが楽だし。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-practice-06
-      text: 修正版で同じ手順をもう一度。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてね。
+      text: "修正版で、同じ手順をもう一度お願いします。1個で1点、0秒以降は加点なし、再スタートで初期化、移動は以前どおりかを調べてください。"
       figure:
         asset: result_vibe_debug_debug_practice_06
         alt: "左は星を一つ取った後で、得点1、星は四つ。右は二つ目を取った後で、得点2、星は三つ。"
@@ -224,7 +224,7 @@ scenes:
       styles:
       - moko
       anchor: debug-practice-07
-      text: 版の名前・期待・実測・合否・原因仮説・確認した差分を残す。実行できないなら観察演習として区別しよう。
+      text: "全部よし！ 版の名前・期待・実測・合否・原因仮説・見た差分、書いといたよ。動かせなかった人は、観察演習って分けて書くんだよね。"
       waitFor: advance
   - goto: more
   more:
@@ -259,31 +259,31 @@ scenes:
       styles:
       - moko
       anchor: debug-more-01
-      text: AIが直せないときに、あれこれ試すだけでは何が効いたか分からなくなるね。
+      text: "AIが直せないときは、あれこれ試しまくればいいんじゃない？ ……あ、それだと何が効いたか分かんないか。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-more-02
-      text: 仮説を一つずつ検証しよう。操作や版をそろえて複数回調べ、観察をもとに次の質問を考えるよ。
+      text: "ええ、仮説は一つずつ検証しましょう。操作や版をそろえて複数回調べ、観察をもとに次の質問を考えます。推理小説のようで、わたしはここが一番好きなんです！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-more-03
-      text: では「星を取っても得点が増えない」場合、何を最初に記録する？
+      text: "おっと、問題を忘れていました。「星を取っても得点が増えない」場合、何を最初に記録しますか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: debug-more-04
-      text: 初期状態、操作、期待値、実測値、再現する条件だね。得点変更のブロックを見て、仮説を絞るよ。
+      text: "最初の状態と、やったことと、期待値、実測値、どうしたらまた起きるか。それから得点を変えるブロックを見て、あやしいところを絞る！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: debug-more-05
-      text: 症状から証拠へ、証拠から仮説へ、最小修正からもう一度検証へ。これがAIとのデバッグだね。
+      text: "お見事です、名探偵！ 症状から証拠へ、証拠から仮説へ、最小修正からもう一度検証へ。これがAIとのデバッグです。"
       waitFor: advance
 bubbleStyles:
   pura:

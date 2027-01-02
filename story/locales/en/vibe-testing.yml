@@ -16,32 +16,32 @@ figures:
       en: 'Regression: does the old part still work?'
 lines:
   testing-motivation-01:
-    ja: AIが「時間制限を付けました。テストも成功です」と言ってくれたよ。1回目は楽しく遊べた！
-    en: The AI told me, "I added a time limit. The tests passed, too." And the first game was fun!
+    ja: AIが「時間制限を付けました。テストも成功です」って！ 1回目は楽しく遊べたし、これで完成だね。
+    en: The AI says, "I added a time limit. The tests passed, too." And my first game was fun, so it's finished!
   testing-motivation-02:
-    ja: でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？ ぼくの宿題も、前の答えが残ってたことがある。
-    en: But when I started a second game, the score from before was still there. Is it really finished? My homework once had the last answers left in it, too.
+    ja: あれ、2回目を始めたら、前の得点が残ってる。ぼくの宿題も、前の答えが残ってたことがあるけどさ。
+    en: Huh, I started a second game, and the score from before is still there. My homework once had the last answers left in it, too.
   testing-motivation-03:
-    ja: たしかに変だ。新しく始めるなら初めは何点？ 残り時間は何秒？
-    en: That is strange. If you start a new game, how many points should you have at first? How many seconds left?
+    ja: それは気になりますね。新しく始めるなら、初めは何点でしょうか？ 残り時間は何秒でしょうか？
+    en: That is worth looking into. If you start a new game, how many points should you have at first? How many seconds left?
   testing-motivation-04:
-    ja: 得点0、時間20秒だと思う。実際にそうなるか、同じ条件で調べよう。
-    en: I think 0 points and 20 seconds. Let's find out whether that really happens, under the same conditions.
+    ja: 得点0で、時間は20秒でしょ。……ほんとにそうなるか、同じ条件で調べるんだよね。はいはい。
+    en: 0 points and 20 seconds, of course. ...And now we find out whether that really happens, under the same conditions. I know, I know.
   testing-feature-01:
-    ja: テストは、期待した結果と実際に起きた結果を比べることなんだね。
-    en: So testing means comparing the result you expect with the result you really get.
+    ja: テストって聞くと、おなか痛くなるよ。点数つけられるやつでしょ？
+    en: The word "test" gives me a stomachache. That's where they grade you, right?
   testing-feature-02:
-    ja: 普段の操作が期待どおりか確かめるのが正常系。0秒になる瞬間など、状態が切り替わる境目も確かめるよ。
+    ja: ご安心ください、調べるのは作品のほうです。期待した結果と実際の結果を比べます。普段の操作が期待どおりか確かめるのが正常系。0秒になる瞬間など、状態が切り替わる境目も確かめます。
     en:
-      - 'Checking that ordinary use works as expected is testing the '
+      - "Please do not worry, it is the project that gets tested. You compare the result you expect with the real one. Checking that ordinary use works as expected is testing the "
       - span:
           text: normal case
           style: keyword
-      - '. You also check the '
+      - ". You also check the "
       - span:
           text: boundary where the state changes
           style: keyword
-      - ', such as the moment it reaches 0 seconds.'
+      - ", such as the moment it reaches 0 seconds."
     figure:
       alt:
         ja: 動いているから大丈夫？：正常系：いつもの操作、境目：0秒に達する瞬間、回帰：以前の機能も動くか
@@ -50,23 +50,23 @@ lines:
         ja: 動いているから大丈夫？
         en: It works, so is it OK?
   testing-feature-03:
-    ja: 再スタートしたら前の値を引き継がないか、既存の移動も壊れていないかを確かめたい。
-    en: I want to check that a restart doesn't keep the old values, and that the movement we already had isn't broken.
+    ja: なあんだ。じゃあ、始め直したら前の点が消えるかと、前からあった動きが壊れてないかも見たいな。
+    en: Oh, is that all? Then I want to see whether the old score goes away on a restart, and whether the movement we already had still works.
   testing-feature-04:
-    ja: 以前できていた機能が変更後も使えるか調べるのを、回帰テストというよ。
-    en: Checking that something that used to work still works after a change is called a regression test.
+    ja: よい視点です！ 以前できていた機能が変更後も使えるか調べるのを、回帰テストといいます。
+    en: That is a good point! Checking that something that used to work still works after a change is called a regression test.
   testing-feature-05:
-    ja: sb3-toolchain checkはどうなの？
-    en: What about sb3-toolchain check?
+    ja: sb3-toolchain checkってのもあるよね。それが通れば、ぜんぶOK？
+    en: There's also sb3-toolchain check, right? If that passes, is everything OK?
   testing-feature-06:
-    ja: 作品データの構造や整合性を検査する道具だよ。成功してもゲームのルールが正しいとは限らない。実行時の確認も必要なんだ。
-    en: That's a tool that checks the structure and consistency of the project data. Passing it doesn't mean the rules of the game are right. You also need to check it while it runs.
+    ja: それは、作品データの構造や整合性を検査する道具です。成功しても、ゲームのルールが正しいとは限りません。実行時の確認も必要なんです。
+    en: That is a tool that checks the structure and consistency of the project data. Passing it does not mean the rules of the game are right. You also need to check it while it runs.
   testing-practice-01:
-    ja: ここにある星の数を5にするブロックは見本だよ。別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。
-    en: The block here that sets the number of stars to 5 is just a sample. In another tab, open the practice versions, which need no account. The AI report in the fixed example is mock. Record only what you measure as results. To make a plan with a real AI, see the shared real-AI setup guide and the real-AI steps for each unit.
+    ja: ここにある星の数を5にするブロックは見本です。別タブで、アカウント不要の練習版を開いてください。固定例のAI報告は模擬なので、結果は実測だけを記録します。実AIで計画を作るなら、共通の実AI導入ガイドと各単元の実AI手順をどうぞ。
+    en: The block here that sets the number of stars to 5 is just a sample. In another tab, please open the practice versions, which need no account. The AI report in the fixed example is mock, so record only what you measure as results. To make a plan with a real AI, see the shared real-AI setup guide and the real-AI steps for each unit.
   testing-practice-02:
-    ja: まず、版の名前、操作、期待値、実測値、合否を書く表を作ろう。正常版を開始したら、得点0、時間20秒になるはず。
-    en: First, let's make a table with the version, the steps, the expected value, the measured value, and pass or fail. When I start the good version, it should be 0 points and 20 seconds.
+    ja: まず表を作ったよ。版の名前、操作、期待値、実測値、合否。正常版は、始めたら得点0、時間20秒のはず。
+    en: "First, I made a table: the version, the steps, the expected value, the measured value, and pass or fail. When I start the good version, it should be 0 points and 20 seconds."
     figure:
       alt:
         ja: timer.sb3 を開始した直後。得点は0、残り時間は20、星は五つ。
@@ -75,17 +75,17 @@ lines:
         ja: 正常版を開始した画面：得点0、時間20秒。これを実測値の欄に書く
         en: 'The good version just after starting: 0 points and 20 seconds. Write this in the measured column'
   testing-practice-03:
-    ja: プレイ中に星を1個取って何点増えるか確認。次に0秒になって終了したら、得点が増えないかも確認してね。
-    en: While playing, get one star and see how many points you gain. Then, once it reaches 0 seconds and ends, check that the score doesn't go up.
+    ja: 見やすい表ですね。プレイ中に星を1個取って、何点増えるか確認してください。次に0秒になって終了したら、得点が増えないことも確認しましょう。
+    en: That is an easy table to read. While playing, please get one star and see how many points you gain. Then, once it reaches 0 seconds and ends, check that the score does not go up.
   testing-practice-04:
-    ja: 同じ版で再スタートするね。得点と時間は初期値に戻るかな？ もともとの移動も試すよ。
-    en: I'll restart the same version. Do the score and time go back to their starting values? I'll try the original movement as well.
+    ja: 同じ版で、もう一回スタート。得点と時間は元に戻るかな？ もともとの動きも試しとくね。
+    en: Same version, start again. Do the score and time go back to where they were? I'll try the original movement as well.
   testing-practice-05:
-    ja: 今度は初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施しよう。予想した値と違うところに不合格を付けてね。
-    en: Now run the same tests on the version that forgets to reset, the one that scores twice, and the one with no end condition. Mark a fail where the value differs from what you predicted.
+    ja: 今度は、初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施してください。予想した値と違うところに、不合格を付けましょう。
+    en: Now please run the same tests on the version that forgets to reset, the one that scores twice, and the one with no end condition. Mark a fail where the value differs from what you predicted.
   testing-practice-06:
-    ja: 「2回目に前回の得点が残った。期待0点」と、期待と実測、再現手順を添えて修正を頼めるね。
-    en: 'I can ask for a fix with the expected and measured values and the steps to reproduce it: "The score from last time was still there in the second game. Expected: 0 points."'
+    ja: 見つけた！「2回目に前回の得点が残った。期待0点」。ほんとの結果と、やった手順も付けて、直してって頼むよ。
+    en: "Found one! \"The score from last time was still there in the second game. Expected: 0 points.\" I'll add what really happened and the steps I took, and ask for a fix."
     figure:
       alt:
         ja: 左は1回目で星を一つ取った後、得点1。右は緑の旗で2回目を始めた直後で、期待は0点なのに得点は1のまま。
@@ -94,20 +94,20 @@ lines:
         ja: 初期化忘れ版：2回目を始めても、前回の得点1が残る
         en: 'The version that forgets to reset: when the second game starts, the score of 1 is still there'
   testing-practice-07:
-    ja: 構造検査を実施したなら版と結果を表に追記しよう。実施していない検査には、成功と書かないよ。
-    en: If you ran the structure check, add its version and result to the table. For a check you didn't run, don't write that it passed.
+    ja: それなら確実に伝わります。構造検査を実施したなら、版と結果を表に追記してください。実施していない検査には、成功と書かないでくださいね。
+    en: That will get the point across. If you ran the structure check, please add its version and result to the table. For a check you did not run, please do not write that it passed.
   testing-more-01:
-    ja: CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあるよ。
-    en: Even if CI, a system that checks automatically, is green, a functional test by hand can still fail.
+    ja: ちなみに、CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあります。
+    en: By the way, even if CI, a system that checks automatically, is green, a functional test by hand can still fail.
   testing-more-02:
-    ja: 「AIは成功と言った」は結果の記録ではないんだね。
-    en: So "the AI said it passed" isn't a record of a result.
+    ja: 緑でも安心できないのか。スイカみたいに、たたいてみないとね。「AIは成功と言った」も、結果の記録じゃないんだ。
+    en: So green doesn't mean it's fine. Like a watermelon, you have to tap it. And "the AI said it passed" isn't a record of a result either.
   testing-more-03:
-    ja: じゃあ難易度を変更したとき、新しいテストとしてどんな条件を追加する？
-    en: Then if you change the difficulty, what conditions would you add as new tests?
+    ja: おっしゃるとおりです。では、難易度を変更したとき、新しいテストとしてどんな条件を追加しますか？
+    en: That is right. So if you change the difficulty, what conditions would you add as new tests?
   testing-more-04:
-    ja: 難易度を変えても、星1個で1点、終了後は増えない、再スタートで初期化、を同じように調べる！
-    en: 'With each difficulty I''d check the same things: one star gives 1 point, the score doesn''t go up after the end, and a restart resets everything!'
+    ja: どの難しさでも、星1個で1点、終わったら増えない、始め直したら最初に戻る。同じ表を使い回せば楽ちん！
+    en: With each difficulty, one star gives 1 point, nothing is added after the end, and a restart resets everything. I can reuse the same table. Easy!
   testing-more-05:
-    ja: 期待値、実際の証拠、残っている未確認を区別したら、どこまで安心して採用できるか説明できるね。
-    en: If you keep the expected values, the real evidence and what's still unchecked apart, you can explain how far you can trust a change.
+    ja: 使い回しこそ、テストの醍醐味です！ 期待値、実際の証拠、残っている未確認を区別すると、どこまで安心して採用できるか説明できますよ。
+    en: Reusing is the best part of testing! If you keep the expected values, the real evidence and what is still unchecked apart, you can explain how far you can trust a change.

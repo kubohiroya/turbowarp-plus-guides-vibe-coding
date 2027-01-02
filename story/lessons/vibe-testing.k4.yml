@@ -47,29 +47,29 @@ scenes:
 
               1 '
             - variable: motivation_title
-  - Pura.say:
+  - Moko.say:
       styles:
-      - pura
+      - moko
       anchor: testing-motivation-01
-      text: AIが「時間制限を付けました。テストも成功です」と言ってくれたよ。1回目は楽しく遊べた！
+      text: "AIが「時間制限を付けました。テストも成功です」って！ 1回目は楽しく遊べたし、これで完成だね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-motivation-02
-      text: "でも2回目を始めたら、前の得点が残っていたよ。これは完成なのかな？ ぼくの宿題も、前の答えが残ってたことがある。"
+      text: "あれ、2回目を始めたら、前の得点が残ってる。ぼくの宿題も、前の答えが残ってたことがあるけどさ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-motivation-03
-      text: たしかに変だ。新しく始めるなら初めは何点？ 残り時間は何秒？
+      text: "それは気になりますね。新しく始めるなら、初めは何点でしょうか？ 残り時間は何秒でしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-motivation-04
-      text: 得点0、時間20秒だと思う。実際にそうなるか、同じ条件で調べよう。
+      text: "得点0で、時間は20秒でしょ。……ほんとにそうなるか、同じ条件で調べるんだよね。はいはい。"
       waitFor: advance
   - goto: feature
   feature:
@@ -104,18 +104,18 @@ scenes:
       styles:
       - moko
       anchor: testing-feature-01
-      text: テストは、期待した結果と実際に起きた結果を比べることなんだね。
+      text: "テストって聞くと、おなか痛くなるよ。点数つけられるやつでしょ？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-feature-02
       text:
-        - "普段の操作が期待どおりか確かめるのが"
+        - "ご安心ください、調べるのは作品のほうです。期待した結果と実際の結果を比べます。普段の操作が期待どおりか確かめるのが"
         - span: {text: "正常系", style: keyword}
         - "。0秒になる瞬間など、"
         - span: {text: "状態が切り替わる境目", style: keyword}
-        - "も確かめるよ。"
+        - "も確かめます。"
       figure:
         asset: figure_vibe_testing
         alt: "動いているから大丈夫？：正常系：いつもの操作、境目：0秒に達する瞬間、回帰：以前の機能も動くか"
@@ -125,25 +125,25 @@ scenes:
       styles:
       - moko
       anchor: testing-feature-03
-      text: 再スタートしたら前の値を引き継がないか、既存の移動も壊れていないかを確かめたい。
+      text: "なあんだ。じゃあ、始め直したら前の点が消えるかと、前からあった動きが壊れてないかも見たいな。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-feature-04
-      text: 以前できていた機能が変更後も使えるか調べるのを、回帰テストというよ。
+      text: "よい視点です！ 以前できていた機能が変更後も使えるか調べるのを、回帰テストといいます。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-feature-05
-      text: sb3-toolchain checkはどうなの？
+      text: "sb3-toolchain checkってのもあるよね。それが通れば、ぜんぶOK？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-feature-06
-      text: 作品データの構造や整合性を検査する道具だよ。成功してもゲームのルールが正しいとは限らない。実行時の確認も必要なんだ。
+      text: "それは、作品データの構造や整合性を検査する道具です。成功しても、ゲームのルールが正しいとは限りません。実行時の確認も必要なんです。"
       waitFor: advance
   - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
       - pura
       anchor: testing-practice-01
       point: {block: set, input: VALUE}
-      text: "ここにある星の数を5にするブロックは見本だよ。別タブでアカウント不要の練習版を開こう。固定例のAI報告は模擬だよ。結果は実測だけを記録してね。実AIで計画を作るなら共通の実AI導入ガイドと各単元の実AI手順を見よう。"
+      text: "ここにある星の数を5にするブロックは見本です。別タブで、アカウント不要の練習版を開いてください。固定例のAI報告は模擬なので、結果は実測だけを記録します。実AIで計画を作るなら、共通の実AI導入ガイドと各単元の実AI手順をどうぞ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-practice-02
-      text: まず、版の名前、操作、期待値、実測値、合否を書く表を作ろう。正常版を開始したら、得点0、時間20秒になるはず。
+      text: "まず表を作ったよ。版の名前、操作、期待値、実測値、合否。正常版は、始めたら得点0、時間20秒のはず。"
       figure:
         asset: result_vibe_testing_testing_practice_02
         alt: "timer.sb3 を開始した直後。得点は0、残り時間は20、星は五つ。"
@@ -195,25 +195,25 @@ scenes:
       styles:
       - pura
       anchor: testing-practice-03
-      text: プレイ中に星を1個取って何点増えるか確認。次に0秒になって終了したら、得点が増えないかも確認してね。
+      text: "見やすい表ですね。プレイ中に星を1個取って、何点増えるか確認してください。次に0秒になって終了したら、得点が増えないことも確認しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-practice-04
-      text: 同じ版で再スタートするね。得点と時間は初期値に戻るかな？ もともとの移動も試すよ。
+      text: "同じ版で、もう一回スタート。得点と時間は元に戻るかな？ もともとの動きも試しとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-practice-05
-      text: 今度は初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施しよう。予想した値と違うところに不合格を付けてね。
+      text: "今度は、初期化忘れ版、二重加点版、終了条件抜け版で、同じテストを実施してください。予想した値と違うところに、不合格を付けましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-practice-06
-      text: 「2回目に前回の得点が残った。期待0点」と、期待と実測、再現手順を添えて修正を頼めるね。
+      text: "見つけた！「2回目に前回の得点が残った。期待0点」。ほんとの結果と、やった手順も付けて、直してって頼むよ。"
       figure:
         asset: result_vibe_testing_testing_practice_06
         alt: "左は1回目で星を一つ取った後、得点1。右は緑の旗で2回目を始めた直後で、期待は0点なのに得点は1のまま。"
@@ -223,7 +223,7 @@ scenes:
       styles:
       - pura
       anchor: testing-practice-07
-      text: 構造検査を実施したなら版と結果を表に追記しよう。実施していない検査には、成功と書かないよ。
+      text: "それなら確実に伝わります。構造検査を実施したなら、版と結果を表に追記してください。実施していない検査には、成功と書かないでくださいね。"
       waitFor: advance
   - goto: more
   more:
@@ -258,31 +258,31 @@ scenes:
       styles:
       - pura
       anchor: testing-more-01
-      text: CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあるよ。
+      text: "ちなみに、CIという自動検査の仕組みが緑色でも、手動の機能テストで失敗することがあります。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-more-02
-      text: 「AIは成功と言った」は結果の記録ではないんだね。
+      text: "緑でも安心できないのか。スイカみたいに、たたいてみないとね。「AIは成功と言った」も、結果の記録じゃないんだ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-more-03
-      text: じゃあ難易度を変更したとき、新しいテストとしてどんな条件を追加する？
+      text: "おっしゃるとおりです。では、難易度を変更したとき、新しいテストとしてどんな条件を追加しますか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: testing-more-04
-      text: 難易度を変えても、星1個で1点、終了後は増えない、再スタートで初期化、を同じように調べる！
+      text: "どの難しさでも、星1個で1点、終わったら増えない、始め直したら最初に戻る。同じ表を使い回せば楽ちん！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: testing-more-05
-      text: 期待値、実際の証拠、残っている未確認を区別したら、どこまで安心して採用できるか説明できるね。
+      text: "使い回しこそ、テストの醍醐味です！ 期待値、実際の証拠、残っている未確認を区別すると、どこまで安心して採用できるか説明できますよ。"
       waitFor: advance
 bubbleStyles:
   pura:

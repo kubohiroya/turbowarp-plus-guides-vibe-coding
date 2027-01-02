@@ -31,27 +31,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: motivation-01
-        text: "星集めをもっと手ごたえのあるゲームにしたいな。星の個数を増やす案はどう？"
+        text: "星集めを、もっと手ごたえのあるゲームにしてみましょうか。星の個数を増やす案はいかがですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: motivation-02
-        text: "ぼくは制限時間を短くする案が面白いと思うな。でも、どちらが遊びやすいか、まだ分からない。迷ったら、両方作って比べればいいんだよね。"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: motivation-03
-        text: "AIに両方まとめて頼んだら早いかも。"
+        text: "ぼくは制限時間を短くするほうがいいな。早く終わるし。でも、どっちが面白いかは分かんない。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: motivation-03
+        text: "そうだ、AIに両方まとめて頼んじゃえば早いよ！"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: motivation-04
-        text: "それだと、面白くなった理由が星の数なのか時間なのか分かりにくくなるよ。"
+        text: "お待ちください。それだと、面白くなった理由が、星の数なのか時間なのか分かりにくくなります。迷ったら、両方を別々に作って比べましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: motivation-05
-        text: "じゃあ予想しよう。星を増やす案と時間を変える案、それぞれ何が難しくなると思う？"
+        text: "まずは予想です。星を増やす案と時間を変える案、それぞれ何が難しくなると思いますか？"
         waitFor: advance
     - goto: feature
   feature:
@@ -61,20 +61,20 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-01
-        text: "基準版Aから、星の個数を5個から6個に変えるBと、制限時間を20秒から15秒に変えるCを分けて試そう。"
+        text: "基準版Aから、星の個数を5個から6個に変えるBと、制限時間を20秒から15秒に変えるCを、分けて試しましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-02
         text:
-          - "枝分かれした作業の流れを"
+          - "枝分かれした作業の流れを、"
           - span: {text: "ブランチ", style: keyword}
-          - "というんだね。Aは残したまま、BとCを"
+          - "といいます。Aは残したまま、BとCを"
           - span: {text: "独立に変えられる", style: keyword}
-          - "。"
+          - "んですよ。"
         figure:
           asset: figure_vibe_alternatives
           alt: "基準版Aは星5個・20秒。Bは星だけを6個に、Cは時間だけを15秒に変え、同じAから別々に試す。"
@@ -83,27 +83,27 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: feature-03
-        text: "比較のため、開始状態や操作方法、実行回数は同じにする。変更していいものと、変えないものを指示に書こう。"
+        text: "アイスの味くらべと同じだ。始め方も、操作も、遊ぶ回数も同じにしないと、ずるいもんね。変えていいものと、変えないものも、お願いに書いとく。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-04
-        text: "公平さ、操作のしやすさ、難しさや楽しさも、自分が何を重視するか先に決めよう。"
+        text: "とてもよいたとえです。公平さ、操作のしやすさ、難しさや楽しさのうち、自分が何を重視するかも、先に決めておきましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-05
-        text: "AIのおすすめは候補の一つ。実際に遊んで、自分の観察結果から決めるんだ。"
+        text: "えー、AIに「どっちがおすすめ？」って聞けば……って、ダメか。遊んだのはぼくだもんね。おすすめは候補の一つで、決めるのは自分で見た結果だ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-06
-        text: "ブランチを切り替えると作品の中身が変わることがある。先に実行を止め、作業を保存して、残したい変更を記録しよう。"
+        text: "はい、ぜひご自分で。なお、ブランチを切り替えると作品の中身が変わることがあります。先に実行を止め、作業を保存して、残したい変更を記録してください。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: feature-07
-        text: "未保存や未コミットの変更が残るなら、無理に切り替えない。複製した練習作品で試せるよ。"
+        text: "大事なことなので、もう一度。未保存や未コミットの変更が残るなら、無理に切り替えないでください。複製した練習作品で試せます。"
         waitFor: advance
     - goto: practice
   practice:
@@ -117,46 +117,46 @@ scenes:
         styles: [pura]
         anchor: practice-01
         point: {block: set, input: VALUE}
-        text: "ここにある星の数を5にするブロックは見本だよ。別タブのA、B、Cの教材を用意しよう。実際の履歴を使える環境なら、複製したリポジトリでBとCが同じAを起点とすることを確かめる。"
+        text: "ここにある星の数を5にするブロックは見本です。別タブで、A、B、Cの教材を用意してください。実際の履歴を使える環境なら、複製したリポジトリで、BとCが同じAを起点とすることを確かめましょう。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-02
-        text: "実AIで試す人は共通の実AI導入ガイドとこの単元の実AI手順を開こう。認証なしなら固定された変更案や対話で比べるよ。実際の送信や切替とは別だね。"
+        text: "実AIで試すなら、共通の実AI導入ガイドと、この単元の実AI手順を開いてください。認証なしなら、固定された変更案や対話で比べます。実際の送信や切替とは別のものですよ。"
         waitFor: advance
-    - Pura.say:
-        styles: [pura]
+    - Moko.say:
+        styles: [moko]
         anchor: practice-03
-        text: "指示を二つに分けるよ。「Aを基準に星の個数だけ変更し、時間や移動を維持」「Aを基準に制限時間だけ変更し、星の数や移動を維持」。"
+        text: "お願いは二つに分けるよ。「Aを基準に星の個数だけ変更し、時間や移動を維持」と、「Aを基準に制限時間だけ変更し、星の数や移動を維持」。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-04
-        text: "BとCの差分をそれぞれAと比べ、指定以外の変更がないか見よう。まず何が違うか予想し、答えは見比べてから。"
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        anchor: practice-05
-        text: "毎回初期状態に戻して同じ入力を試す。星の個数、時間、得点、動きやすさを観察して、どの条件を試したか記録しよう。"
+        text: "上手に分けられましたね。BとCの差分をそれぞれAと比べ、指定以外の変更がないか見てください。まず何が違うか予想し、答えは見比べてからにしましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
-        anchor: practice-06
-        text: "タイマー等を実行できない場合は、用意された固定差分の値と説明を比較し、その動作は未実施と書こう。"
+        anchor: practice-05
+        text: "毎回最初に戻して、同じように動かしたよ。星の個数、時間、得点、動きやすさ。どの条件で試したかも書いた。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
+        anchor: practice-06
+        text: "ありがとうございます。タイマー等を実行できない場合は、用意された固定差分の値と説明を比較し、その動作は未実施と書いてくださいね。"
+        waitFor: advance
+    - Moko.say:
+        styles: [moko]
         anchor: practice-07
-        text: "私ならB。というだけでは根拠にならないね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」など、自分の観察を書こう。"
+        text: "ぼくはB！ なんとなく！ ……じゃダメだよね。「制限時間はそのままで、星の個数が増えて手ごたえが出た」。これなら見たことが書いてあるでしょ。"
         figure:
           asset: result_vibe_alternatives_practice_07
           alt: "左はBを開始した画面で、星が六つ、残り時間20。右はCを開始した画面で、星が五つ、残り時間15。"
           caption: "見比べた結果：Bは星6個・20秒、Cは星5個・15秒"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: practice-08
-        text: "再検証が必要なら保留もできる。採用しない案を消さなくてもいいんだ。"
+        text: "立派な根拠です。再検証が必要なら、保留もできます。採用しない案を消さなくてもいいんですよ。"
         waitFor: advance
     - goto: more
   more:
@@ -166,35 +166,35 @@ scenes:
     - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
     - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
     - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        anchor: more-01
-        text: "うーん、BとCのどちらかしか選べないの？"
-        waitFor: advance
     - Moko.say:
         styles: [moko]
+        anchor: more-01
+        text: "うーん、BとCのどっちかしか選べないの？ 両方食べたい……じゃなくて、両方入れたい。"
+        waitFor: advance
+    - Pura.say:
+        styles: [pura]
         anchor: more-02
-        text: "混ぜることもできるけれど、それは新しい案。両方を混ぜた状態で、もう一度検証が必要だよ。勝手に統合しないでね。"
+        text: "混ぜることもできますが、それは新しい案です。両方を混ぜた状態で、もう一度検証が必要ですよ。勝手に統合しないでくださいね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-03
-        text: "問題。「Bの星を増やす変更とCの時間を短くする変更を、最初から一緒に頼むと比較は楽になる」。正しいかな？"
+        text: "問題です。「Bの星を増やす変更とCの時間を短くする変更を、最初から一緒に頼むと比較は楽になる」。正しいでしょうか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: more-04
-        text: "最初に分けて試す方が、どの変更がどんな影響を与えたか説明しやすいよ。"
+        text: "楽そうに聞こえるけど、まちがい！ 別々に試さないと、どっちの変更が効いたのか説明できなくなるよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: more-05
-        text: "今回は比較した条件、実行結果、採用か保留とその理由を残そう。"
+        text: "正解です！ 今回は、比較した条件、実行結果、採用か保留とその理由を残してください。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: more-06
-        text: "採用しなかった案も履歴があれば見返せる。会話を進めるだけで検証が済んだことにはならないよ。"
+        text: "採用しなかった案も、履歴があれば見返せます。念のため、会話を進めるだけで検証が済んだことにはなりませんよ。"
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
